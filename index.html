@@ -207,6 +207,7 @@ body{overflow:hidden}
 .nav{padding-bottom:env(safe-area-inset-bottom,0px)}
 .web .phone{height:100%;height:100dvh;border-radius:0}
 .web .bar{display:none}
+@media print{.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
 <body>
@@ -243,9 +244,7 @@ const F={
  'PL-MAT-07-01':{n:'Procenta z dat třídy',t:'Pracovní list',s:2},
  'MK-MAT-07':{n:'Metodická karta K14 k tisku',t:'Metodická karta',s:1},
  'PL-CJ-02-01':{n:'Čteme s klidným dechem',t:'Pracovní list',s:1},
- 'PL-RK-01':{n:'Můj ranní dech, záznam týdne',t:'Pracovní list',s:1},
- 'N1':{n:'N.1 Pozorovací arch dechového chování žáka',t:'Příloha',s:2},
- 'N2':{n:'N.2 Informace pro zákonné zástupce a souhlas',t:'Formulář',s:2}
+ 'PL-RK-01':{n:'Můj ranní dech, záznam týdne',t:'Pracovní list',s:1}
 };
 const T=[
  {id:'rk1',pr:'P.15',st:1,r:[1,2,3,4,5],n:'Ranní dechová chvilka',min:5,c:'Třída začíná den společným zklidněním.',h:[['Chvilka',5,'Klidné nosní dýchání a dlaně na břiše, krátké sdílení.']],k:'K70',ko:['personální a sociální'],pt:['OSV: psychohygiena'],e:['B2','R1'],f:['PL-RK-01']}
@@ -284,10 +283,10 @@ const C={
  "P17":["P17 Etická výchova",["Postavení předmětové kapitoly", "Cíl", "Klíčové pojmy", "Diferenciace podle ročníků a stupňů základní školy", "Dech jako tělesný signál", "Základní poloha pro funkční dýchání", "Mezi impulzem a reakcí", "Emoce, chování a odpovědnost", "Empatie a hranice", "Komunikace v konfliktu", "Omluva, odpuštění a náprava", "Etická dilemata a rozhodování", "Osobní sdílení a ochrana soukromí", "Sdílení závažné zkušenosti a vyhledání pomoci", "Badatelské a diskusní náměty", "Mýty a otázky pro kritické myšlení", "Kdy zařadit dechovou aktivitu?", "Výběr cvičení z databáze EDU DECH", "Bezpečnost a metodické hranice", "Očekávané přínosy"]],
  'V':['Úvodní metodická část',['Význam kurikulární implementace','Zásady práce s metodickými kartami','Organizace','Bezpečnost','Výběr cvičení pedagogem']],
  'U':['Úvod do teoretické části',[]],
- '19':['Slovník základních pojmů',[]],
- '20':['Odborná bibliografie a zdroje',[]],
- '21':['Přílohy',[]],
- '22':['O autorce',[]]
+ '19':["Slovník základních pojmů",["Význam terminologie", "Základní pojmy metodiky EDU DECH", "Terminologie jako součást identity metodiky"]],
+ '20':["Odborná bibliografie a zdroje",["A. Odborná a vědecká literatura", "B. Metodické a aplikační zdroje", "C. Vlastní výzkumná činnost autorky", "D. České kurikulární a metodické zdroje"]],
+ '21':["Přílohy",["Příloha N.1 Pozorovací arch dechového chování žáka", "Příloha N.2 Informace pro zákonné zástupce a souhlas s účastí žáka"]],
+ '22':["O autorce",["Profesní profil", "Odborné zaměření", "Odborná kvalifikace", "Autorská činnost", "Odborná a lektorská činnost", "Profesní vize", "Kontakt"]]
 };
 const DC={I:'#1D5C5A',II:'#2E7D78',III:'#8E6114',IV:'#143F3E',V:'#A06A10',VI:'#3A6F6A'};
 const AC=['#2E7D78','#1D5C5A','#276B67','#8E6114','#143F3E','#3A6F6A','#18504E','#A06A10','#2F6763','#7D5713'];
@@ -377,14 +376,13 @@ const views={
  chap(){
   const c=C[st.id],k=K[st.id];
   let body=k?`<div class="doc">${k.lead}</div><div class="lbl">Obsah</div>${k.sec.map((x,i)=>row('sub',st.id+'|'+i,x.t,'Číst')).join('')}`:c[1].length?c[1].map((x,i)=>row('sub',st.id+'|'+i,x,'Podkapitola')).join(''):`<div class="empty"><b>Text kapitoly</b>Sem se vloží obsah z dokumentu metodiky.</div>`;
-  if(st.id==='21')body=`<div class="lbl">N Školní nástroje a dokumenty pro zákonné zástupce</div>${fileBtn('N1')}${fileBtn('N2')}<div class="lbl">O Odborné informační přílohy</div>${row('sub','21|O1','O.1 Nijmegenský dotazník','Jen odborná informace, ne školní diagnostický nástroj')}`;
   return [top(c[0],/^P\d/.test(st.id)?'Díl IV · Předmětová kapitola':/^\d/.test(st.id)?'Kapitola '+st.id:'Díl '+(st.id==='U'?'I':st.id)),body]
  },
  sub(){
   const[c,i]=st.id.split('|');const k=K[c];
   if(k){const x=k.sec[i],j=+i,pv=k.sec[j-1],nx=k.sec[j+1];
    LAST={id:st.id,t:x.t};lss('ed-last',LAST);
-   return [top(x.t,C[c][0])+star('sub',st.id,x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small><i>‹</i> Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další <i>›</i></small>${nx.t}</button>`:''}</div>`]}
+   return [top(x.t,C[c][0])+star('sub',st.id,x.t,C[c][0]),`${c==='21'?`<button class="clsbtn" data-a="print" data-id="p">${svg('dl')}Vytisknout nebo uložit jako PDF</button>`:''}<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small><i>‹</i> Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další <i>›</i></small>${nx.t}</button>`:''}</div>`]}
   const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
@@ -471,8 +469,9 @@ const views={
  grp(){const g=G.find(x=>x.id===st.id)||{};return [top(g.t||g.n||'','Díl III · Databáze cvičení a měření'),`<div class="doc">${g.intro||''}</div><div class="lbl">Karty</div>${(g.cards||[]).map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)):'').join('')}`]},
  files(){
   const g={};for(const[k,f]of Object.entries(F))(g[f.t]=g[f.t]||[]).push(k);
+  const pr=K['21']?K['21'].sec.map((x,i)=>row('sub','21|'+i,x.t,'Otevřít a vytisknout nebo uložit jako PDF')).join(''):'';
   return [`<div><h3 style="margin:0">Ke stažení</h3><small style="color:var(--mut)">Pracovní listy, karty, přílohy</small></div>`,
-   Object.entries(g).map(([t,ks])=>`<div class="lbl">${t}</div>${ks.map(fileBtn).join('')}`).join('')]
+   (pr?`<div class="lbl">Přílohy k tisku</div>${pr}`:'')+Object.entries(g).map(([t,ks])=>`<div class="lbl">${t}</div>${ks.map(fileBtn).join('')}`).join('')]
  }
 };
 const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',reg:'db',grp:'db'};
@@ -495,6 +494,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='ex')go('ex',{id});
  else if(a==='mk')go('mk',{id});
  else if(a==='aintro')go('aintro',{id});
+ else if(a==='print')window.print();
  else if(a==='mkx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='chap')go('chap',{id});
  else if(a==='dil')go('dil',{id});
@@ -517,7 +517,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigato
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
-window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
+window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
 applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();
 }
