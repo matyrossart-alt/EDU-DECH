@@ -109,6 +109,11 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 8px}
 .pn button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font-weight:700;font-size:14px;min-height:56px}
 .pn .nx{text-align:right;grid-column:2}.pn small{display:block;color:var(--mut);font-weight:600}
+.star{width:44px;height:44px;border:0;border-radius:12px;background:color-mix(in srgb,var(--c,var(--deep)) 12%,var(--card));cursor:pointer;display:grid;place-items:center;flex:none;margin-left:auto;color:var(--mut)}
+.star svg{width:22px;height:22px}.star[aria-pressed=true]{color:#C99A3B}.star[aria-pressed=true] svg{fill:#C99A3B}
+.cont{width:100%;border:0;text-align:left;cursor:pointer;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:light-dark(#FBF6EC,#2a2416);border-left:5px solid #C99A3B;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cont small{color:var(--mut);font-weight:700;font-size:13px}.cont b{font-size:16px;line-height:1.25}.cont em{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;color:#C99A3B}
+.hit{display:block;font-size:13px;color:var(--mut);margin-top:2px}.hit mark{background:light-dark(#F4E6C6,#5a4a20);color:inherit;border-radius:3px;padding:0 2px}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);margin:20px 0 8px}
 .row{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;min-height:56px}
 .row b{display:block;font-size:16px;line-height:1.25}
@@ -285,6 +290,8 @@ const ic={
  ex:'<path d="M4 12c3-5 5 5 8 0s5 5 8 0"/><path d="M4 18c3-5 5 5 8 0s5 5 8 0" opacity=".5"/><path d="M4 6c3-5 5 5 8 0s5 5 8 0" opacity=".5"/>',
  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
  dl:'<path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
 };
@@ -296,6 +303,25 @@ const mqd=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>theme==='dark'||(theme==='auto'&&mqd.matches);
 const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
 const hist=[];let K={};
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let FAV=ls('ed-fav',[]),LAST=ls('ed-last',null);
+const isFav=(v,id)=>FAV.some(f=>f.v===v&&f.id===id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star=(v,id,t,s)=>`<button class="star" data-a="fav" data-v="${v}" data-id="${id}" data-t="${esc(t)}" data-s="${esc(s)}" aria-pressed="${isFav(v,id)}" aria-label="${isFav(v,id)?'Odebrat z uložených':'Uložit'}" title="${isFav(v,id)?'Odebrat z uložených':'Uložit na úvodní obrazovku'}">${svg('star')}</button>`;
+const TXT={};const plain=(c,i)=>{const k=c+'|'+i;if(!(k in TXT)){const d=document.createElement('div');d.innerHTML=K[c].sec[i].h;TXT[k]=d.textContent.replace(/\s+/g,' ')}return TXT[k]};
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function search(q){
+ const n=norm(q),out=[];
+ for(const t of T)if(t.stav==='HOTOVO'&&norm(t.n+' '+t.c).includes(n))out.push(row('topic',t.id,t.n,'Téma · '+subj(t.pr).n));
+ for(const[k,e]of Object.entries(E))if(norm(e.n+' '+e.p.join(' ')).includes(n))out.push(row('ex',k,e.n,'Cvičení · '+e.v));
+ for(const c of Object.keys(C))if(norm(C[c][0]).includes(n))out.push(row('chap',c,C[c][0],'Kapitola'));
+ for(const c of Object.keys(K))K[c].sec.forEach((x,i)=>{
+  const tt=norm(x.t).includes(n),tx=plain(c,i),j=norm(tx).indexOf(n);
+  if(tt||j>=0){const a=Math.max(0,j-50),sn=j>=0?(a?'…':'')+esc(tx.slice(a,j))+'<mark>'+esc(tx.slice(j,j+q.length))+'</mark>'+esc(tx.slice(j+q.length,j+q.length+70))+'…':'';
+   out.push(`<button class="row" data-a="sub" data-id="${c}|${i}"><div><b>${esc(x.t)}</b><span>${esc(C[c][0])}</span>${sn?`<span class="hit">${sn}</span>`:''}</div><em>›</em></button>`)}});
+ return out;
+}
 const $=id=>document.getElementById(id);
 const live=pr=>T.filter(t=>t.pr===pr&&t.stav==='HOTOVO');
 const subj=id=>S.find(s=>s.id===id);
@@ -313,10 +339,14 @@ const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic
 const views={
  home(){
   return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
-  `<div class="home-hero"><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
+  `<input class="search" id="q" type="search" placeholder="Hledat v celé metodice: témata, cvičení, kapitoly, text" value="${esc(st.q)}" aria-label="Hledat v celé metodice">
+   ${st.q.trim().length>1?(()=>{const r=search(st.q.trim());return `<div class="lbl">Nalezeno: ${r.length}</div>`+(r.slice(0,40).join('')||'<p class="empty">Nic nenalezeno.</p>')})():`
+   ${LAST&&K[LAST.id.split('|')[0]]?`<button class="cont" data-a="sub" data-id="${LAST.id}"><small>Pokračovat ve čtení</small><b>${esc(LAST.t)}</b><em>›</em></button>`:''}
+   ${FAV.length?`<div class="lbl">Uložené</div>${FAV.map(f=>row(f.v,f.id,esc(f.t),esc(f.s))).join('')}`:''}
+   <div class="home-hero"><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
    <button class="teach" data-a="tab" data-id="teach"><b>Pro učitele: Co dnes učíte?</b><span>Předmět › téma › hotová hodina s PDF</span><em>›</em></button>
    <div class="lbl">Metodický systém EDU DECH</div>
-   <div class="dils">${D.map(d=>`<button class="dil" style="--c:${DC[d.id]}" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`]
+   <div class="dils">${D.map(d=>`<button class="dil" style="--c:${DC[d.id]}" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`}`]
  },
  dil(){
   const d=D.find(x=>x.id===st.id);
@@ -337,7 +367,8 @@ const views={
  sub(){
   const[c,i]=st.id.split('|');const k=K[c];
   if(k){const x=k.sec[i],j=+i,pv=k.sec[j-1],nx=k.sec[j+1];
-   return [top(x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small>Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další</small>${nx.t}</button>`:''}</div>`]}
+   LAST={id:st.id,t:x.t};lss('ed-last',LAST);
+   return [top(x.t,C[c][0])+star('sub',st.id,x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small>Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další</small>${nx.t}</button>`:''}</div>`]}
   const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
@@ -384,12 +415,12 @@ const views={
    cviceni:`<p style="margin-top:0;font-size:15px;color:var(--mut)">Doporučená cvičení z Databáze. Výběr je na vás.</p>${t.e.map(k=>row('ex',k,E[k].n,E[k].v+' · '+E[k].d)).join('')}`,
    soubory:t.f.length?t.f.map(fileBtn).join(''):'<div class="empty"><b>Zatím bez pracovních listů</b>Doplní se, až budou hotové.</div>'
   }[st.tab];
-  return [top(s.n,t.r.join('., ')+'. ročník · '+t.min+' min'),
+  return [top(s.n,t.r.join('., ')+'. ročník · '+t.min+' min')+star('topic',t.id,t.n,s.n+' · téma'),
    `<div class="tabs" role="tablist">${tb.map(([k,l])=>`<button role="tab" data-a="ttab" data-id="${k}" aria-selected="${st.tab===k}">${l}</button>`).join('')}</div>${body}`]
  },
  ex(){
   const e=E[st.id];
-  return [top(e.n,'Databáze cvičení · '+st.id),
+  return [top(e.n,'Databáze cvičení · '+st.id)+star('ex',st.id,e.n,'Cvičení · '+e.v),
    `<div class="hero"><h4>${e.n}</h4><p>${e.v} · ${e.d}</p></div>${tags(st.id)}
     <div class="lbl">Postup</div><ol class="steps">${e.p.map((x,i)=>`<li><div class="m">${i+1}</div><div><p>${x}</p></div></li>`).join('')}</ol>
     <div class="lbl">Použito v tématech</div>${T.filter(t=>t.stav==='HOTOVO'&&(t.e||[]).includes(st.id)).map(t=>row('topic',t.id,t.n,subj(t.pr).n)).join('')||'<p class="note">Zatím v žádném tématu.</p>'}`]
@@ -430,6 +461,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw()}
  else if(a==='stage'){st.stage=+id;st.gr=0;try{localStorage.setItem('ed-stage',id)}catch(e){}draw()}
  else if(a==='gr'){st.gr=+id;draw()}
+ else if(a==='fav'){const v=b.dataset.v;if(isFav(v,id))FAV=FAV.filter(f=>!(f.v===v&&f.id===id));else FAV.unshift({v,id,t:b.dataset.t,s:b.dataset.s});lss('ed-fav',FAV);draw()}
  else if(a==='subx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
  else if(a==='ttab'){st.tab=id;draw()}
@@ -439,7 +471,7 @@ const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classLi
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-window.fetch&&fetch('content/dil-I.json').then(r=>r.ok?r.json():{}).then(j=>{K=Object.assign(K,j);draw()}).catch(()=>{});
+window.fetch&&['dil-I','dil-II'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{K=Object.assign(K,j);draw()}).catch(()=>{}));
 applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();
 }
