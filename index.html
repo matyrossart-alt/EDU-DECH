@@ -208,6 +208,7 @@ body{overflow:hidden}
 .web .phone{height:100%;height:100dvh;border-radius:0}
 .web .bar{display:none}
 .doc blockquote{margin:0;padding:0;border:0}.doc,.doc p,.doc li,.doc h3,.doc h4{text-align:left}
+.ghd{display:flex;align-items:center;gap:12px;margin:28px 0 8px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--g) 11%,transparent);border-left:5px solid var(--g)}.ghd i{font-style:normal;font-weight:800;color:#fff;background:var(--g);border-radius:9px;min-width:40px;height:40px;padding:0 6px;display:grid;place-items:center;font-size:16px;letter-spacing:.5px}.ghd b{font-size:19px;font-weight:800;color:light-dark(var(--g),color-mix(in srgb,var(--g) 35%,#fff))}.ghd span{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut)}
 @media print{.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
@@ -352,7 +353,8 @@ const row=(a,id,b,s)=>`<button class="row" data-a="${a}" data-id="${id}"><div><b
 const tags=b=>`<span class="tag ${E[b].b}">${E[b].bl}</span>`;
 const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic">PDF</span><div><b>${F[k].n}</b><span>${F[k].t} · ${F[k].s} str.</span></div><em>${svg('dl')}</em></button>`;
 
-const dbList=()=>G.map(g=>`<div class="lbl">${esc(g.id)} · ${esc(g.n)}</div>${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)+(E[c].b==='c'?' · ODBORNÉ VEDENÍ':'')):'').join('')}`).join('');
+const GC={B:'#1D5C5A',R:'#2E7D78',OA:'#8E6114',M:'#7D5713'};
+const dbList=()=>G.map(g=>`<div class="ghd" style="--g:${GC[g.id]||'#1D5C5A'}"><i>${esc(g.id)}</i><b>${esc(g.n)}</b><span>${g.cards.length} ${g.cards.length===1?'karta':g.cards.length<5?'karty':'karet'}</span></div><div style="--c:${GC[g.id]||'#1D5C5A'}">${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)+(E[c].b==='c'?' · ODBORNÉ VEDENÍ':'')):'').join('')}</div>`).join('');
 const views={
  home(){
   return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
