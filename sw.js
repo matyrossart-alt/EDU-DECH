@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v32';
+const V = 'edudech-v34';
 const PRECACHE = [
   './',
   'index.html',
@@ -10,6 +10,16 @@ const PRECACHE = [
   'content/dil-IV.json',
   'content/dil-V.json',
   'content/dil-VI.json',
+  "fonts/lora-latin-400-normal.woff2",
+  "fonts/lora-latin-ext-400-normal.woff2",
+  "fonts/lora-latin-500-normal.woff2",
+  "fonts/lora-latin-ext-500-normal.woff2",
+  "fonts/lora-latin-600-normal.woff2",
+  "fonts/lora-latin-ext-600-normal.woff2",
+  "fonts/lora-latin-700-normal.woff2",
+  "fonts/lora-latin-ext-700-normal.woff2",
+  "fonts/lora-latin-400-italic.woff2",
+  "fonts/lora-latin-ext-400-italic.woff2",
   "fonts/figtree-latin-400-normal.woff2",
   "fonts/figtree-latin-500-normal.woff2",
   "fonts/figtree-latin-600-normal.woff2",
