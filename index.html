@@ -108,7 +108,8 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .doc aside[style]{border-radius:6px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 8px}
 .pn button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font-weight:700;font-size:14px;min-height:56px}
-.pn .nx{text-align:right;grid-column:2}.pn small{display:block;color:var(--mut);font-weight:600}
+.pn .nx{text-align:right;grid-column:2}.pn small{display:block;color:var(--head);font-weight:800;font-size:14px;margin-bottom:2px}.pn small i{font-style:normal;color:#C99A3B;font-size:18px;line-height:1}
+.pn button{border-color:color-mix(in srgb,var(--head) 35%,var(--line))}.pn button:hover{background:var(--sky)}
 .star{width:44px;height:44px;border:0;border-radius:12px;background:color-mix(in srgb,var(--c,var(--deep)) 12%,var(--card));cursor:pointer;display:grid;place-items:center;flex:none;margin-left:auto;color:var(--mut)}
 .star svg{width:22px;height:22px}.star[aria-pressed=true]{color:#C99A3B}.star[aria-pressed=true] svg{fill:#C99A3B}
 .cont{width:100%;border:0;text-align:left;cursor:pointer;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:light-dark(#FBF6EC,#2a2416);border-left:5px solid #C99A3B;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
@@ -368,7 +369,7 @@ const views={
   const[c,i]=st.id.split('|');const k=K[c];
   if(k){const x=k.sec[i],j=+i,pv=k.sec[j-1],nx=k.sec[j+1];
    LAST={id:st.id,t:x.t};lss('ed-last',LAST);
-   return [top(x.t,C[c][0])+star('sub',st.id,x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small>Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další</small>${nx.t}</button>`:''}</div>`]}
+   return [top(x.t,C[c][0])+star('sub',st.id,x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small><i>‹</i> Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další <i>›</i></small>${nx.t}</button>`:''}</div>`]}
   const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
