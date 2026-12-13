@@ -407,7 +407,7 @@ const views={
  mk(){
   const m=MK[st.id];
   if(!m)return [top(st.id,'Díl V · Metodické karty'),'<p class="note">Načítám kartu…</p>'];
-  const ai=A.indexOf(m.area),l=(AV[m.area]||{cards:[]}).cards,j=l.indexOf(st.id),pv=l[j-1],nx=l[j+1];
+  const ai=A.indexOf(m.area),l=Object.keys(MK).sort((x,y)=>+x.slice(1)-+y.slice(1)),j=l.indexOf(st.id),pv=l[j-1],nx=l[j+1];
   return [top(st.id+' '+m.n,'Díl V · '+m.area)+star('mk',st.id,st.id+' '+m.n,'Metodická karta · '+m.area),
    `<div class="hero"><h4>${esc(st.id)} ${esc(m.n)}</h4><p>${m.r[0]}.–${m.r[m.r.length-1]}. ročník · ${esc(m.min)} · náročnost ${esc(m.lvl.toLowerCase())}</p></div>
     <div class="chips">${m.subj.map(id=>subj(id)?`<button class="chip" data-a="subj" data-id="${id}">${esc(subj(id).n)}</button>`:'').join('')}</div>
