@@ -89,6 +89,19 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .bg button{border:0;background:none;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
 .bg button[aria-pressed=true]{background:var(--deep);color:#fff}
 @media(max-width:360px){.bg span{display:none}}
+.doc{font-size:16px;line-height:1.6;max-width:72ch}
+.doc h2,.doc h3,.doc h4,.doc h5,.doc h6{color:var(--c,var(--head));line-height:1.2;margin:22px 0 8px}
+.doc h2{font-size:20px}.doc h3{font-size:18px}.doc h4,.doc h5,.doc h6{font-size:16px}
+.doc p{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px;margin:0 0 12px}.doc li{margin:4px 0}
+.doc a{color:var(--c,var(--head))}
+.doc aside{background:color-mix(in srgb,var(--c,var(--deep)) 10%,var(--card));border-left:4px solid var(--c,var(--deep));border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.doc aside p:last-child{margin:0}
+.doc .tw{overflow-x:auto;margin:0 0 14px}.doc table{border-collapse:collapse;font-size:14px;min-width:100%}
+.doc td,.doc th{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}.doc th{background:var(--soft)}
+.doc td p,.doc th p{margin:0 0 6px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 8px}
+.pn button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font-weight:700;font-size:14px;min-height:56px}
+.pn .nx{text-align:right;grid-column:2}.pn small{display:block;color:var(--mut);font-weight:600}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);margin:20px 0 8px}
 .row{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;min-height:56px}
 .row b{display:block;font-size:16px;line-height:1.25}
@@ -243,6 +256,7 @@ const C={
  'III':['Úvod k Databázi EDU DECH',['Úvod k Databázi EDU DECH','Jak s databází pracovat','Bezpečnostní označení','Věková a ročníková přiměřenost','Činnosti vyžadující odborné vedení','Rejstřík cvičení']],
  'IV':['Úvod k předmětové implementaci',['Zásada předmětové implementace: nepředepisuje pevně daná cvičení, výběr zůstává na pedagogovi']],
  'V':['Úvodní metodická část',['Význam kurikulární implementace','Zásady práce s metodickými kartami','Organizace','Bezpečnost','Výběr cvičení pedagogem']],
+ 'U':['Úvod do teoretické části',[]],
  '19':['Slovník základních pojmů',[]],
  '20':['Odborná bibliografie a zdroje',[]],
  '21':['Přílohy',[]],
@@ -251,7 +265,7 @@ const C={
 const DC={I:'#1D5C5A',II:'#2F5F8A',III:'#8E6114',IV:'#B5523B',V:'#7A4B8C',VI:'#4F6B3A'};
 const AC=['#B5523B','#2F5F8A','#4A5BA8','#2E7D78','#8A5A2B','#3D7A5A','#4F7A2A','#8A3F7A','#B03A48','#8E6114'];
 const D=[
- {id:'I',n:'Teoretická východiska',f:'Odborný, pedagogický a bezpečnostní rámec.',q:'Proč, za jakých podmínek a podle jakých principů',ch:['1','2','3','4','5','6','7','8']},
+ {id:'I',n:'Teoretická východiska',f:'Odborný, pedagogický a bezpečnostní rámec.',q:'Proč, za jakých podmínek a podle jakých principů',ch:['U','1','2','3','4','5','6','7','8']},
  {id:'II',n:'Metodická východiska a práce s materiálem',f:'Práce s databází a metodickými kartami, uplatnění v praxi.',q:'Jak s metodikou pracovat',ch:['9','10']},
  {id:'III',n:'Databáze cvičení a měření',f:'Konkrétní cvičení, testy, měření a jejich postupy.',q:'Co konkrétně lze provádět a jak',ch:['III']},
  {id:'IV',n:'Předmětová implementace',f:'Propojení s vyučovacím obsahem P.1–P.15.',q:'Jak propojit dech s obsahem předmětu',ch:['IV']},
@@ -273,7 +287,7 @@ let theme='light';try{theme=localStorage.getItem('ed-theme')||'light'}catch(e){}
 const mqd=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>theme==='dark'||(theme==='auto'&&mqd.matches);
 const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
-const hist=[];
+const hist=[];let K={};
 const $=id=>document.getElementById(id);
 const live=pr=>T.filter(t=>t.pr===pr&&t.stav==='HOTOVO');
 const subj=id=>S.find(s=>s.id===id);
@@ -302,18 +316,21 @@ const views={
   if(d.id==='III')extra=`<div class="lbl">Karty dechových cvičení</div>${Object.entries(E).map(([k,e])=>row('ex',k,e.n,e.v+' · '+e.bl)).join('')}`;
   if(d.id==='IV')extra=`<div class="lbl">Předměty</div>${S.slice().sort((a,b)=>+a.id.slice(2)-+b.id.slice(2)).map(s=>{const n=live(s.id).length;return row('subj',s.id,s.id+' '+s.n,n?n+(n===1?' téma':n<5?' témata':' témat'):'připravujeme')}).join('')}`;
   if(d.id==='V')extra=`<div class="lbl">Vzdělávací oblasti RVP ZV</div>${A.map((a,i)=>{const n=inArea(a).length;return row('area',i,a,n?n+' karet':'připravujeme')}).join('')}`;
-  const chs=d.ch.map(c=>row('chap',c,(/^\d/.test(c)?c+'. ':'')+C[c][0],C[c][1].length?C[c][1].length+' podkapitol':'Kapitola')).join('');
+  const chs=d.ch.map(c=>{const n=K[c]?K[c].sec.length:C[c][1].length;return row('chap',c,(/^\d/.test(c)?c+'. ':'')+C[c][0],(n?n+' částí':'Kapitola')+(K[c]?' · k přečtení':''))}).join('');
   return [top(d.id+'. '+d.n,'Metodický systém'),
    `<div class="hero"><h4>${d.n}</h4><p>${d.q}.</p></div>${chs}${extra}`]
  },
  chap(){
-  const c=C[st.id];
-  let body=c[1].length?c[1].map((x,i)=>row('sub',st.id+'|'+i,x,'Podkapitola')).join(''):`<div class="empty"><b>Text kapitoly</b>Sem se vloží obsah z dokumentu metodiky.</div>`;
+  const c=C[st.id],k=K[st.id];
+  let body=k?`<div class="doc">${k.lead}</div><div class="lbl">Obsah</div>${k.sec.map((x,i)=>row('sub',st.id+'|'+i,x.t,'Číst')).join('')}`:c[1].length?c[1].map((x,i)=>row('sub',st.id+'|'+i,x,'Podkapitola')).join(''):`<div class="empty"><b>Text kapitoly</b>Sem se vloží obsah z dokumentu metodiky.</div>`;
   if(st.id==='21')body=`<div class="lbl">N Školní nástroje a dokumenty pro zákonné zástupce</div>${fileBtn('N1')}${fileBtn('N2')}<div class="lbl">O Odborné informační přílohy</div>${row('sub','21|O1','O.1 Nijmegenský dotazník','Jen odborná informace, ne školní diagnostický nástroj')}`;
-  return [top(c[0],/^\d/.test(st.id)?'Kapitola '+st.id:'Díl '+st.id),body]
+  return [top(c[0],/^\d/.test(st.id)?'Kapitola '+st.id:'Díl '+(st.id==='U'?'I':st.id)),body]
  },
  sub(){
-  const[c,i]=st.id.split('|');const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
+  const[c,i]=st.id.split('|');const k=K[c];
+  if(k){const x=k.sec[i],j=+i,pv=k.sec[j-1],nx=k.sec[j+1];
+   return [top(x.t,C[c][0]),`<article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small>Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další</small>${nx.t}</button>`:''}</div>`]}
+  const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
  area(){
@@ -405,6 +422,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw()}
  else if(a==='stage'){st.stage=+id;st.gr=0;try{localStorage.setItem('ed-stage',id)}catch(e){}draw()}
  else if(a==='gr'){st.gr=+id;draw()}
+ else if(a==='subx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
  else if(a==='ttab'){st.tab=id;draw()}
  else if(a==='pdf')toast('V aplikaci se stáhne: '+F[id].n+'.pdf');
@@ -413,6 +431,7 @@ const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classLi
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+window.fetch&&fetch('content/dil-I.json').then(r=>r.ok?r.json():{}).then(j=>{K=Object.assign(K,j);draw()}).catch(()=>{});
 applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();
 }

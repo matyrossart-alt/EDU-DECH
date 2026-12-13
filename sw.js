@@ -1,9 +1,10 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v8';
+const V = 'edudech-v9';
 const PRECACHE = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'content/dil-I.json',
   "fonts/figtree-latin-400-normal.woff2",
   "fonts/figtree-latin-500-normal.woff2",
   "fonts/figtree-latin-600-normal.woff2",
@@ -30,7 +31,7 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname;
-  const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest)$/.test(p) || p.endsWith('sw.js');
+  const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest|json)$/.test(p) || p.endsWith('sw.js');
   if (fresh) {
     e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('./'))));
