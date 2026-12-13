@@ -24,7 +24,7 @@
 @font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1a19);--ink:light-dark(#2B2B2B,#e8f1ef);--mut:light-dark(#4f625f,#9fbab5);--head:light-dark(#2E7D78,#7cc3bb);
+--bg:light-dark(#DCEDE8,#0e1a19);--ink:light-dark(#2B2B2B,#e8f1ef);--mut:light-dark(#4f625f,#9fbab5);--head:light-dark(#2E7D78,#7cc3bb);
 --deep:#1D5C5A;--sky:light-dark(#E8F3F0,#173634);--air:#BFE0DA;--acc:#C99A3B;--cream:light-dark(#FBF6EC,#2a2416);--line:light-dark(#d6e6e1,#24403d);
 --card:light-dark(#ffffff,#132524);--soft:light-dark(#F4F9F7,#11201f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -432,6 +432,46 @@ dl.kv dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .doc button.code:hover{background:var(--c,var(--deep));color:#fff}
 @media print{.phead{display:block!important}.pacts,.phead .pmeta{display:none!important}.fact{break-inside:avoid}}
 @media print{.rside,.phead .pmeta,.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
+
+
+/* --- light page background, white cards --- */
+.read .rmain{background:light-dark(var(--card),transparent);border-radius:18px}
+.web .read .rmain{padding:28px 34px 30px;box-shadow:0 1px 2px light-dark(#1d5c5a1f,transparent),0 8px 24px light-dark(#1d5c5a12,transparent);border:1px solid light-dark(#c9e0d9,transparent)}
+.read .rmain{padding:16px 14px}
+.doc table{background:var(--card)}
+.top{background:light-dark(#ffffffcc,color-mix(in srgb,var(--c,transparent) 9%,var(--card)))!important}
+/* --- print v2 --- */
+@page{size:A4;margin:16mm 15mm 18mm;@top-right{content:"Metodika EDU DECH";font:9pt Lora,Georgia,serif;color:#5c6b69}@bottom-center{content:counter(page) " / " counter(pages);font:9pt Lora,Georgia,serif;color:#5c6b69}}
+@media print{
+ html,body,.phone,.app,.scr,.page,.read,.rmain,.doc{color-scheme:light!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body,.phone,.app,.scr,.page,.read,.rmain{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ .phone::before,.phone::after,.app::before,.app::after,.scr::before,.scr::after{display:none!important}
+ .read,.read.solo{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+ .rmain,.web .scr>.read,.web .scr>.page,.page,.doc,.web .scr>.doc,.web .scr .doc{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+ .scr{padding:0!important}
+ .rmain,.web .read .rmain{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+ body,.phone{background:#fff!important}
+ .rmain>.lbl,.rmain>p.note,.page>.lbl,.page>p.note,.rside,.pacts,.gnav,.pn,.chips.subjc,.toc,.otp,.star,.bg,#toast,.navcta,.lbl+.rows,.rows,.row{display:none!important}
+ body{font-size:10.5pt}
+ .doc{font-size:10.5pt!important;line-height:1.5!important}
+ .doc p,.doc li{orphans:3;widows:3}
+ .phead{margin:0 0 6mm!important;padding:0 0 4mm!important;border-bottom:1.5pt solid #1D5C5A!important}
+ .phead .ey{font-size:8pt!important;margin-bottom:2mm!important;color:#7D5713!important}
+ .phead h1{font-size:18pt!important;margin:0 0 2mm!important;color:#1D5C5A!important}
+ .plead{font-size:10.5pt!important;margin:0 0 3mm!important}
+ .pchip{font-size:8.5pt!important;padding:1px 8px!important}
+ .facts{gap:3mm!important}.fact{padding:2.5mm 3mm!important;break-inside:avoid}.fact span{font-size:10pt!important}.fact small{font-size:7.5pt!important}
+ h1,h2,h3,h4,.doc p.ph{break-after:avoid;page-break-after:avoid}
+ .doc h2,.doc h3{margin-top:5mm!important}
+ tr,td,th,.fact,.lcard,aside,blockquote,.doc [data-f]:not(td):not(th),.tw tr{break-inside:avoid;page-break-inside:avoid}
+ .tw{overflow:visible!important;break-inside:auto}
+ .doc table{font-size:9.5pt!important;width:100%!important}
+ thead{display:table-header-group}
+ .doc button.code{background:none!important;padding:0!important;color:#1D5C5A!important;text-decoration:none!important}
+ a.lcard{break-inside:avoid}
+ img,svg{max-width:100%}
+}
 </style>
 </head>
 <body>
