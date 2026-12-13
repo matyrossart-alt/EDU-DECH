@@ -88,7 +88,7 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .bg span{padding:0 6px 0 8px;color:var(--mut);font-weight:600}
 .bg button{border:0;background:none;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
 .bg button[aria-pressed=true]{background:var(--deep);color:#fff}
-@media(max-width:360px){.bg span{display:none}}
+@media(max-width:440px){.bg span{display:none}}
 .doc{font-size:16px;line-height:1.6;max-width:72ch}
 .doc h2,.doc h3,.doc h4,.doc h5,.doc h6{color:light-dark(color-mix(in srgb,var(--c,var(--head)) 85%,#000),color-mix(in srgb,var(--c,var(--head)) 25%,#CFEDE7));line-height:1.2;margin:22px 0 8px}
 .doc h2{font-size:20px}.doc h3{font-size:18px}.doc h4,.doc h5,.doc h6{font-size:16px}
@@ -361,6 +361,11 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .phead h1{color:light-dark(var(--ink),hsl(from var(--c,var(--deep)) h 50 82))!important}
 .rows .row.intro{grid-column:1/-1;background:light-dark(color-mix(in srgb,var(--c,var(--deep)) 9%,var(--card)),color-mix(in srgb,var(--c,var(--deep)) 28%,var(--card)));border-width:1.5px;border-style:dashed}
 .scr .row.intro .ey{display:block;font:700 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#7D5713,#E2C07A);margin-bottom:4px}
+
+.top .tsearch{flex:1;min-width:180px;max-width:560px;margin:0 auto 0 18px!important;padding:9px 14px!important;font-size:15px!important;border-radius:999px!important}
+.logo{white-space:nowrap}
+.fsz .fsm{font-size:12px!important}.fsz .fsl{font-size:17px!important;line-height:1}
+@media(max-width:700px){.top .tsearch{order:5;flex-basis:100%;max-width:none;margin:8px 0 0!important}.top .logo{flex:1}}
 @media print{.rside,.phead .pmeta,.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
@@ -501,7 +506,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const top=(title,sub)=>`<button class="back" data-a="back" aria-label="Zpět">‹</button><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div>`;
 const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]};
 const chapDil=c=>(D.find(d=>d.ch.includes(c))||D[0]).id;
-let READ=ls('ed-read',[]);let FS=ls('ed-fs',1);const fsCtl=()=>`<div class="bg fsz" role="group" aria-label="Velikost písma"><span>Písmo</span><button data-a="fs" data-id="-1" aria-label="Menší písmo">A−</button><button data-a="fs" data-id="1" aria-label="Větší písmo">A+</button></div>`;
+let READ=ls('ed-read',[]);let FS=ls('ed-fs',1);const fsCtl=()=>`<div class="bg fsz" role="group" aria-label="Velikost písma"><span>Velikost písma</span><button data-a="fs" data-id="-1" aria-label="Zmenšit písmo" title="Zmenšit písmo" class="fsm">A</button><button data-a="fs" data-id="1" aria-label="Zvětšit písmo" title="Zvětšit písmo" class="fsl">A</button></div>`;
 const ARW='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const row=(a,id,b,s)=>{const m=String(b).match(/^((?:[A-Z]{1,3}[\s.]?)?\d+(?:\.\d+)?)\.?\s+(.+)$/);const bd=m?m[1].replace(/\s/g,''):a==='sub'&&/\|\d+$/.test(id)?String(+id.split('|')[1]+1):'';const t=m?m[2]:b;
  let pr='';if(a==='chap'&&K[id]){const n=K[id].sec.length,r=K[id].sec.filter((_,i)=>READ.includes(id+'|'+i)).length;if(n)pr=`<span class="prog" aria-label="Přečteno ${r} z ${n}"><i style="width:${Math.round(r/n*100)}%"></i></span><span class="pt">${r?`Přečteno ${r} z ${n}`:''}</span>`}
@@ -514,8 +519,8 @@ const GC={B:'#1D5C5A',R:'#2E7D78',OA:'#8E6114',M:'#7D5713'};
 const dbList=()=>G.map(g=>`<div class="ghd" style="--g:${GC[g.id]||'#1D5C5A'}"><i>${esc(g.id)}</i><b>${esc(g.n)}</b><span>${g.cards.length} ${g.cards.length===1?'karta':g.cards.length<5?'karty':'karet'}</span></div><div style="--c:${GC[g.id]||'#1D5C5A'}">${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)+(E[c].b==='c'?' · ODBORNÉ VEDENÍ':'')):'').join('')}</div>`).join('');
 const views={
  home(){
-  return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div>${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
-  `<input class="search" id="q" type="search" placeholder="Hledat v celé metodice: témata, cvičení, kapitoly, text" value="${esc(st.q)}" aria-label="Hledat v celé metodice">
+  return [`<div class="logo">EDU <i>DECH</i></div><input class="search tsearch" id="q" type="search" placeholder="Hledat v celé metodice…" value="${esc(st.q)}" aria-label="Hledat v celé metodice">${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
+  `
    ${st.q.trim().length>1?(()=>{const r=search(st.q.trim());return `<div class="lbl">Nalezeno: ${r.length}</div>`+(r.slice(0,40).join('')||'<p class="empty">Nic nenalezeno.</p>')})():`
    ${LAST&&K[LAST.id.split('|')[0]]?`<button class="cont" data-a="sub" data-id="${LAST.id}"><small>Pokračovat ve čtení</small><b>${esc(LAST.t)}</b><em>${ARW}</em></button>`:''}
    ${FAV.length?`<div class="lbl">Uložené</div>${FAV.map(f=>row(f.v,f.id,esc(f.t),esc(f.s))).join('')}`:''}
