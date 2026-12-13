@@ -1,11 +1,12 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v18';
+const V = 'edudech-v19';
 const PRECACHE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'content/dil-I.json',
   'content/dil-II.json',
+  'content/dil-III.json',
   "fonts/figtree-latin-400-normal.woff2",
   "fonts/figtree-latin-500-normal.woff2",
   "fonts/figtree-latin-600-normal.woff2",

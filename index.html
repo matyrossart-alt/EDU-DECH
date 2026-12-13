@@ -132,7 +132,9 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
 .chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sky);margin:0 4px 4px 0}
-.tag.a{background:#d8f3df;color:#14532d}.tag.b{background:#fff1c7;color:#6b4a00}.tag.c{background:#ffd9d1;color:#8a1c06}
+.tag.a{background:light-dark(#E8F3F0,#1d3533);color:light-dark(#1D5C5A,#BFE0DA)}.tag.c{background:#C99A3B;color:#1f1a10}
+.doc span[style*="--tc"]{color:light-dark(var(--tc),color-mix(in srgb,var(--tc) 40%,#fff))}.doc [data-f] span[style*="--tc"]{color:var(--tc)}
+.cardsub{margin:-8px 0 12px;color:var(--mut);font-style:italic}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-16px -16px 16px;padding:0 12px;background:var(--card);position:sticky;top:-16px;z-index:1}
 .tabs button{border:0;background:none;padding:12px 10px;font-weight:700;color:var(--mut);cursor:pointer;flex:none;border-bottom:3px solid transparent;min-height:48px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c,var(--acc))}
@@ -233,14 +235,7 @@ const S=[
  {id:'P.12',n:'Výtvarná a filmová výchova',st:[1,2],o:'Umění a kultura'},
  {id:'P.13',n:'Polytechnická výchova a praktické činnosti',st:[1,2],o:'Člověk, jeho osobnost a svět práce'}
 ];
-const E={
- E01:{n:'Klidné nosní dýchání',v:'od 6 let',b:'a',bl:'A běžná třída',d:'2–3 min',p:['Žáci sedí vzpřímeně, ruce volně na stehnech.','Dýchají nosem, ústa zavřená, bez snahy dech prohlubovat.','Pedagog vede krátkou pozornost: kudy vzduch proudí, je chladný, nebo teplý?']},
- E02:{n:'Počítaný dech',v:'od 7 let',b:'a',bl:'A běžná třída',d:'2 min',p:['Žáci v klidu počítají své nádechy po dobu jedné minuty.','Počet si zapíší, nikdo ho neporovnává nahlas.','Výsledek je pozorování, ne výkon ani diagnóza.']},
- E03:{n:'Dlaně na břiše',v:'od 6 let',b:'a',bl:'A běžná třída',d:'2 min',p:['Jedna dlaň na hrudníku, druhá na břiše.','Žák pozoruje, která ruka se při nádechu zvedá víc.','Bez nucení, jen uvědomění.']},
- E04:{n:'Zklidňující delší výdech',v:'od 8 let',b:'b',bl:'B se zvýšenou pozorností',d:'2–3 min',p:['Nádech nosem, výdech nosem o něco pomaleji.','Pokud se žák necítí dobře, přechází na volné dýchání.','Vhodné po pohybu nebo před soustředěnou prací.']},
- E05:{n:'Bzučivý výdech',v:'od 6 let',b:'a',bl:'A běžná třída',d:'1–2 min',p:['Nádech nosem, výdech se zavřenými ústy s tichým bzučením.','Žáci vnímají vibrace v obličeji a hrudníku.']},
- E06:{n:'Kontrolní pauza (CP)',v:'2. stupeň',b:'c',bl:'C jen s odborným vedením',d:'—',p:['Měření není běžnou součástí výuky.','Provádí se jen podle metodických a bezpečnostních pravidel Databáze EDU DECH.']}
-};
+let E={},G=[],REG='';
 const F={
  'PL-MAT-03-01':{n:'Počítáme nádechy',t:'Pracovní list',s:2},
  'PL-MAT-07-01':{n:'Procenta z dat třídy',t:'Pracovní list',s:2},
@@ -251,13 +246,13 @@ const F={
  'N2':{n:'N.2 Informace pro zákonné zástupce a souhlas',t:'Formulář',s:2}
 };
 const T=[
- {id:'mat1',pr:'P.3',st:1,r:[2,3],n:'Sčítání do 20 s počítaným dechem',min:45,c:'Žák sčítá a porovnává čísla do 20 na vlastních datech z pozorování dechu.',h:[['Zklidnění',3,'Klidné nosní dýchání vsedě, pozornost na proudění vzduchu.'],['Pozorování',5,'Počítaný dech: každý žák si zapíše počet nádechů za minutu.'],['Práce s čísly',25,'Pracovní list: dvojice sčítají a porovnávají svá čísla, kdo má víc, o kolik.'],['Reflexe',7,'Jak se cítím po zklidnění? Nikdo nemá „správné“ číslo.'],['Ukončení',5,'Krátký bzučivý výdech.']],k:'K12',ko:['k učení','k řešení problémů'],pt:['OSV: sebepoznání'],e:['E01','E02','E05'],f:['PL-MAT-03-01','N1']},
- {id:'mat2',pr:'P.3',st:1,r:[4,5],n:'Rytmus a číselné řady',min:20,c:'Žák rozpozná a doplní pravidelnost v číselné řadě s oporou o rytmus dechu.',h:[['Úvod',3,'Dlaně na břiše: vnímáme pravidelnost nádechu a výdechu.'],['Řady',12,'Doplňování řad 2, 4, 6… v rytmu výdechu.'],['Reflexe',5,'Kde ještě v životě potkáváme pravidelnost?']],k:'K13',ko:['k učení'],pt:['OSV: rozvoj schopností poznávání'],e:['E03'],f:[]},
- {id:'mat3',pr:'P.3',st:2,r:[7],n:'Procenta a diagramy z dat třídy',min:45,c:'Žák převede naměřená data na procenta a sestaví výsečový diagram.',h:[['Zklidnění',3,'Klidné nosní dýchání.'],['Sběr dat',7,'Počítaný dech, anonymní zápis do tabulky třídy.'],['Výpočty',25,'Rozdělení do intervalů, výpočet procent, výsečový diagram.'],['Interpretace',7,'Co data říkají a co ne. Nejde o hodnocení žáků.'],['Ukončení',3,'Zklidňující delší výdech.']],k:'K14',ko:['k řešení problémů','komunikativní'],pt:['OSV: sebepoznání','MV: kritické čtení dat'],e:['E01','E02','E04'],f:['PL-MAT-07-01','MK-MAT-07']},
+ {id:'mat1',pr:'P.3',st:1,r:[2,3],n:'Sčítání do 20 s počítaným dechem',min:45,c:'Žák sčítá a porovnává čísla do 20 na vlastních datech z pozorování dechu.',h:[['Zklidnění',3,'Klidné nosní dýchání vsedě, pozornost na proudění vzduchu.'],['Pozorování',5,'Počítaný dech: každý žák si zapíše počet nádechů za minutu.'],['Práce s čísly',25,'Pracovní list: dvojice sčítají a porovnávají svá čísla, kdo má víc, o kolik.'],['Reflexe',7,'Jak se cítím po zklidnění? Nikdo nemá „správné“ číslo.'],['Ukončení',5,'Krátký bzučivý výdech.']],k:'K12',ko:['k učení','k řešení problémů'],pt:['OSV: sebepoznání'],e:['B2','B4','R2'],f:['PL-MAT-03-01','N1']},
+ {id:'mat2',pr:'P.3',st:1,r:[4,5],n:'Rytmus a číselné řady',min:20,c:'Žák rozpozná a doplní pravidelnost v číselné řadě s oporou o rytmus dechu.',h:[['Úvod',3,'Dlaně na břiše: vnímáme pravidelnost nádechu a výdechu.'],['Řady',12,'Doplňování řad 2, 4, 6… v rytmu výdechu.'],['Reflexe',5,'Kde ještě v životě potkáváme pravidelnost?']],k:'K13',ko:['k učení'],pt:['OSV: rozvoj schopností poznávání'],e:['R1'],f:[]},
+ {id:'mat3',pr:'P.3',st:2,r:[7],n:'Procenta a diagramy z dat třídy',min:45,c:'Žák převede naměřená data na procenta a sestaví výsečový diagram.',h:[['Zklidnění',3,'Klidné nosní dýchání.'],['Sběr dat',7,'Počítaný dech, anonymní zápis do tabulky třídy.'],['Výpočty',25,'Rozdělení do intervalů, výpočet procent, výsečový diagram.'],['Interpretace',7,'Co data říkají a co ne. Nejde o hodnocení žáků.'],['Ukončení',3,'Zklidňující delší výdech.']],k:'K14',ko:['k řešení problémů','komunikativní'],pt:['OSV: sebepoznání','MV: kritické čtení dat'],e:['B2','B4','B5'],f:['PL-MAT-07-01','MK-MAT-07']},
  {id:'mat4',pr:'P.3',st:2,r:[8,9],n:'Grafy funkcí: dech v klidu a po pohybu',min:45,c:'Žák sestrojí a porovná dva spojnicové grafy.',h:[],stav:'DOPLNIT'},
- {id:'cj1',pr:'P.1',st:1,r:[2],n:'Hlasité čtení s klidným dechem',min:20,c:'Žák čte plynule a v přirozených dechových pauzách.',h:[['Rozdýchání',3,'Bzučivý výdech, uvolnění obličeje.'],['Čtení',12,'Čtení po větách, nádech na tečce a čárce.'],['Reflexe',5,'Kde se mi četlo lehce?']],k:'K03',ko:['komunikativní'],pt:['OSV: komunikace'],e:['E05','E01'],f:['PL-CJ-02-01']},
- {id:'rk1',pr:'P.15',st:1,r:[1,2,3,4,5],n:'Ranní dechová chvilka',min:5,c:'Třída začíná den společným zklidněním.',h:[['Chvilka',5,'Klidné nosní dýchání a dlaně na břiše, krátké sdílení.']],k:'K70',ko:['personální a sociální'],pt:['OSV: psychohygiena'],e:['E01','E03'],f:['PL-RK-01']},
- {id:'tv1',pr:'P.10',st:2,r:[6,7,8,9],n:'Zklidnění po zátěži',min:10,c:'Žák po pohybu vědomě zklidní dech a pozoruje návrat do klidu.',h:[['Vydýchání',4,'Volná chůze, nosní dýchání podle možností.'],['Zklidnění',4,'Zklidňující delší výdech vsedě.'],['Reflexe',2,'Jak rychle se dech vrátil?']],k:'K60',ko:['k učení'],pt:['OSV: sebepoznání'],e:['E04','E01'],f:[]}
+ {id:'cj1',pr:'P.1',st:1,r:[2],n:'Hlasité čtení s klidným dechem',min:20,c:'Žák čte plynule a v přirozených dechových pauzách.',h:[['Rozdýchání',3,'Bzučivý výdech, uvolnění obličeje.'],['Čtení',12,'Čtení po větách, nádech na tečce a čárce.'],['Reflexe',5,'Kde se mi četlo lehce?']],k:'K03',ko:['komunikativní'],pt:['OSV: komunikace'],e:['R2','B2'],f:['PL-CJ-02-01']},
+ {id:'rk1',pr:'P.15',st:1,r:[1,2,3,4,5],n:'Ranní dechová chvilka',min:5,c:'Třída začíná den společným zklidněním.',h:[['Chvilka',5,'Klidné nosní dýchání a dlaně na břiše, krátké sdílení.']],k:'K70',ko:['personální a sociální'],pt:['OSV: psychohygiena'],e:['B2','R1'],f:['PL-RK-01']},
+ {id:'tv1',pr:'P.10',st:2,r:[6,7,8,9],n:'Zklidnění po zátěži',min:10,c:'Žák po pohybu vědomě zklidní dech a pozoruje návrat do klidu.',h:[['Vydýchání',4,'Volná chůze, nosní dýchání podle možností.'],['Zklidnění',4,'Zklidňující delší výdech vsedě.'],['Reflexe',2,'Jak rychle se dech vrátil?']],k:'K60',ko:['k učení'],pt:['OSV: sebepoznání'],e:['B5','B2'],f:[]}
 ].map(t=>({stav:'HOTOVO',...t}));
 const A=['Jazyk a jazyková komunikace','Matematika a její aplikace','Informatika','Člověk a jeho svět','Člověk a společnost','Geografie','Člověk a příroda','Umění a kultura','Člověk, zdraví a bezpečí','Člověk, jeho osobnost a svět práce'];
 const C={
@@ -319,7 +314,7 @@ const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function search(q){
  const n=norm(q),out=[];
  for(const t of T)if(t.stav==='HOTOVO'&&norm(t.n+' '+t.c).includes(n))out.push(row('topic',t.id,t.n,'Téma · '+subj(t.pr).n));
- for(const[k,e]of Object.entries(E))if(norm(e.n+' '+e.p.join(' ')).includes(n))out.push(row('ex',k,e.n,'Cvičení · '+e.v));
+ for(const[k,e]of Object.entries(E)){if(!TXT['E'+k]){const d=document.createElement('div');d.innerHTML=e.h||'';TXT['E'+k]=d.textContent.replace(/\s+/g,' ')}if(norm(k+' '+e.n+' '+TXT['E'+k]).includes(n))out.push(row('ex',k,k+' '+e.n,'Cvičení · '+e.v))}
  for(const c of Object.keys(C))if(norm(C[c][0]).includes(n))out.push(row('chap',c,C[c][0],'Kapitola'));
  for(const c of Object.keys(K))K[c].sec.forEach((x,i)=>{
   const tt=norm(x.t).includes(n),tx=plain(c,i),j=norm(tx).indexOf(n);
@@ -341,6 +336,7 @@ const row=(a,id,b,s)=>`<button class="row" data-a="${a}" data-id="${id}"><div><b
 const tags=b=>`<span class="tag ${E[b].b}">${E[b].bl}</span>`;
 const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic">PDF</span><div><b>${F[k].n}</b><span>${F[k].t} · ${F[k].s} str.</span></div><em>${svg('dl')}</em></button>`;
 
+const dbList=()=>G.map(g=>`<div class="lbl">${esc(g.id)} · ${esc(g.n)}</div>${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)+(E[c].b==='c'?' · ODBORNÉ VEDENÍ':'')):'').join('')}`).join('');
 const views={
  home(){
   return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
@@ -356,7 +352,7 @@ const views={
  dil(){
   const d=D.find(x=>x.id===st.id);
   let extra='';
-  if(d.id==='III')extra=`<div class="lbl">Karty dechových cvičení</div>${Object.entries(E).map(([k,e])=>row('ex',k,e.n,e.v+' · '+e.bl)).join('')}`;
+  if(d.id==='III')return [top(d.id+'. '+d.n,'Metodický systém'),`<div class="hero"><h4>${d.n}</h4><p>${d.q}.</p></div>${REG?row('reg','reg','Registr databáze cvičení a měření','Přehled všech '+Object.keys(E).length+' karet'):'<p class="note">Načítám databázi…</p>'}${dbList()}`];
   if(d.id==='IV')extra=`<div class="lbl">Předměty</div>${S.slice().sort((a,b)=>+a.id.slice(2)-+b.id.slice(2)).map(s=>{const n=live(s.id).length;return row('subj',s.id,s.id+' '+s.n,n?n+(n===1?' téma':n<5?' témata':' témat'):'připravujeme')}).join('')}`;
   if(d.id==='V')extra=`<div class="lbl">Vzdělávací oblasti RVP ZV</div>${A.map((a,i)=>{const n=inArea(a).length;return row('area',i,a,n?n+' karet':'připravujeme')}).join('')}`;
   const chs=d.ch.map(c=>{const n=K[c]?K[c].sec.length:C[c][1].length;return row('chap',c,(/^\d/.test(c)?c+'. ':'')+C[c][0],(n?n+' částí':'Kapitola')+(K[c]?' · k přečtení':''))}).join('');
@@ -417,7 +413,7 @@ const views={
     <div><dt>Průřezová témata</dt><dd>${t.pt.map(x=>`<span class="tag">${x}</span>`).join('')}</dd></div>
     <div><dt>Bezpečnost</dt><dd>Účast je dobrovolná, žák může aktivitu kdykoli vynechat. Cvičení vybírá pedagog podle věku, stavu žáků a cíle hodiny.</dd></div></dl>
     <div class="lbl">Souvisí s metodikou</div>${row('chap','8','8. Etické a bezpečnostní principy','Díl I')}${row('chap','5','5. Pedagogické zásady práce učitele','Díl I')}`,
-   cviceni:`<p style="margin-top:0;font-size:15px;color:var(--mut)">Doporučená cvičení z Databáze. Výběr je na vás.</p>${t.e.map(k=>row('ex',k,E[k].n,E[k].v+' · '+E[k].d)).join('')}`,
+   cviceni:`<p style="margin-top:0;font-size:15px;color:var(--mut)">Doporučená cvičení z Databáze. Výběr je na vás.</p>${t.e.filter(k=>E[k]).map(k=>row('ex',k,k+' '+E[k].n,E[k].v+' · '+E[k].d)).join('')}`,
    soubory:t.f.length?t.f.map(fileBtn).join(''):'<div class="empty"><b>Zatím bez pracovních listů</b>Doplní se, až budou hotové.</div>'
   }[st.tab];
   return [top(s.n,t.r.join('., ')+'. ročník · '+t.min+' min')+star('topic',t.id,t.n,s.n+' · téma'),
@@ -425,28 +421,33 @@ const views={
  },
  ex(){
   const e=E[st.id];
-  return [top(e.n,'Databáze cvičení · '+st.id)+star('ex',st.id,e.n,'Cvičení · '+e.v),
-   `<div class="hero"><h4>${e.n}</h4><p>${e.v} · ${e.d}</p></div>${tags(st.id)}
-    <div class="lbl">Postup</div><ol class="steps">${e.p.map((x,i)=>`<li><div class="m">${i+1}</div><div><p>${x}</p></div></li>`).join('')}</ol>
+  if(!e)return [top(st.id,'Databáze cvičení'),'<p class="note">Načítám kartu…</p>'];
+  return [top(st.id+' '+e.n,'Databáze cvičení · '+(G.find(g=>g.id===e.g)||{}).n)+star('ex',st.id,e.n,'Cvičení '+st.id),
+   `<div class="hero"><h4>${esc(st.id)} ${esc(e.n)}</h4><p>${esc(e.v)}${e.d?' · '+esc(e.d):''}</p></div>${e.sub?`<p class="cardsub">${esc(e.sub)}</p>`:''}${tags(st.id)}
+    ${e.b!=='c'&&typeof openClass==='function'&&e.p.length?`<button class="clsbtn" data-a="cls" data-id="${st.id}">${svg('full')}Ve třídě: na celou obrazovku</button>`:''}
+    <div class="doc">${e.h}</div>
     <div class="lbl">Použito v tématech</div>${T.filter(t=>t.stav==='HOTOVO'&&(t.e||[]).includes(st.id)).map(t=>row('topic',t.id,t.n,subj(t.pr).n)).join('')||'<p class="note">Zatím v žádném tématu.</p>'}`]
  },
+
  db(){
-  return [`<div><h3 style="margin:0">Databáze cvičení</h3><small style="color:var(--mut)">Díl III · jediné místo s postupy</small></div>`,
-   `<div class="chips"><span class="tag a">A běžná třída</span><span class="tag b">B se zvýšenou pozorností</span><span class="tag c">C jen s odborným vedením</span></div>
-    ${Object.entries(E).map(([k,e])=>row('ex',k,e.n,e.v+' · '+e.bl)).join('')}`]
+  return [`<div><h3 style="margin:0">Databáze cvičení a měření</h3><small style="color:var(--mut)">Díl III · ${Object.keys(E).length} metodických karet</small></div>`,
+   `<div class="chips"><span class="tag a">bez odborného vedení</span><span class="tag c">ODBORNÉ VEDENÍ</span></div>
+    ${REG?row('reg','reg','Registr databáze cvičení a měření','Přehledová tabulka všech karet'):'<p class="note">Načítám databázi…</p>'}${dbList()}`]
  },
+ reg(){return [top('Registr databáze','Díl III · Databáze cvičení a měření'),`<div class="doc">${REG}</div>`]},
+ grp(){const g=G.find(x=>x.id===st.id)||{};return [top(g.t||g.n||'','Díl III · Databáze cvičení a měření'),`<div class="doc">${g.intro||''}</div><div class="lbl">Karty</div>${(g.cards||[]).map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)):'').join('')}`]},
  files(){
   const g={};for(const[k,f]of Object.entries(F))(g[f.t]=g[f.t]||[]).push(k);
   return [`<div><h3 style="margin:0">Ke stažení</h3><small style="color:var(--mut)">Pracovní listy, karty, přílohy</small></div>`,
    Object.entries(g).map(([t,ks])=>`<div class="lbl">${t}</div>${ks.map(fileBtn).join('')}`).join('')]
  }
 };
-const tabsOf={home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files'};
+const tabsOf={home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',reg:'db',grp:'db'};
 function draw(){
  const v=st.v;let c='';
  if(v==='dil')c=DC[st.id];else if(v==='chap')c=DC[/^\d/.test(st.id)?chapDil(st.id):st.id];else if(v==='sub')c=DC[chapDil(st.id.split('|')[0])]||DC[st.id.split('|')[0]];
  else if(v==='area')c=AC[st.id];else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
- else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db')c=DC.III;else if(v==='files')c=DC.VI;
+ else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files')c=DC.VI;
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
  const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;
  const cur=tabsOf[st.v];
@@ -466,6 +467,8 @@ $('app').addEventListener('click',ev=>{
  else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw()}
  else if(a==='stage'){st.stage=+id;st.gr=0;try{localStorage.setItem('ed-stage',id)}catch(e){}draw()}
  else if(a==='gr'){st.gr=+id;draw()}
+ else if(a==='reg')go('reg',{id});
+ else if(a==='grp')go('grp',{id});
  else if(a==='fav'){const v=b.dataset.v;if(isFav(v,id))FAV=FAV.filter(f=>!(f.v===v&&f.id===id));else FAV.unshift({v,id,t:b.dataset.t,s:b.dataset.s});lss('ed-fav',FAV);draw()}
  else if(a==='subx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
@@ -476,7 +479,8 @@ const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classLi
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-window.fetch&&['dil-I','dil-II'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{K=Object.assign(K,j);draw()}).catch(()=>{}));
+const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
+window.fetch&&['dil-I','dil-II','dil-III'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else K=Object.assign(K,j);draw()}).catch(()=>{}));
 applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();
 }
