@@ -74,7 +74,11 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .phone[data-th=light]{color-scheme:light}.phone[data-th=dark]{color-scheme:dark}
 .thm{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;display:grid;place-items:center;flex:none}
 .thm svg{width:22px;height:22px}
-.look{margin-top:22px}
+.bg{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;flex:none}
+.bg span{padding:0 6px 0 8px;color:var(--mut);font-weight:600}
+.bg button{border:0;background:none;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+.bg button[aria-pressed=true]{background:var(--deep);color:#fff}
+@media(max-width:360px){.bg span{display:none}}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);margin:20px 0 8px}
 .row{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;min-height:56px}
 .row b{display:block;font-size:16px;line-height:1.25}
@@ -272,10 +276,10 @@ const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic
 
 const views={
  home(){
-  return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><button class="thm" data-a="thm" aria-label="Přepnout světlý / tmavý vzhled">${svg(dark()?'sun':'moon')}</button>`,
+  return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
   `<button class="teach" data-a="tab" data-id="teach"><b>Pro učitele: Co dnes učíte?</b><span>Předmět › téma › hotová hodina s PDF</span><em>›</em></button>
    <div class="lbl">Metodický systém EDU DECH</div>
-   <div class="dils">${D.map(d=>`<button class="dil" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div><div class="lbl look">Vzhled</div><div class="seg seg3">${[['light','Světlý'],['dark','Tmavý'],['auto','Podle zařízení']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div>`]
+   <div class="dils">${D.map(d=>`<button class="dil" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`]
  },
  dil(){
   const d=D.find(x=>x.id===st.id);
