@@ -302,14 +302,14 @@ const views={
  },
  subj(){
   const s=subj(st.id);let ts=live(s.id).filter(t=>t.st===st.stage);
-  const grades=[...new Set(ts.flatMap(t=>t.r))].sort((a,b)=>a-b);
+  const grades=st.stage===1?[1,2,3,4,5]:[6,7,8,9];
   if(st.gr&&!grades.includes(st.gr))st.gr=0;
   if(st.gr)ts=ts.filter(t=>t.r.includes(st.gr));
   const segs=s.st.length>1?`<div class="seg">${[1,2].map(n=>`<button data-a="stage" data-id="${n}" aria-pressed="${st.stage===n}">${n}. stupeň</button>`).join('')}</div>`:'';
   return [top(s.n,s.id+' · '+s.o),
-  `${segs}${grades.length>1?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
+  `${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
    <div class="lbl">Témata</div>
-   ${ts.length?ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):`<div class="empty"><b>Pro tento stupeň zatím nic</b>Témata přibývají postupně. Mezitím můžete vybrat cvičení z databáze.<br><br><button class="chip" data-a="tab" data-id="db">Otevřít Databázi cvičení</button></div>`}`]
+   ${ts.length?ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):`<div class="empty"><b>${st.gr?'Pro '+st.gr+'. ročník':'Pro tento stupeň'} zatím nic</b>Témata přibývají postupně. Mezitím můžete vybrat cvičení z databáze.<br><br><button class="chip" data-a="tab" data-id="db">Otevřít Databázi cvičení</button></div>`}`]
  },
  topic(){
   const t=T.find(x=>x.id===st.id),s=subj(t.pr);
