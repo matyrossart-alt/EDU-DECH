@@ -374,6 +374,15 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .home-hero .stats{margin-top:8px!important;gap:6px!important}.home-hero .stats span{font-size:12px!important;padding:2px 9px!important}.home-hero .stats b{font-size:12.5px!important}
 .home-hero svg{width:130px!important;height:76px!important;bottom:-4px!important}
 @media(max-width:600px){.home-hero p{white-space:normal;padding-right:0}}
+
+.web .read.solo{grid-template-columns:minmax(0,78ch)!important}.read.solo .rside{display:none!important}
+.web .scr>.read{width:100%}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:.4em 0 1.2em}
+.lcard{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c,var(--deep)) 25%,var(--line));background:var(--card);text-decoration:none!important;color:var(--ink)!important;transition:transform .15s,border-color .15s,box-shadow .15s}
+.lcard:hover{transform:translateY(-2px);border-color:#C99A3B;box-shadow:0 10px 20px -14px #8E6114}
+.lcard i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--deep)) 14%,var(--card));color:light-dark(var(--c,var(--deep)),#E2C07A)}.lcard i svg{width:18px;height:18px}
+.lcard b{display:block;font-size:14.5px;line-height:1.3;color:var(--ink)}.lcard small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.doc a.ulink{font-family:Figtree,system-ui,sans-serif;font-size:.88em;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--deep)) 10%,transparent);text-decoration:none;white-space:nowrap}.doc p.note{font-style:italic;color:var(--mut);font-size:.92em}
 @media print{.rside,.phead .pmeta,.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
@@ -468,7 +477,7 @@ const D=[
 const ic={
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  ex:'<path d="M4 12c3-5 5 5 8 0s5 5 8 0"/><path d="M4 18c3-5 5 5 8 0s5 5 8 0" opacity=".5"/><path d="M4 6c3-5 5 5 8 0s5 5 8 0" opacity=".5"/>',
- book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
  dl:'<path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -651,6 +660,25 @@ const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'ho
 
 const KT=['Funkční dýchání','Dechová gramotnost','Dechový návyk','Dechová regulace','Dechová aktivita','Dechová rutina','Dechový stereotyp','Sebeuvědomování dechu','Aktuální stav žáka','Aplikační pedagogická praxe','Pedagogická implementace','Pedagogické pozorování','Pedagogické monitorování','Pedagogické měření','Odborné vedení','EDU moment','Bezpečnost dechové aktivity','Dobrovolnost','Individualizace','Inkluzivní přístup','Psychická pohoda','wellbeing','Hranice pedagogických kompetencí','Ochrana osobních údajů','Kontrolní pauza','Kadencované dýchání','Spirometrie','Klíčové kompetence','Seberegulace','Bránice','Dýchání nosem'].map(t=>new RegExp('(?<![\\p{L}])'+t.split(/\s+/).map(w=>w.length>4?w.slice(0,Math.max(4,w.length-2))+'\\p{L}*':w).join('\\s+')+'(?![\\p{L}])','iu'));
 const SKIP='H1,H2,H3,H4,H5,H6,STRONG,B,A,TH,BUTTON,MARK';
+function lcards(doc){
+ const mk=(h,t)=>{let u;try{u=new URL(h)}catch(e){return null}const c=document.createElement('a');c.className='lcard';c.href=h;c.target='_blank';c.rel='noopener';c.innerHTML='<i>'+svg('ext')+'</i><span><b></b><small></small></span>';c.querySelector('b').textContent=t||u.hostname.replace(/^www\./,'');c.querySelector('small').textContent=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.replace(/\/$/,''):'');return c};
+ doc.querySelectorAll('p').forEach(p=>{if(p.closest('td,th,.lcard'))return;const items=[],left=[];let title='',ok=true,n=0;
+  for(const ch of [...p.childNodes]){const tx=ch.textContent.trim();if(!tx){continue}
+   if(/^https?:\/\/\S+$/.test(tx)){if(ch.nodeName==='A'&&ch.getAttribute('href'))n++;items.push([ch.nodeName==='A'?ch.getAttribute('href'):tx,title]);title='';continue}
+   if(/^(STRONG|B)$/.test(ch.nodeName)){if(title){ok=false;break}title=tx.replace(/\.$/,'');continue}
+   if(ch.nodeName==='EM'&&items.length){left.push(ch);continue}ok=false;break}
+  if(!ok||!items.length||title)return;const w=document.createElement('div');w.className='lcards';items.forEach(([h,t])=>{const c=mk(h,t);c&&w.append(c)});p.before(w);
+  if(left.length){const q=document.createElement('p');q.className='note';left.forEach(e=>q.append(e));p.before(q)}p.remove()});
+ const tw=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,.lcard')?2:/https?:\/\/\S+/.test(n.textContent)?1:2});const tn=[];while(tw.nextNode())tn.push(tw.currentNode);
+ tn.forEach(n=>{const parts=n.textContent.split(/(https?:\/\/[^\s<>)]+[^\s<>).,;])/);if(parts.length<2)return;const fr=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const a=document.createElement('a');a.href=x;a.target='_blank';a.rel='noopener';a.className='ulink';let u;try{u=new URL(x);a.textContent=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?' ›':'')}catch(e){a.textContent=x}a.title=x;fr.append(a)}else if(x)fr.append(x)});n.replaceWith(fr)});
+ doc.querySelectorAll('p').forEach(p=>{if(p.closest('td,th'))return;const el=[...p.children],a=el.filter(e=>e.nodeName==='A');
+  if(a.length!==1||el.some(e=>!/^(A|STRONG|B|BR|EM)$/.test(e.nodeName)))return;const rest=[...p.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(rest.length>2)return;
+  const h=a[0].getAttribute('href')||'';if(!/^https?:/.test(h))return;let u;try{u=new URL(h)}catch(e){return}
+  const at=a[0].textContent.trim(),st=el.find(e=>e.nodeName!=='A'&&e.nodeName!=='BR');const t=(st?st.textContent.trim():'')||(/^https?:/.test(at)?'':at)||u.hostname.replace(/^www\./,'');
+  const c=document.createElement('a');c.className='lcard';c.href=h;c.target='_blank';c.rel='noopener';
+  c.innerHTML='<i>'+svg('ext')+'</i><span><b></b><small></small></span>';c.querySelector('b').textContent=t;c.querySelector('small').textContent=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.replace(/\/$/,''):'');p.replaceWith(c)});
+ let run=[];const fl=()=>{if(run.length){const w=document.createElement('div');w.className='lcards';run[0].before(w);w.append(...run)}run=[]};[...doc.children].forEach(ch=>{if(ch.classList.contains('lcard'))run.push(ch);else fl()});fl();
+}
 function tidy(doc){
  doc.querySelectorAll('p,li').forEach(p=>{const kids=[...p.childNodes].filter(n=>!(n.nodeType===3&&!n.textContent.trim()));
   if(kids.length===1&&kids[0].nodeName==='STRONG'){const t=p.textContent.trim();
@@ -674,7 +702,8 @@ function draw(){
  else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
  else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files')c=DC.VI;
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
- const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;document.querySelectorAll('#scr .doc').forEach(tidy);{const o=document.querySelector('#scr .otp'),d=document.querySelector('#scr .rmain .doc');if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
+ const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;if(['reg','grp','ex','aintro','topic'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
+document.querySelectorAll('#scr .doc').forEach(tidy);document.querySelectorAll('#scr .doc').forEach(lcards);{const o=document.querySelector('#scr .otp'),d=(document.querySelector('#scr .rmain .doc.mainDoc')||document.querySelector('#scr .rmain .doc'));if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length<2&&!o.parentElement.querySelector('.toc'))o.closest('.read').classList.add('solo');if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
  $('nav').innerHTML=[['home','Metodika','book'],['teach','Pro učitele','home'],['db','Cvičení','ex'],['files','Ke stažení','dl']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}">${svg(i)}${l}</button>`).join('')+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
  const q=$('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
