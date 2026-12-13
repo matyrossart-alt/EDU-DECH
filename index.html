@@ -523,7 +523,7 @@ const ic={prt:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
 const st={v:'home',tab:'hodina',stage:1,gr:0,q:''};
 try{st.stage=+localStorage.getItem('ed-stage')||1}catch(e){}
-let theme='light';try{theme=localStorage.getItem('ed-theme')||'light'}catch(e){}
+let theme='light';try{theme=localStorage.getItem('ed-theme')||'light';if(theme==='warm'){theme='light';localStorage.setItem('ed-theme','light')}}catch(e){}
 const mqd=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>theme==='dark'||(theme==='auto'&&mqd.matches);
 const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
@@ -572,7 +572,7 @@ const GC={B:'#1D5C5A',R:'#2E7D78',OA:'#8E6114',M:'#7D5713'};
 const dbList=()=>G.map(g=>`<div class="ghd" style="--g:${GC[g.id]||'#1D5C5A'}"><i>${esc(g.id)}</i><b>${esc(g.n)}</b><span>${g.cards.length} ${g.cards.length===1?'karta':g.cards.length<5?'karty':'karet'}</span></div><div style="--c:${GC[g.id]||'#1D5C5A'}">${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)+(E[c].b==='c'?' · ODBORNÉ VEDENÍ':'')):'').join('')}</div>`).join('');
 const views={
  home(){
-  return [`<div class="logo">EDU <i>DECH</i></div><input class="search tsearch" id="q" type="search" placeholder="Hledat v celé metodice…" value="${esc(st.q)}" aria-label="Hledat v celé metodice">${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
+  return [`<div class="logo">EDU <i>DECH</i></div><input class="search tsearch" id="q" type="search" placeholder="Hledat v celé metodice…" value="${esc(st.q)}" aria-label="Hledat v celé metodice">${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
   `
    ${st.q.trim().length>1?(()=>{const r=search(st.q.trim());return `<div class="lbl">Nalezeno: ${r.length}</div>`+(r.slice(0,40).join('')||'<p class="empty">Nic nenalezeno.</p>')})():`
    
