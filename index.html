@@ -61,20 +61,27 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .hello{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 14px}
 .search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{border:0;text-align:left;background:var(--sky);border-radius:16px;padding:14px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tile{border:0;text-align:left;background:color-mix(in srgb,var(--c,var(--deep)) 13%,var(--card));border-radius:16px;padding:14px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
 .tile b{font-size:16px;line-height:1.2}
 .tile span{font-size:13px;color:var(--mut)}
-.tile.off{background:var(--soft);opacity:.75}
+.tile.off{background:var(--soft);opacity:.8}
+.tile i{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.tile.off i{background:var(--mut)}
 .tile.off b{color:var(--mut)}
 .teach{width:100%;border:0;text-align:left;cursor:pointer;background:var(--acc);color:#1f1a10;border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-top:4px}
 .teach b{font-size:19px;line-height:1.2}.teach span{grid-column:1;font-size:14px;opacity:.9}.teach em{grid-row:1/3;grid-column:2;font-style:normal;font-size:26px}
-.dil{width:100%;border:0;text-align:left;cursor:pointer;background:var(--sky);border-radius:14px;padding:12px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px;min-height:64px}
-.dil i{font-style:normal;font-weight:800;width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:15px}
+.dil{width:100%;border:0;text-align:left;cursor:pointer;background:color-mix(in srgb,var(--c) 14%,var(--card));border-radius:14px;padding:12px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px;min-height:64px}
+.dil i{font-style:normal;font-weight:800;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px}
 .dil b{display:block;font-size:16px;line-height:1.2}.dil span{font-size:13px;color:var(--mut)}.dil em{font-style:normal;color:var(--mut);font-size:20px}
 .phone[data-th=light]{color-scheme:light}.phone[data-th=dark]{color-scheme:dark}
 .phone{color:var(--ink)}
 .phone[data-th=warm]{color-scheme:light;--bg:#FBF6EC;--card:#FFFBF2;--soft:#F5EAD3;--sky:#F0E0BC;--line:#E3D0A8;--mut:#5c5341}
-.top{flex-wrap:wrap}
+.top{flex-wrap:wrap;border-bottom:4px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,transparent) 9%,var(--card))}
+.top .back{background:color-mix(in srgb,var(--c,var(--deep)) 16%,var(--card))}
+.row b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--line));margin-right:8px;vertical-align:1px}
+.home-hero{position:relative;border-radius:20px;padding:18px;margin-bottom:14px;color:#fff;background:#1D5C5A;overflow:hidden}
+.home-hero h4{margin:0 0 4px;font-size:22px;line-height:1.1;position:relative}.home-hero p{margin:0;color:#BFE0DA;font-size:14px;position:relative;max-width:30ch}
+.home-hero svg{position:absolute;right:-10px;bottom:-6px;width:190px;height:110px}
 .thm{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;display:grid;place-items:center;flex:none}
 .thm svg{width:22px;height:22px}
 .bg{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;flex:none}
@@ -98,8 +105,8 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .tag.a{background:#d8f3df;color:#14532d}.tag.b{background:#fff1c7;color:#6b4a00}.tag.c{background:#ffd9d1;color:#8a1c06}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-16px -16px 16px;padding:0 12px;background:var(--card);position:sticky;top:-16px;z-index:1}
 .tabs button{border:0;background:none;padding:12px 10px;font-weight:700;color:var(--mut);cursor:pointer;flex:none;border-bottom:3px solid transparent;min-height:48px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
-.hero{background:var(--deep);color:#fff;border-radius:18px;padding:16px;margin-bottom:16px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c,var(--acc))}
+.hero{background:var(--c,var(--deep));background-image:radial-gradient(circle at 100% 0,#ffffff26 0 70px,transparent 71px),radial-gradient(circle at 100% 0,#ffffff14 0 120px,transparent 121px);color:#fff;border-radius:18px;padding:16px;margin-bottom:16px}
 .hero h4{margin:0 0 6px;font-size:21px;line-height:1.15}
 .hero p{margin:0;color:#BFE0DA;font-size:15px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -241,6 +248,8 @@ const C={
  '21':['Přílohy',[]],
  '22':['O autorce',[]]
 };
+const DC={I:'#1D5C5A',II:'#2F5F8A',III:'#8E6114',IV:'#B5523B',V:'#7A4B8C',VI:'#4F6B3A'};
+const AC=['#B5523B','#2F5F8A','#4A5BA8','#2E7D78','#8A5A2B','#3D7A5A','#4F7A2A','#8A3F7A','#B03A48','#8E6114'];
 const D=[
  {id:'I',n:'Teoretická východiska',f:'Odborný, pedagogický a bezpečnostní rámec.',q:'Proč, za jakých podmínek a podle jakých principů',ch:['1','2','3','4','5','6','7','8']},
  {id:'II',n:'Metodická východiska a práce s materiálem',f:'Práce s databází a metodickými kartami, uplatnění v praxi.',q:'Jak s metodikou pracovat',ch:['9','10']},
@@ -273,6 +282,8 @@ const go=(v,p={})=>{hist.push({...st});Object.assign(st,{v,tab:'hodina',...p});d
 const back=()=>{if(hist.length){Object.assign(st,hist.pop());draw()}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 const top=(title,sub)=>`<button class="back" data-a="back" aria-label="Zpět">‹</button><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div>`;
+const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]};
+const chapDil=c=>(D.find(d=>d.ch.includes(c))||D[0]).id;
 const row=(a,id,b,s)=>`<button class="row" data-a="${a}" data-id="${id}"><div><b>${b}</b><span>${s}</span></div><em>›</em></button>`;
 const tags=b=>`<span class="tag ${E[b].b}">${E[b].bl}</span>`;
 const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic">PDF</span><div><b>${F[k].n}</b><span>${F[k].t} · ${F[k].s} str.</span></div><em>${svg('dl')}</em></button>`;
@@ -280,9 +291,10 @@ const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic
 const views={
  home(){
   return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
-  `<button class="teach" data-a="tab" data-id="teach"><b>Pro učitele: Co dnes učíte?</b><span>Předmět › téma › hotová hodina s PDF</span><em>›</em></button>
+  `<div class="home-hero"><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
+   <button class="teach" data-a="tab" data-id="teach"><b>Pro učitele: Co dnes učíte?</b><span>Předmět › téma › hotová hodina s PDF</span><em>›</em></button>
    <div class="lbl">Metodický systém EDU DECH</div>
-   <div class="dils">${D.map(d=>`<button class="dil" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`]
+   <div class="dils">${D.map(d=>`<button class="dil" style="--c:${DC[d.id]}" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`]
  },
  dil(){
   const d=D.find(x=>x.id===st.id);
@@ -316,7 +328,7 @@ const views={
   `<div class="hello">Co dnes učíte?</div>
    <input class="search" id="q" type="search" placeholder="Hledat téma nebo cvičení" value="${st.q.replace(/"/g,'&quot;')}" aria-label="Hledat">
    ${res?(res.length?res.join(''):'<p class="empty">Nic nenalezeno.</p>'):`
-   <div class="grid">${S.map(s=>{const n=live(s.id).length;return `<button class="tile${n?'':' off'}" data-a="subj" data-id="${s.id}"><b>${s.n}</b><span>${n?n+(n===1?' téma':n<5?' témata':' témat'):'připravujeme'}</span></button>`}).join('')}</div>`}`]
+   <div class="grid">${S.map(s=>{const n=live(s.id).length;return `<button class="tile${n?'':' off'}" style="--c:${sc(s)}" data-a="subj" data-id="${s.id}"><i>${s.id}</i><b>${s.n}</b><span>${n?n+(n===1?' téma':n<5?' témata':' témat'):'připravujeme'}</span></button>`}).join('')}</div>`}`]
  },
  subj(){
   const s=subj(st.id);let ts=live(s.id).filter(t=>t.st===st.stage);
@@ -370,6 +382,11 @@ const views={
 };
 const tabsOf={home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files'};
 function draw(){
+ const v=st.v;let c='';
+ if(v==='dil')c=DC[st.id];else if(v==='chap')c=DC[/^\d/.test(st.id)?chapDil(st.id):st.id];else if(v==='sub')c=DC[chapDil(st.id.split('|')[0])]||DC[st.id.split('|')[0]];
+ else if(v==='area')c=AC[st.id];else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
+ else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db')c=DC.III;else if(v==='files')c=DC.VI;
+ const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
  const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;
  const cur=tabsOf[st.v];
  $('nav').innerHTML=[['home','Metodika','book'],['teach','Pro učitele','home'],['db','Cvičení','ex'],['files','Ke stažení','dl']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}">${svg(i)}${l}</button>`).join('');
