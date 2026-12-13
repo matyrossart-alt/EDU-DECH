@@ -440,6 +440,19 @@ dl.kv dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .read .rmain{padding:16px 14px}
 .doc table{background:var(--card)}
 .top{background:light-dark(#ffffffcc,color-mix(in srgb,var(--c,transparent) 9%,var(--card)))!important}
+
+/* --- group nav v2 --- */
+.gnav{display:block!important;margin:20px 0 26px!important}
+.gnav .sl{display:block;margin:0 0 8px!important}
+.gnav .gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.gnav .gg{grid-template-columns:1fr}}
+.gnav button{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px!important;padding:10px 10px 10px 10px!important;border-radius:14px!important;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line))!important;background:var(--card)!important;text-align:left;min-height:60px;box-shadow:0 1px 2px light-dark(#1d5c5a14,transparent);transition:transform .15s,box-shadow .15s}
+.gnav button:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px light-dark(#1d5c5a55,#000)}
+.gnav button i{min-width:38px!important;height:38px!important;border-radius:11px!important;font-size:14px!important;font-weight:800}
+.gnav button b{display:block;font:700 15px/1.25 Lora,Georgia,serif;color:var(--ink)}
+.gnav button small{display:block;font:600 12px/1.3 Figtree,system-ui,sans-serif;color:var(--mut);margin-top:2px}
+.gnav button em{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 14%,var(--card));color:light-dark(var(--g),#E2C07A)}
+.gnav button em svg{width:15px;height:15px;transform:rotate(90deg)}
 /* --- print v2 --- */
 @page{size:A4;margin:16mm 15mm 18mm;@top-right{content:"Metodika EDU DECH";font:9pt Lora,Georgia,serif;color:#5c6b69}@bottom-center{content:counter(page) " / " counter(pages);font:9pt Lora,Georgia,serif;color:#5c6b69}}
 @media print{
@@ -820,7 +833,7 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
  if(st.v==='reg'){const d=document.querySelector('#scr .doc');if(d){const gs=[...d.querySelectorAll(':scope>p')].filter(p=>/^(B|OA|R|M)\s+\S/.test(p.textContent.trim())&&p.querySelector('strong')&&p.textContent.trim().length<60);
   gs.forEach(p=>{p.id='g-'+p.textContent.trim().split(/\s/)[0];p.classList.add('ph','gph')});
   const nv=[...d.querySelectorAll(':scope>h2,:scope>h3')].find(h=>/^Navigace/.test(h.textContent.trim()));
-  if(nv&&gs.length){const w=document.createElement('nav');w.className='gnav';w.innerHTML='<span class="sl">Skupiny</span>'+gs.map(p=>{const t=p.textContent.trim(),k=t.split(/\s/)[0];return `<button data-go="${p.id}" style="--g:${GC[k]||'#1D5C5A'}"><i>${esc(k)}</i>${esc(t.slice(k.length).trim())}</button>`}).join('');w.onclick=e=>{const b=e.target.closest('[data-go]');b&&document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};nv.replaceWith(w)}
+  if(nv&&gs.length){const w=document.createElement('nav');w.className='gnav';w.innerHTML='<span class="sl">Skupiny karet</span><div class="gg">'+gs.map(p=>{const t=p.textContent.trim(),k=t.split(/\s/)[0],nm=t.slice(k.length).trim(),n=((G.find(g=>g.id===k)||{}).cards||[]).length;return `<button data-go="${p.id}" style="--g:${GC[k]||'#1D5C5A'}"><i>${esc(k)}</i><span><b>${esc(nm.charAt(0).toUpperCase()+nm.slice(1))}</b><small>${n} ${n===1?'karta':n>1&&n<5?'karty':'karet'}</small></span><em>${ARW}</em></button>`}).join('')+'</div>';w.onclick=e=>{const b=e.target.closest('[data-go]');b&&document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};nv.replaceWith(w)}
   d.querySelectorAll('td:first-child').forEach(td=>{const k=td.textContent.trim();if(E[k]){td.innerHTML=`<button class="code" data-a="ex" data-id="${k}" title="Otevřít kartu ${k}">${esc(k)}</button>`}})}}{const o=document.querySelector('#scr .otp'),d=(document.querySelector('#scr .rmain .doc.mainDoc')||document.querySelector('#scr .rmain .doc'));if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length<2&&!o.parentElement.querySelector('.toc'))o.closest('.read').classList.add('solo');if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
  $('nav').innerHTML=[['home','Metodika','book'],['teach','Pro učitele','home'],['db','Cvičení','ex'],['files','Ke stažení','dl']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}">${svg(i)}${l}</button>`).join('')+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
