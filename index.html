@@ -506,7 +506,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const top=(title,sub)=>`<button class="back" data-a="back" aria-label="Zpět">‹</button><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div>`;
 const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]};
 const chapDil=c=>(D.find(d=>d.ch.includes(c))||D[0]).id;
-let READ=ls('ed-read',[]);let FS=ls('ed-fs',1);const fsCtl=()=>`<div class="bg fsz" role="group" aria-label="Velikost písma"><span>Velikost písma</span><button data-a="fs" data-id="-1" aria-label="Zmenšit písmo" title="Zmenšit písmo" class="fsm">A</button><button data-a="fs" data-id="1" aria-label="Zvětšit písmo" title="Zvětšit písmo" class="fsl">A</button></div>`;
+let READ=ls('ed-read',[]);let FS=1;try{localStorage.removeItem('ed-fs')}catch(e){}const fsCtl=()=>'';
 const ARW='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const row=(a,id,b,s)=>{const m=String(b).match(/^((?:[A-Z]{1,3}[\s.]?)?\d+(?:\.\d+)?)\.?\s+(.+)$/);const bd=m?m[1].replace(/\s/g,''):a==='sub'&&/\|\d+$/.test(id)?String(+id.split('|')[1]+1):'';const t=m?m[2]:b;
  let pr='';if(a==='chap'&&K[id]){const n=K[id].sec.length,r=K[id].sec.filter((_,i)=>READ.includes(id+'|'+i)).length;if(n)pr=`<span class="prog" aria-label="Přečteno ${r} z ${n}"><i style="width:${Math.round(r/n*100)}%"></i></span><span class="pt">${r?`Přečteno ${r} z ${n}`:''}</span>`}
