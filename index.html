@@ -324,6 +324,43 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .fsz button{font-weight:800;min-width:34px}
 .top .fsz{margin-left:auto}.top .fsz+.star{margin-left:8px}
 @media(max-width:700px){.top .fsz span{display:none}}
+
+.nav .navcta{display:none!important}.web .nav .navcta{display:grid!important}@media(max-width:700px){.web .nav .navcta{display:none!important}}@media(max-width:520px){.top .logo~.fsz{display:none}}
+.web .navcta{justify-items:start}.web .navcta>*{text-align:left}
+.web .scr:has(.hrows)>*{max-width:1240px}
+.web .navcta{display:grid!important;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto auto;align-items:center;text-align:left;margin-top:14px!important;padding:14px!important;border-radius:16px!important;border:0!important;background:linear-gradient(140deg,#D4A84A,#C99A3B 60%,#B8892E)!important;color:#1f1a10!important;box-shadow:0 10px 22px -14px #8E6114!important;cursor:pointer;min-height:0!important}
+.web .navcta small{grid-column:1;font:700 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#3d2c08}
+.web .navcta b{grid-column:1;font-size:17px;line-height:1.2;margin:3px 0}
+.web .navcta span{grid-column:1;font-size:12.5px;line-height:1.35;color:#2b2210}
+.web .navcta em{grid-column:2;grid-row:1/4;width:34px;height:34px;border-radius:50%;background:#1f1a10;color:#E2C07A;display:grid;place-items:center}.web .navcta em svg{width:16px;height:16px}
+.web .navcta:hover{transform:translateY(-1px)}
+.web .scr .teach{display:none!important}
+@media(max-width:700px){.web .navcta{display:none!important}.web .scr .teach{display:grid!important}}
+.web .home-hero{padding:16px 22px!important;margin-bottom:12px!important}
+.web .home-hero .ey{font-size:11px;margin-bottom:4px}
+.web .home-hero h4{font-size:23px!important;margin-bottom:2px!important}
+.web .home-hero p{font-size:14px!important;line-height:1.45}
+.web .home-hero .stats{margin-top:10px;gap:6px}.web .home-hero .stats span{font-size:12.5px;padding:3px 10px}.web .home-hero .stats b{font-size:13.5px}
+.web .home-hero svg{width:180px!important;height:105px!important}
+.web .search{padding-block:9px!important;margin-bottom:12px!important;font-size:15px}
+.web .cont{padding:10px 14px!important;margin-bottom:10px!important}
+.web .scr .lbl{margin:12px 0 8px}
+.web .hrows{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important;gap:10px!important}
+.web .scr .row.hd{padding:12px 14px!important;grid-template-columns:42px minmax(0,1fr) 36px;gap:12px}
+.web .scr .row.hd .bd{width:42px;height:42px;border-radius:12px;font-size:15px}
+.web .scr .row.hd .ey{font-size:10.5px;margin-bottom:3px}
+.web .scr .row.hd b{font-size:16px!important;margin-bottom:3px!important}
+.web .scr .row.hd>div>span:not(.prog):not(.pt){font-size:13px!important;line-height:1.4!important}
+.web .scr .row.hd em{width:36px;height:36px}.web .scr .row.hd em svg{width:17px;height:17px}
+.web .scr .row.hd .prog{margin-top:7px;height:5px}.web .scr .row.hd .pt{font-size:11.5px;margin-top:2px}
+
+.scr .row b{color:light-dark(var(--ink),hsl(from var(--c,var(--deep)) h 50 80))}
+.ghd b{color:light-dark(var(--g),hsl(from var(--g) h 60 74))!important}
+.ghd{background:light-dark(color-mix(in srgb,var(--g) 11%,transparent),color-mix(in srgb,var(--g) 30%,transparent))!important}
+.doc h2,.doc h3,.doc h4,.doc p.ph{color:light-dark(color-mix(in srgb,var(--c,var(--head)) 85%,#000),hsl(from var(--c,var(--head)) h 55 76))!important}
+.phead h1{color:light-dark(var(--ink),hsl(from var(--c,var(--deep)) h 50 82))!important}
+.rows .row.intro{grid-column:1/-1;background:light-dark(color-mix(in srgb,var(--c,var(--deep)) 9%,var(--card)),color-mix(in srgb,var(--c,var(--deep)) 28%,var(--card)));border-width:1.5px;border-style:dashed}
+.scr .row.intro .ey{display:block;font:700 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#7D5713,#E2C07A);margin-bottom:4px}
 @media print{.rside,.phead .pmeta,.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
@@ -469,7 +506,7 @@ const ARW='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 const row=(a,id,b,s)=>{const m=String(b).match(/^((?:[A-Z]{1,3}[\s.]?)?\d+(?:\.\d+)?)\.?\s+(.+)$/);const bd=m?m[1].replace(/\s/g,''):a==='sub'&&/\|\d+$/.test(id)?String(+id.split('|')[1]+1):'';const t=m?m[2]:b;
  let pr='';if(a==='chap'&&K[id]){const n=K[id].sec.length,r=K[id].sec.filter((_,i)=>READ.includes(id+'|'+i)).length;if(n)pr=`<span class="prog" aria-label="Přečteno ${r} z ${n}"><i style="width:${Math.round(r/n*100)}%"></i></span><span class="pt">${r?`Přečteno ${r} z ${n}`:''}</span>`}
  const done=a==='sub'&&READ.includes(id);
- return `<button class="row${done?' done':''}" data-a="${a}" data-id="${id}"><i class="bd${bd.length>3?' sm':''}">${bd||svg(a==='mk'||a==='ex'?'ex':'book')}</i><div><b>${t}</b><span>${s}${done?' · <span class="ok">✓ přečteno</span>':''}</span>${pr}</div><em>${ARW}</em></button>`};
+ const intro=a==='grp'||a==='aintro';return `<button class="row${done?' done':''}${intro?' intro':''}" data-a="${a}" data-id="${id}"><i class="bd${bd.length>3?' sm':''}">${bd||svg(a==='mk'||a==='ex'?'ex':'book')}</i><div>${intro?'<small class="ey">Úvod a bezpečnost</small>':''}<b>${t}</b><span>${s}${done?' · <span class="ok">✓ přečteno</span>':''}</span>${pr}</div><em>${ARW}</em></button>`};
 const tags=b=>`<span class="tag ${E[b].b}">${E[b].bl}</span>`;
 const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic">PDF</span><div><b>${F[k].n}</b><span>${F[k].t} · ${F[k].s} str.</span></div><em>${svg('dl')}</em></button>`;
 
@@ -626,7 +663,7 @@ function draw(){
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
  const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;document.querySelectorAll('#scr .doc').forEach(tidy);{const o=document.querySelector('#scr .otp'),d=document.querySelector('#scr .rmain .doc');if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
- $('nav').innerHTML=[['home','Metodika','book'],['teach','Pro učitele','home'],['db','Cvičení','ex'],['files','Ke stažení','dl']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}">${svg(i)}${l}</button>`).join('');
+ $('nav').innerHTML=[['home','Metodika','book'],['teach','Pro učitele','home'],['db','Cvičení','ex'],['files','Ke stažení','dl']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}">${svg(i)}${l}</button>`).join('')+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
  const q=$('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
 }
 $('app').addEventListener('click',ev=>{
