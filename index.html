@@ -237,7 +237,7 @@ const S=[
  {id:'P.16',n:'Náboženství',st:[1, 2],o:'Podle § 15 školského zákona'},
  {id:'P.17',n:'Etická výchova',st:[1, 2],o:'Osobnostní a sociální výchova'}
 ];
-let E={},G=[],REG='';
+let E={},G=[],REG='',MK={},AV={};
 const F={
  'PL-MAT-03-01':{n:'Počítáme nádechy',t:'Pracovní list',s:2},
  'PL-MAT-07-01':{n:'Procenta z dat třídy',t:'Pracovní list',s:2},
@@ -335,6 +335,7 @@ function search(q){
  const n=norm(q),out=[];
  for(const t of T)if(t.stav==='HOTOVO'&&norm(t.n+' '+t.c).includes(n))out.push(row('topic',t.id,t.n,'Téma · '+subj(t.pr).n));
  for(const[k,e]of Object.entries(E)){if(!TXT['E'+k]){const d=document.createElement('div');d.innerHTML=e.h||'';TXT['E'+k]=d.textContent.replace(/\s+/g,' ')}if(norm(k+' '+e.n+' '+TXT['E'+k]).includes(n))out.push(row('ex',k,k+' '+e.n,'Cvičení · '+e.v))}
+ for(const[k,m]of Object.entries(MK)){if(!TXT['M'+k]){const d=document.createElement('div');d.innerHTML=m.h||'';TXT['M'+k]=d.textContent.replace(/\s+/g,' ')}if(norm(k+' '+m.n+' '+TXT['M'+k]).includes(n))out.push(row('mk',k,k+' '+m.n,'Metodická karta · '+m.area))}
  for(const c of Object.keys(C))if(norm(C[c][0]).includes(n))out.push(row('chap',c,C[c][0],'Kapitola'));
  for(const c of Object.keys(K))K[c].sec.forEach((x,i)=>{
   const tt=norm(x.t).includes(n),tx=plain(c,i),j=norm(tx).indexOf(n);
@@ -374,7 +375,7 @@ const views={
   const d=D.find(x=>x.id===st.id);
   let extra='';
   if(d.id==='III')return [top(d.id+'. '+d.n,'Metodický systém'),`<div class="hero"><h4>${d.n}</h4><p>${d.q}.</p></div>${REG?row('reg','reg','Registr databáze cvičení a měření','Přehled všech '+Object.keys(E).length+' karet'):'<p class="note">Načítám databázi…</p>'}${dbList()}`];
-  if(d.id==='V')extra=`<div class="lbl">Vzdělávací oblasti RVP ZV</div>${A.map((a,i)=>{const n=inArea(a).length;return row('area',i,a,n?n+' karet':'připravujeme')}).join('')}`;
+  if(d.id==='V')extra=`<div class="lbl">Vzdělávací oblasti RVP ZV</div>${A.map((a,i)=>{const n=inArea(a).length+(AV[a]?AV[a].cards.length:0);return row('area',i,a,n?n+' karet':'připravujeme')}).join('')}`;
   const chs=d.ch.map(c=>{const n=K[c]?K[c].sec.length:C[c][1].length;return (d.id==='IV'&&c==='15'?'<div class="lbl">Společná část</div>':'')+(d.id==='IV'&&c==='P1'?'<div class="lbl">Předmětové kapitoly P1–P17</div>':'')+row('chap',c,(/^\d/.test(c)?c+'. ':'')+C[c][0],(n?n+' částí':'Kapitola')+(K[c]?' · k přečtení':''))}).join('');
   return [top(d.id+'. '+d.n,'Metodický systém'),
    `<div class="hero"><h4>${d.n}</h4><p>${d.q}.</p></div>${chs}${extra}`]
@@ -394,9 +395,23 @@ const views={
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
  area(){
-  const a=A[st.id],ts=inArea(a);
+  const a=A[st.id],ts=inArea(a),av=AV[a];
+  const mk=av?`${row('aintro',st.id,'Úvod ke vzdělávací oblasti','Zařazení, bezpečnost, přehled karet')}<div class="lbl">Metodické karty</div>${av.cards.map(k=>row('mk',k,k+' '+MK[k].n,MK[k].r[0]+'.–'+MK[k].r[MK[k].r.length-1]+'. ročník · '+MK[k].min+' · náročnost '+MK[k].lvl.toLowerCase())).join('')}`:'';
   return [top(a,'Díl V · Metodické karty'),
-   ts.length?ts.map(t=>row('topic',t.id,t.k+' '+t.n,subj(t.pr).n+' · '+t.st+'. stupeň')).join(''):`<div class="empty"><b>Karty připravujeme</b>Karty pro tuto oblast se doplní postupně.</div>`]
+   mk+(ts.length?(mk?'<div class="lbl">Ukázková témata</div>':'')+ts.map(t=>row('topic',t.id,t.k+' '+t.n,subj(t.pr).n+' · '+t.st+'. stupeň')).join(''):mk?'':`<div class="empty"><b>Karty připravujeme</b>Karty pro tuto oblast se doplní postupně.</div>`)]
+ },
+ aintro(){
+  const a=A[st.id],av=AV[a];
+  return [top('Úvod: '+a,'Díl V · Metodické karty')+star('aintro',st.id,'Úvod: '+a,'Díl V'),av?`<article class="doc">${av.intro}</article><div class="lbl">Metodické karty</div>${av.cards.map(k=>row('mk',k,k+' '+MK[k].n,MK[k].min+' · náročnost '+MK[k].lvl.toLowerCase())).join('')}`:'<p class="note">Načítám…</p>']
+ },
+ mk(){
+  const m=MK[st.id];
+  if(!m)return [top(st.id,'Díl V · Metodické karty'),'<p class="note">Načítám kartu…</p>'];
+  const ai=A.indexOf(m.area),l=(AV[m.area]||{cards:[]}).cards,j=l.indexOf(st.id),pv=l[j-1],nx=l[j+1];
+  return [top(st.id+' '+m.n,'Díl V · '+m.area)+star('mk',st.id,st.id+' '+m.n,'Metodická karta · '+m.area),
+   `<div class="hero"><h4>${esc(st.id)} ${esc(m.n)}</h4><p>${m.r[0]}.–${m.r[m.r.length-1]}. ročník · ${esc(m.min)} · náročnost ${esc(m.lvl.toLowerCase())}</p></div>
+    <div class="chips">${m.subj.map(id=>subj(id)?`<button class="chip" data-a="subj" data-id="${id}">${esc(subj(id).n)}</button>`:'').join('')}</div>
+    <article class="doc">${m.h}</article><div class="pn">${pv?`<button data-a="mkx" data-id="${pv}"><small><i>‹</i> Předchozí</small>${pv} ${esc(MK[pv].n)}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="mkx" data-id="${nx}"><small>Další <i>›</i></small>${nx} ${esc(MK[nx].n)}</button>`:''}</div>`]
  },
  teach(){
   const q=st.q.trim().toLowerCase();
@@ -418,6 +433,7 @@ const views={
   const chapBox=pc?`<div class="lbl">Předmětová kapitola ${pc}</div>${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`:'';
   return [top(s.n,s.id.replace('.','')+' · '+s.o),
   `${chapBox}${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
+   ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,k+' '+m.n,m.area+' · '+m.min)).join('')}`:''})()}
    <div class="lbl">Témata</div>
    ${ts.length?ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):`<div class="empty"><b>${st.gr?'Pro '+st.gr+'. ročník':'Pro tento stupeň'} zatím nic</b>Témata přibývají postupně. Mezitím můžete vybrat cvičení z databáze.<br><br><button class="chip" data-a="tab" data-id="db">Otevřít Databázi cvičení</button></div>`}`]
  },
@@ -465,11 +481,11 @@ const views={
    Object.entries(g).map(([t,ks])=>`<div class="lbl">${t}</div>${ks.map(fileBtn).join('')}`).join('')]
  }
 };
-const tabsOf={home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',reg:'db',grp:'db'};
+const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',reg:'db',grp:'db'};
 function draw(){
  const v=st.v;let c='';
  if(v==='dil')c=DC[st.id];else if(v==='chap')c=DC[/^\d/.test(st.id)?chapDil(st.id):st.id];else if(v==='sub')c=DC[chapDil(st.id.split('|')[0])]||DC[st.id.split('|')[0]];
- else if(v==='area')c=AC[st.id];else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
+ else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
  else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files')c=DC.VI;
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
  const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;
@@ -483,6 +499,9 @@ $('app').addEventListener('click',ev=>{
  else if(a==='subj'){if(!live(id).length&&!pk(id)){toast('Obsah tohoto předmětu připravujeme.');return}const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}
  else if(a==='topic')go('topic',{id});
  else if(a==='ex')go('ex',{id});
+ else if(a==='mk')go('mk',{id});
+ else if(a==='aintro')go('aintro',{id});
+ else if(a==='mkx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='chap')go('chap',{id});
  else if(a==='dil')go('dil',{id});
  else if(a==='sub')go('sub',{id});
@@ -502,8 +521,9 @@ const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classLi
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
-window.fetch&&['dil-I','dil-II','dil-III','dil-IV'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
+window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
 applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();
 }
