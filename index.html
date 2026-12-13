@@ -366,6 +366,14 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .logo{white-space:nowrap}
 .fsz .fsm{font-size:12px!important}.fsz .fsl{font-size:17px!important;line-height:1}
 @media(max-width:700px){.top .tsearch{order:5;flex-basis:100%;max-width:none;margin:8px 0 0!important}.top .logo{flex:1}}
+
+.home-hero{padding:14px 20px!important;min-height:0}
+.home-hero .ey{display:none!important}
+.home-hero h4{font-size:20px!important;margin:0 0 2px!important}
+.home-hero p{font-size:13.5px!important;max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:150px}
+.home-hero .stats{margin-top:8px!important;gap:6px!important}.home-hero .stats span{font-size:12px!important;padding:2px 9px!important}.home-hero .stats b{font-size:12.5px!important}
+.home-hero svg{width:130px!important;height:76px!important;bottom:-4px!important}
+@media(max-width:600px){.home-hero p{white-space:normal;padding-right:0}}
 @media print{.rside,.phead .pmeta,.nav,.top,.pn,.clsbtn,.toast,.side,.mode,header{display:none!important}.app,.web .app{display:block!important;grid-template-columns:none!important;padding:0!important;margin:0!important}.scr{padding:0 8mm!important;margin:0!important}html,body,.phone,.app,.scr{height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;max-width:none!important;width:auto!important;position:static!important}}
 </style>
 </head>
@@ -522,7 +530,7 @@ const views={
   return [`<div class="logo">EDU <i>DECH</i></div><input class="search tsearch" id="q" type="search" placeholder="Hledat v celé metodice…" value="${esc(st.q)}" aria-label="Hledat v celé metodice">${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
   `
    ${st.q.trim().length>1?(()=>{const r=search(st.q.trim());return `<div class="lbl">Nalezeno: ${r.length}</div>`+(r.slice(0,40).join('')||'<p class="empty">Nic nenalezeno.</p>')})():`
-   ${LAST&&K[LAST.id.split('|')[0]]?`<button class="cont" data-a="sub" data-id="${LAST.id}"><small>Pokračovat ve čtení</small><b>${esc(LAST.t)}</b><em>${ARW}</em></button>`:''}
+   
    ${FAV.length?`<div class="lbl">Uložené</div>${FAV.map(f=>row(f.v,f.id,esc(f.t),esc(f.s))).join('')}`:''}
    <div class="home-hero"><small class="ey">Metodika funkčního dýchání pro školy</small><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><div class="stats"><span><b>6</b> dílů</span><span><b>${D.reduce((a,d)=>a+d.ch.length,0)}</b> kapitol</span><span><b>${Object.keys(MK).length||'–'}</b> metodických karet</span><span><b>${Object.keys(E).length||'–'}</b> cvičení</span></div><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
    <button class="teach" data-a="tab" data-id="teach"><i class="ti">${svg('home')}</i><div><small class="ey">Pro učitele</small><b>Co dnes učíte?</b><span>Vyberte předmět a ročník, aplikace vám nabídne vhodné karty a cvičení.</span></div><em>${ARW}</em></button>
