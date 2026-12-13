@@ -73,6 +73,8 @@ header p{margin:0;max-width:62ch;color:#BFE0DA;font-size:17px}
 .dil b{display:block;font-size:16px;line-height:1.2}.dil span{font-size:13px;color:var(--mut)}.dil em{font-style:normal;color:var(--mut);font-size:20px}
 .phone[data-th=light]{color-scheme:light}.phone[data-th=dark]{color-scheme:dark}
 .phone{color:var(--ink)}
+.phone[data-th=warm]{color-scheme:light;--bg:#FBF6EC;--card:#FFFBF2;--soft:#F5EAD3;--sky:#F0E0BC;--line:#E3D0A8;--mut:#5c5341}
+.top{flex-wrap:wrap}
 .thm{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;display:grid;place-items:center;flex:none}
 .thm svg{width:22px;height:22px}
 .bg{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;flex:none}
@@ -261,7 +263,7 @@ try{st.stage=+localStorage.getItem('ed-stage')||1}catch(e){}
 let theme='light';try{theme=localStorage.getItem('ed-theme')||'light'}catch(e){}
 const mqd=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>theme==='dark'||(theme==='auto'&&mqd.matches);
-const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
+const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
 const hist=[];
 const $=id=>document.getElementById(id);
 const live=pr=>T.filter(t=>t.pr===pr&&t.stav==='HOTOVO');
@@ -277,7 +279,7 @@ const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic
 
 const views={
  home(){
-  return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
+  return [`<div class="logo" style="flex:1">EDU<i>DECH</i></div><div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['warm','Žluté'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
   `<button class="teach" data-a="tab" data-id="teach"><b>Pro učitele: Co dnes učíte?</b><span>Předmět › téma › hotová hodina s PDF</span><em>›</em></button>
    <div class="lbl">Metodický systém EDU DECH</div>
    <div class="dils">${D.map(d=>`<button class="dil" data-a="dil" data-id="${d.id}"><i>${d.id}</i><div><b>${d.n}</b><span>${d.f}</span></div><em>›</em></button>`).join('')}</div>`]
