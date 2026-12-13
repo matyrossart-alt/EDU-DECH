@@ -375,7 +375,8 @@ $('app').addEventListener('click',ev=>{
 });
 const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classList.toggle('web',mq.matches);
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 draw();
 }
 </script>

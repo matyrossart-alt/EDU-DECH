@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v2';
+const V = 'edudech-v3';
 const PRECACHE = [
   './',
   'index.html',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   const p = new URL(r.url).pathname;
   const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest)$/.test(p) || p.endsWith('sw.js');
   if (fresh) {
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('./'))));
   } else {
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
