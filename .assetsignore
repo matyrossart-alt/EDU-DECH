@@ -3,3 +3,6 @@ wrangler.jsonc
 README.md
 .git
 node_modules
+worker
+package.json
+package-lock.json
