@@ -684,6 +684,21 @@ body:not(.web) .nav .navcta{display:none}
  img,svg{max-width:100%}
 }
 .navcta:hover em{transform:translateX(2px);background:#143F3E}
+.acct{position:relative;flex:none;margin-left:8px}
+.acb{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px 5px 9px;min-height:38px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.acb svg{width:19px;height:19px;color:var(--head)}.acb:hover{border-color:var(--head)}
+.acb.in{padding:4px 12px 4px 4px}
+.av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.02em;flex:none}
+.acpop{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(15,50,48,.18);display:grid;gap:10px;text-align:left}
+.acpop p{margin:0;font-size:14px;line-height:1.45}.acpop small{color:var(--mut);font-size:12.5px;line-height:1.4}
+.acti{font-size:16px;color:var(--head)}
+.acg{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);background:#fff;color:#1f1f1f;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.acg:hover{border-color:var(--head);box-shadow:0 2px 8px rgba(15,50,48,.12)}
+.acme{display:flex;gap:10px;align-items:center}.acme .av{width:40px;height:40px;font-size:15px}.acme b{display:block;font-size:15px}.acme small{display:block;word-break:break-all}
+.acst{color:var(--mut)}.acpop .achint{color:var(--ink);font-size:13.5px}
+.acout{border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.acout:hover{background:var(--sky)}
+@media(max-width:520px){.acb span{display:none}.acb,.acb.in{padding:4px}.acb svg{margin:0 4px}}
+@media print{.acct{display:none!important}}
 </style>
 </head>
 <body>
@@ -793,7 +808,7 @@ const dark=()=>theme==='dark'||(theme==='auto'&&mqd.matches);
 const applyTheme=()=>{const ph=document.querySelector('.phone');if(theme==='auto'){delete ph.dataset.th;delete document.documentElement.dataset.theme}else{ph.dataset.th=theme;document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0e1a19':'#1D5C5A'};
 const hist=[];let K={};
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(['ed-fav','ed-read','ed-last'].includes(k)&&window.edSync)window.edSync()};
 let FAV=ls('ed-fav',[]),LAST=ls('ed-last',null);
 const isFav=(v,id)=>FAV.some(f=>f.v===v&&f.id===id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -824,6 +839,49 @@ let PX={};const top=(title,sub)=>{PX.t=title;PX.s=sub;return `<button class="bac
 const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]};
 const chapDil=c=>(D.find(d=>d.ch.includes(c))||D[0]).id;
 let READ=ls('ed-read',[]);let FS=1;try{localStorage.removeItem('ed-fs')}catch(e){}const fsCtl=()=>'';
+/* ---------- přihlášení učitelů (Google) a synchronizace uložených a přečtených ---------- */
+let USER=ls('ed-user',null),PROV=ls('ed-prov',[]),ACM=false,AUTH=location.protocol.startsWith('http'),SYT=0;
+const lsDel=(...k)=>{try{k.forEach(x=>localStorage.removeItem(x))}catch(e){}};
+const dirty=()=>{try{return !!localStorage.getItem('ed-dirty')}catch(e){return false}};
+const pushNow=()=>{if(!USER||!navigator.onLine)return Promise.resolve();return fetch('/api/data',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({fav:FAV,read:READ,last:LAST})}).then(r=>{if(r.status===401)return authLost();if(r.ok){lsDel('ed-dirty');if(ACM)draw()}}).catch(()=>{})};
+window.edSync=()=>{if(!USER)return;try{localStorage.setItem('ed-dirty','1')}catch(e){}clearTimeout(SYT);SYT=setTimeout(pushNow,700)};
+const clearMine=()=>{FAV=[];READ=[];LAST=null;lsDel('ed-fav','ed-read','ed-last','ed-dirty','ed-owner','ed-user')};
+const authLost=()=>{USER=null;clearMine();ACM=false;draw();toast('Přihlášení vypršelo. Přihlaste se prosím znovu.')};
+const useData=d=>{FAV=Array.isArray(d.fav)?d.fav:[];READ=Array.isArray(d.read)?d.read:[];LAST=d.last||null;try{localStorage.setItem('ed-fav',JSON.stringify(FAV));localStorage.setItem('ed-read',JSON.stringify(READ));localStorage.setItem('ed-last',JSON.stringify(LAST))}catch(e){}};
+const authInit=async()=>{
+ if(!AUTH)return;
+ const q=new URLSearchParams(location.search),inn=q.has('prihlaseni'),out=q.has('odhlaseni');
+ if(inn||out)history.replaceState(null,'',location.pathname);
+ if(out){USER=null;clearMine();draw();toast('Byli jste odhlášeni.')}
+ let r;try{r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'})}catch(e){return}
+ if(r.status===404||!(r.headers.get('content-type')||'').includes('json')){PROV=[];lss('ed-prov',[]);draw();return}
+ const me=await r.json();PROV=me.providers||[];lss('ed-prov',PROV);
+ if(!r.ok){if(USER)authLost();else draw();return}
+ const u=me.user;let d;
+ try{const x=await fetch('/api/data',{credentials:'same-origin',cache:'no-store'});if(!x.ok)return;d=await x.json()}catch(e){return}
+ let owner=null;try{owner=localStorage.getItem('ed-owner')}catch(e){}
+ if(owner===u.id){if(!dirty())useData(d)}
+ else if(!owner){const seen=new Set((d.fav||[]).map(f=>f.v+'|'+f.id)),n=FAV.length+READ.length;
+  useData({fav:[...FAV.filter(f=>!seen.has(f.v+'|'+f.id)),...(d.fav||[])],read:[...new Set([...(d.read||[]),...READ])],last:LAST||d.last});
+  if(n)try{localStorage.setItem('ed-dirty','1')}catch(e){}}
+ else useData(d);
+ USER=u;try{localStorage.setItem('ed-owner',u.id)}catch(e){}lss('ed-user',u);
+ if(dirty())await pushNow();
+ draw();if(inn)toast('Přihlášeno: '+u.name);
+};
+addEventListener('online',()=>{if(USER&&dirty())pushNow()});
+const GLOGO='<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const MLOGO='<svg viewBox="0 0 21 21" width="17" height="17" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>';
+const initials=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const acct=()=>{if(!AUTH||(!USER&&!PROV.length))return '';
+ const btn=USER?`<button class="acb in" data-a="acct" aria-expanded="${ACM}" aria-haspopup="true" title="Účet ${esc(USER.email)}"><i class="av">${esc(initials(USER.name))}</i><span>${esc(String(USER.name).split(/\s+/)[0])}</span></button>`
+  :`<button class="acb" data-a="acct" aria-expanded="${ACM}" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Přihlásit</span></button>`;
+ const pop=!ACM?'':USER?`<div class="acpop" role="dialog" aria-label="Účet"><div class="acme"><i class="av">${esc(initials(USER.name))}</i><div><b>${esc(USER.name)}</b><small>${esc(USER.email)}</small></div></div><p class="acst">${dirty()?(navigator.onLine?'Ukládám do účtu…':'Jste offline. Změny se uloží do účtu po připojení.'):'Uložené a přečtené máte v účtu, uvidíte je na každém zařízení.'}</p><button class="acout" data-a="logout">Odhlásit se</button></div>`
+  :`<div class="acpop" role="dialog" aria-label="Přihlášení"><b class="acti">Přihlášení pro učitele</b><p>Po přihlášení uvidíte svoje uložené a přečtené na každém zařízení.</p><small class="achint">Použijte svůj školní účet, kterým se přihlašujete do Teams nebo školního Gmailu.</small>${PROV.includes('microsoft')?`<button class="acg" data-a="login" data-id="microsoft">${MLOGO}Školní účet Microsoft</button>`:''}${PROV.includes('google')?`<button class="acg" data-a="login" data-id="google">${GLOGO}Školní účet Google</button>`:''}<small>Bez přihlášení aplikace funguje dál, data zůstanou jen v tomto zařízení.</small></div>`;
+ return `<div class="acct">${btn}${pop}</div>`};
+document.addEventListener('click',e=>{if(ACM&&!e.target.closest('.acct')){ACM=false;draw()}});
+document.addEventListener('keydown',e=>{if(ACM&&e.key==='Escape'){ACM=false;draw()}});
+
 const ARW='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const row=(a,id,b,s)=>{const m=String(b).match(/^((?:[A-Z]{1,3}[\s.]?)?\d+(?:\.\d+)?)\.?\s+(.+)$/);const bd=m?m[1].replace(/\s/g,''):a==='sub'&&/\|\d+$/.test(id)?String(+id.split('|')[1]+1):'';const t=m?m[2]:b;
  let pr='';if(a==='chap'&&K[id]){const n=K[id].sec.length,r=K[id].sec.filter((_,i)=>READ.includes(id+'|'+i)).length;if(n)pr=`<span class="prog" aria-label="Přečteno ${r} z ${n}"><i style="width:${Math.round(r/n*100)}%"></i></span><span class="pt">${r?`Přečteno ${r} z ${n}`:''}</span>`}
@@ -1024,7 +1082,7 @@ function draw(){
  else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
  else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files')c=DC.VI;
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
- PX={};const[a,b]=views[st.v]();$('top').innerHTML=a;$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
+ PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+acct();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
 if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=sc.querySelector('.rmain')||sc;let h=host.querySelector('.phead');
   if(!h){h=document.createElement('header');h.className='phead';h.innerHTML=`<h1>${PX.t}</h1>`;host.prepend(h)}
   const hh=h.querySelector('h1');if(PX.lead)hh.insertAdjacentHTML('afterend',`<p class="plead">${PX.lead}</p>`);
@@ -1049,6 +1107,9 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
 $('app').addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;const{a,id}=b.dataset;
  if(a==='back')back();
+ else if(a==='acct'){ACM=!ACM;draw()}
+ else if(a==='login'){if(!navigator.onLine){toast('Přihlášení potřebuje internet.');return}location.href='/auth/'+id}
+ else if(a==='logout'){clearMine();USER=null;location.href='/auth/logout'}
  else if(a==='subj'){if(!live(id).length&&!pk(id)){toast('Obsah tohoto předmětu připravujeme.');return}const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}
  else if(a==='topic')go('topic',{id});
  else if(a==='ex')go('ex',{id});
@@ -1080,7 +1141,7 @@ const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
 window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
 $('app').style.setProperty('--fs',FS);applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
-draw();
+draw();authInit();
 }
 </script>
 </body>
