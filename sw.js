@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v67';
+const V = 'edudech-v68';
 const PRECACHE = [
   './',
   'index.html',
@@ -30,14 +30,14 @@ const PRECACHE = [
   "fonts/figtree-latin-ext-600-normal.woff2",
   "fonts/figtree-latin-ext-700-normal.woff2",
   "fonts/figtree-latin-ext-800-normal.woff2",
-  "icons/apple-touch-icon.png",
-  "icons/favicon-48.png",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/icon-maskable-512.png",
+  "icons/v2/apple-touch-icon.png",
+  "icons/v2/favicon-48.png",
+  "icons/v2/icon-192.png",
+  "icons/v2/icon-512.png",
+  "icons/v2/icon-maskable-512.png",
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
