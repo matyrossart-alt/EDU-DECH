@@ -459,7 +459,7 @@ dl.kv dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .nav .ni svg{width:22px;height:22px;stroke-width:1.8}
 .web .nav .ni{width:34px;height:34px;border-radius:10px;background:light-dark(#E8F3F0,#1d3533);flex:none}
 .web .nav .ni svg{width:24px;height:24px;color:light-dark(#1D5C5A,#9ad8cf)!important}
-.web .nav button[aria-current=true] .ni{background:light-dark(#fff,#143F3E)}
+.web .nav button[aria-current=true] .ni,.web .nav button[aria-current=true] .ni{background:light-dark(#fff,#143F3E)}
 .web .nav{border-right:2px solid light-dark(#ffffff,#2a4a47)!important;box-shadow:inset -1px 0 0 light-dark(#b3d3ca,#0a1312),2px 0 10px -6px light-dark(#1d5c5a40,#000)}
 
 /* --- light fills in dark: remap text --- */
@@ -699,6 +699,62 @@ body:not(.web) .nav .navcta{display:none}
 .acout{border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.acout:hover{background:var(--sky)}
 @media(max-width:520px){.acb span{display:none}.acb,.acb.in{padding:4px}.acb svg{margin:0 4px}}
 @media print{.acct{display:none!important}}
+/* ===== mobil v2 (Maty 2026-12-14) ===== */
+.acth,.rbar,.tsheet,.tdim{display:none}
+@media(max-width:700px){
+ .top:has(.acct) .bg{display:none!important}
+ .acth{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+ .acth small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#8E6114,#E3C27E)}
+ .acth .sg{display:flex;background:light-dark(#F4F9F7,#1d3533);border-radius:10px;padding:3px}
+ .acth .sg button{flex:1;border:0;background:none;padding:8px 0;font:inherit;font-size:14px;font-weight:700;border-radius:8px;color:var(--head);cursor:pointer}
+ .acth .sg button[aria-pressed=true]{background:#1D5C5A;color:#fff}
+ .acb.in .av{box-shadow:0 0 0 2px #C99A3B}
+ /* úvod */
+ .home-hero{padding:14px 16px!important;margin-bottom:10px!important}
+ .home-hero p,.home-hero .ey,.home-hero svg{display:none!important}
+ .home-hero h4{font-size:18px!important;margin:0 0 8px!important}
+ .home-hero .stats{flex-wrap:nowrap!important;gap:6px!important;overflow:hidden}
+ .home-hero .stats span{font-size:12px!important;padding:3px 8px!important;white-space:nowrap}
+ .home-hero .stats span:nth-child(4){display:none!important}
+ .scr .teach{padding:12px 14px!important;min-height:0!important;gap:12px!important;margin-bottom:6px!important}
+ .scr .teach span{display:none!important}.scr .teach b{font-size:18px!important;margin:0!important}
+ .scr .teach .ti{width:40px!important;height:40px!important}
+ .scr .teach em{width:36px!important;height:36px!important}
+ .hrows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .hrows .row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:12px!important;gap:8px!important;min-height:0!important;border-top:3px solid var(--c)!important}
+ .hrows .row>div{width:100%}
+ .hrows .row>div>span:not(.prog),.hrows .row em,.hrows .row .ey{display:none!important}
+ .hrows .row b{font-size:15px!important;line-height:1.25!important}
+ .hrows .row .bd{width:34px!important;height:34px!important;font-size:15px!important;border-radius:10px!important}
+ .hrows .row .prog{margin-top:6px!important}
+ /* seznamy */
+ .rows:not(.hrows) .row,.scr .row:not(.hd){padding:12px!important;gap:12px!important;min-height:0!important}
+ .scr .row:not(.hd) .bd{width:36px!important;height:36px!important;font-size:15px!important;border-radius:10px!important}
+ .scr .row:not(.hd) .bd.sm{font-size:12px!important}
+ .scr .row:not(.hd) b{font-size:16px!important}
+ .scr .row:not(.hd) em{width:24px!important;height:24px!important;background:none!important;border:0!important;box-shadow:none!important}
+ .scr .row em svg{width:18px}
+ /* Pro učitele */
+ .sgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .stile{padding:12px!important;min-height:118px!important}
+ .stile b{font-size:15px!important;line-height:1.25!important}.stile small{font-size:12px!important}
+ .stile span,.stile em{display:none!important}
+ /* spodní lišta */
+ .nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 16px rgba(29,92,90,.08)}
+ .nav .ni,.web .nav .ni{width:54px;height:30px;border-radius:15px;background:none;transition:background .2s}
+ .nav button[aria-current=true] .ni{background:light-dark(#D7ECE7,#1d4a47)}
+ .nav button[aria-current=true]{font-weight:800;color:var(--head)!important}
+ /* čtení */
+ .read .pn{display:none}
+ .rbar{display:flex;position:sticky;bottom:8px;gap:6px;margin:18px 0 4px;background:var(--card);border:1px solid light-dark(#BFE0DA,#2a5653);border-radius:16px;padding:6px;box-shadow:0 6px 20px rgba(29,92,90,.18);z-index:20}
+ .rbar button{flex:1;border:0;background:light-dark(#F4F9F7,#1d3533);border-radius:11px;padding:11px 4px;font:inherit;font-size:14px;font-weight:700;color:var(--head);cursor:pointer;min-height:44px}
+ .rbar button:disabled{opacity:.35}
+ .rbar .mid{background:#1D5C5A;color:#fff;flex:1.3}
+ .tocopen .tdim{display:block;position:fixed;inset:0;background:rgba(20,40,40,.45);z-index:70}
+ .tocopen .tsheet{display:block;position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);z-index:71}
+ .tsheet::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:light-dark(#BFE0DA,#2a5653);margin:0 auto 12px}
+ .tsheet .toc{display:block!important}
+}
 </style>
 </head>
 <body>
@@ -832,8 +888,8 @@ const live=pr=>T.filter(t=>t.pr===pr&&t.stav==='HOTOVO');
 const subj=id=>S.find(s=>s.id===id);
 const pk=id=>{const c=id.replace('.','');return C[c]?c:null};
 const inArea=a=>T.filter(t=>t.stav==='HOTOVO'&&subj(t.pr).o.includes(a));
-const go=(v,p={})=>{hist.push({...st});Object.assign(st,{v,tab:'hodina',...p});draw();$('scr').scrollTop=0};
-const back=()=>{if(hist.length){Object.assign(st,hist.pop());draw()}};
+const go=(v,p={})=>{$('app').classList.remove('tocopen');hist.push({...st});Object.assign(st,{v,tab:'hodina',...p});draw();$('scr').scrollTop=0};
+const back=()=>{$('app').classList.remove('tocopen');if(hist.length){Object.assign(st,hist.pop());draw()}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 let PX={};const top=(title,sub)=>{PX.t=title;PX.s=sub;return `<button class="back" data-a="back" aria-label="Zpět">‹</button><div class="crumb"><small>${sub||''}</small></div>`};
 const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]};
@@ -876,8 +932,8 @@ const initials=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).joi
 const acct=()=>{if(!AUTH||(!USER&&!PROV.length))return '';
  const btn=USER?`<button class="acb in" data-a="acct" aria-expanded="${ACM}" aria-haspopup="true" title="Účet ${esc(USER.email)}"><i class="av">${esc(initials(USER.name))}</i><span>${esc(String(USER.name).split(/\s+/)[0])}</span></button>`
   :`<button class="acb" data-a="acct" aria-expanded="${ACM}" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Přihlásit</span></button>`;
- const pop=!ACM?'':USER?`<div class="acpop" role="dialog" aria-label="Účet"><div class="acme"><i class="av">${esc(initials(USER.name))}</i><div><b>${esc(USER.name)}</b><small>${esc(USER.email)}</small></div></div><p class="acst">${dirty()?(navigator.onLine?'Ukládám do účtu…':'Jste offline. Změny se uloží do účtu po připojení.'):'Uložené a přečtené máte v účtu, uvidíte je na každém zařízení.'}</p><button class="acout" data-a="logout">Odhlásit se</button></div>`
-  :`<div class="acpop" role="dialog" aria-label="Přihlášení"><b class="acti">Přihlášení pro učitele</b><p>Po přihlášení uvidíte svoje uložené a přečtené na každém zařízení.</p><small class="achint">Použijte svůj školní účet, kterým se přihlašujete do Teams nebo školního Gmailu.</small>${PROV.includes('microsoft')?`<button class="acg" data-a="login" data-id="microsoft">${MLOGO}Školní účet Microsoft</button>`:''}${PROV.includes('google')?`<button class="acg" data-a="login" data-id="google">${GLOGO}Školní účet Google</button>`:''}<small>Bez přihlášení aplikace funguje dál, data zůstanou jen v tomto zařízení.</small></div>`;
+ const pop=!ACM?'':USER?`<div class="acpop" role="dialog" aria-label="Účet"><div class="acme"><i class="av">${esc(initials(USER.name))}</i><div><b>${esc(USER.name)}</b><small>${esc(USER.email)}</small></div></div><p class="acst">${dirty()?(navigator.onLine?'Ukládám do účtu…':'Jste offline. Změny se uloží do účtu po připojení.'):'Uložené a přečtené máte v účtu, uvidíte je na každém zařízení.'}</p><button class="acout" data-a="logout">Odhlásit se</button><div class="acth"><small>Vzhled</small><div class="sg">${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div></div></div>`
+  :`<div class="acpop" role="dialog" aria-label="Přihlášení"><b class="acti">Přihlášení pro učitele</b><p>Po přihlášení uvidíte svoje uložené a přečtené na každém zařízení.</p><small class="achint">Použijte svůj školní účet, kterým se přihlašujete do Teams nebo školního Gmailu.</small>${PROV.includes('microsoft')?`<button class="acg" data-a="login" data-id="microsoft">${MLOGO}Školní účet Microsoft</button>`:''}${PROV.includes('google')?`<button class="acg" data-a="login" data-id="google">${GLOGO}Školní účet Google</button>`:''}<small>Bez přihlášení aplikace funguje dál, data zůstanou jen v tomto zařízení.</small><div class="acth"><small>Vzhled</small><div class="sg">${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div></div></div>`;
  return `<div class="acct">${btn}${pop}</div>`};
 document.addEventListener('click',e=>{if(ACM&&!e.target.closest('.acct')){ACM=false;draw()}});
 document.addEventListener('keydown',e=>{if(ACM&&e.key==='Escape'){ACM=false;draw()}});
@@ -922,7 +978,7 @@ const views={
   const[c,i]=st.id.split('|');const k=K[c];
   if(k){const x=k.sec[i],j=+i,pv=k.sec[j-1],nx=k.sec[j+1];
    LAST={id:st.id,t:x.t};lss('ed-last',LAST);if(!READ.includes(st.id)){READ.push(st.id);lss('ed-read',READ)}
-   return [top(x.t,C[c][0])+fsCtl()+star('sub',st.id,x.t,C[c][0]),`<div class="read"><div class="rmain"><header class="phead"><small class="ey">Díl ${chapDil(c)} · ${/^\d/.test(c)?'Kapitola '+c+' · ':''}${esc(C[c][0])}</small><h1>${x.t}</h1><div class="pmeta"><span>Část ${j+1} z ${k.sec.length}</span><span class="prog"><i style="width:${Math.round((j+1)/k.sec.length*100)}%"></i></span></div></header><article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small><i>‹</i> Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další <i>›</i></small>${nx.t}</button>`:''}</div></div><aside class="rside"><div class="otp"></div><div class="toc"><small class="ey">V této kapitole</small>${k.sec.map((y,q)=>`<button data-a="subx" data-id="${c}|${q}" class="${q===j?'cur':''}${READ.includes(c+'|'+q)?' rd':''}"><i>${q+1}</i><span>${y.t}</span></button>`).join('')}</div></aside></div>`]}
+   return [top(x.t,C[c][0])+fsCtl()+star('sub',st.id,x.t,C[c][0]),`<div class="read"><div class="rmain"><header class="phead"><small class="ey">Díl ${chapDil(c)} · ${/^\d/.test(c)?'Kapitola '+c+' · ':''}${esc(C[c][0])}</small><h1>${x.t}</h1><div class="pmeta"><span>Část ${j+1} z ${k.sec.length}</span><span class="prog"><i style="width:${Math.round((j+1)/k.sec.length*100)}%"></i></span></div></header><article class="doc">${x.h}</article><div class="pn">${pv?`<button data-a="subx" data-id="${c}|${j-1}"><small><i>‹</i> Předchozí</small>${pv.t}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="subx" data-id="${c}|${j+1}"><small>Další <i>›</i></small>${nx.t}</button>`:''}</div><div class="rbar"><button data-a="subx" data-id="${c}|${j-1}" ${pv?'':'disabled'} aria-label="Předchozí část">‹ Předchozí</button><button class="mid" data-a="toc" aria-label="Obsah kapitoly">☰ Obsah ${j+1}/${k.sec.length}</button><button data-a="subx" data-id="${c}|${j+1}" ${nx?'':'disabled'} aria-label="Další část">Další ›</button></div><div class="tdim" data-a="toc"></div><div class="tsheet" role="dialog" aria-label="Obsah kapitoly"><small class="ey">${esc(C[c][0])}</small><div class="toc">${k.sec.map((y,q)=>`<button data-a="subx" data-id="${c}|${q}" class="${q===j?'cur':''}${READ.includes(c+'|'+q)?' rd':''}"><i>${q+1}</i><span>${y.t}</span></button>`).join('')}</div></div></div><aside class="rside"><div class="otp"></div><div class="toc"><small class="ey">V této kapitole</small>${k.sec.map((y,q)=>`<button data-a="subx" data-id="${c}|${q}" class="${q===j?'cur':''}${READ.includes(c+'|'+q)?' rd':''}"><i>${q+1}</i><span>${y.t}</span></button>`).join('')}</div></aside></div>`]}
   const n=i==='O1'?'O.1 Nijmegenský dotazník':C[c][1][i];
   return [top(n,C[c][0]),`<div class="empty"><b>Text podkapitoly</b>Sem se vloží obsah z dokumentu metodiky. Struktura je připravená.</div>`]
  },
@@ -1128,7 +1184,8 @@ $('app').addEventListener('click',ev=>{
  else if(a==='reg')go('reg',{id});
  else if(a==='grp')go('grp',{id});
  else if(a==='fav'){const v=b.dataset.v;if(isFav(v,id))FAV=FAV.filter(f=>!(f.v===v&&f.id===id));else FAV.unshift({v,id,t:b.dataset.t,s:b.dataset.s});lss('ed-fav',FAV);draw()}
- else if(a==='subx'){st.id=id;draw();$('scr').scrollTop=0}
+ else if(a==='subx'){$('app').classList.remove('tocopen');st.id=id;draw();$('scr').scrollTop=0}
+ else if(a==='toc'){$('app').classList.toggle('tocopen')}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
  else if(a==='ttab'){st.tab=id;draw()}
  else if(a==='pdf')toast('V aplikaci se stáhne: '+F[id].n+'.pdf');
