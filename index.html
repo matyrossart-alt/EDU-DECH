@@ -489,6 +489,24 @@ dl.kv dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .srow em svg{width:15px;height:15px}
 .srow.off{opacity:.7}
 .web .scr:has(.sgrps)>*{max-width:1240px;margin-left:auto;margin-right:auto}
+
+/* --- subject tiles v2 --- */
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sgrid{grid-template-columns:1fr}}
+.stile{position:relative;border:1px solid light-dark(#d5e6e1,#2a4442);border-top:4px solid var(--c);background:var(--card);color:var(--ink);border-radius:16px;padding:16px 16px 14px;min-height:150px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;box-shadow:0 1px 2px #0000000d;transition:transform .15s,box-shadow .15s}
+.stile:hover{transform:translateY(-2px);box-shadow:0 8px 22px light-dark(#1d5c5a22,#00000066)}
+.stile i{font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#1D5C5A;border-radius:10px;padding:4px 10px;align-self:flex-start;letter-spacing:.02em}
+.stile b{font-family:Lora,serif;font-size:17px;line-height:1.25;color:light-dark(#143F3E,#E8F3F0);margin-top:4px}
+.stile small{font-size:12.5px;color:light-dark(#4f5957,#b9c7c4);line-height:1.3}
+.stile span{font-size:12.5px;color:light-dark(#276B67,#A8D8D2);font-weight:600;margin-top:auto;padding-right:40px}
+.stile em{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;background:light-dark(#E8F3F0,#1f3a38);color:light-dark(#1D5C5A,#A8D8D2);display:grid;place-items:center;font-style:normal}
+.stile em svg{width:16px;height:16px}
+.stile:hover em{background:#1D5C5A;color:#fff}
+.stile.off{opacity:.7}
+.stile.off i{background:light-dark(#6B7774,#4f5957)}
+.web .scr:has(.sgrid)>*{max-width:1240px;margin-left:auto;margin-right:auto}
 /* --- print v2 --- */
 @page{size:A4;margin:16mm 15mm 18mm;@top-right{content:"Metodika EDU DECH";font:9pt Lora,Georgia,serif;color:#5c6b69}@bottom-center{content:counter(page) " / " counter(pages);font:9pt Lora,Georgia,serif;color:#5c6b69}}
 @media print{
@@ -734,8 +752,8 @@ const views={
   `<div class="hello">Co dnes učíte?</div>
    <input class="search" id="q" type="search" placeholder="Hledat téma nebo cvičení" value="${st.q.replace(/"/g,'&quot;')}" aria-label="Hledat">
    ${res?(res.length?res.join(''):'<p class="empty">Nic nenalezeno.</p>'):`
-   ${(()=>{const ar=s=>{const os=s.o.split(';').map(x=>x.trim());return os.find(x=>A.includes(x)&&x!=='Člověk a jeho svět')||(A.includes(os[0])?os[0]:'Další')};const order=[...A.filter(a=>a!=='Člověk a jeho svět'),'Další'];const gr={};S.forEach(x=>{(gr[ar(x)]=gr[ar(x)]||[]).push(x)});
-   return '<div class="sgrps">'+order.filter(o=>gr[o]).map(o=>{const c=o==='Další'?'#7D5713':AC[A.indexOf(o)];return `<section class="sgrp" style="--c:${c}"><h4><i></i>${o==='Další'?'Další předměty a formy':esc(o)}</h4><div class="slist">${gr[o].map(s=>{const n=live(s.id).length,ch=pk(s.id);return `<button class="srow${n||ch?'':' off'}" data-a="subj" data-id="${s.id}"><i>${s.id.replace('.','')}</i><span class="st"><b>${s.n}</b><small>${[ch?'předmětová kapitola':'',n?n+(n===1?' téma':n<5?' témata':' témat'):''].filter(Boolean).join(' · ')||'připravujeme'}</small></span><em>${ARW}</em></button>`}).join('')}</div></section>`}).join('')+'</div>'})()}`}`]
+   ${(()=>{const ar=s=>{const os=s.o.split(';').map(x=>x.trim());return os.find(x=>A.includes(x)&&x!=='Člověk a jeho svět')||(A.includes(os[0])?os[0]:'')};
+   return '<div class="sgrid">'+S.map(s=>{const n=live(s.id).length,ch=pk(s.id),a=ar(s),c=a?AC[A.indexOf(a)]:'#7D5713';return `<button class="stile${n||ch?'':' off'}" style="--c:${c}" data-a="subj" data-id="${s.id}"><i>${s.id.replace('.','')}</i><b>${s.n}</b><small>${a?esc(a):'Další předměty a formy'}</small><span>${[ch?'kapitola':'',n?n+(n===1?' téma':n<5?' témata':' témat'):''].filter(Boolean).join(' · ')||'připravujeme'}</span><em>${ARW}</em></button>`}).join('')+'</div>'})()}`}`]
  },
  subj(){
   const s=subj(st.id);let ts=live(s.id).filter(t=>t.st===st.stage);
