@@ -808,18 +808,19 @@ body:not(.web) .gd{inset:0}
 .gd .glog{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .gd .glog button{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:600 14.5px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
 .gd .glog button svg{width:20px;height:20px}
-#gfab{position:fixed;z-index:50;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;padding:7px 16px 7px 7px;border-radius:999px;border:0;background:#1D5C5A;color:#fff;font:700 15px Figtree,system-ui,sans-serif;box-shadow:0 10px 26px rgba(29,92,90,.35),0 0 0 3px #C99A3B;cursor:pointer}
-#gfab svg{width:34px;height:34px}
-body:not(.web):not(.gopen) #gfab{display:flex}
-@media(max-width:700px){body:not(.gopen) #gfab{display:flex}}
-body.grd #gfab{bottom:calc(140px + env(safe-area-inset-bottom))}
-.app.reading~#gfab{bottom:calc(140px + env(safe-area-inset-bottom))}
 .nav .navgd{display:none!important}
 .web .nav .navgd{display:flex!important;align-items:center;gap:12px;margin-top:10px!important;border:2px solid #C99A3B!important;font-family:Lora,serif;color:var(--head)!important;font-weight:600}
 .web .nav .navgd svg{width:30px;height:30px;flex:none}
 .web .nav .navgd small{display:block;font:600 12px Figtree,system-ui,sans-serif;color:light-dark(#7D5713,#EBCF94)}
 .web .nav .navgd[aria-pressed=true]{background:var(--cream)!important}
 @media(max-width:700px){.web .nav .navgd{display:none!important}}
+/* tlačítko průvodce na mobilu: varianta A = zlatá kapsle v horní liště, varianta B = výrazné tlačítko uprostřed spodní lišty */
+#gfab{position:fixed;z-index:50;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));display:none;place-items:center;width:66px;height:66px;padding:0;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#E6BE66,#C99A3B 60%,#AD7F25);color:#16302F;box-shadow:0 12px 26px -6px rgba(29,92,90,.6),0 0 0 3px #fff,0 0 0 5.5px #1D5C5A;cursor:pointer;transition:bottom .18s ease,transform .15s}
+#gfab svg{width:50px;height:50px;border-radius:50%}
+#gfab .gfl{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1D5C5A;color:#fff;font:800 11px Figtree,system-ui,sans-serif;padding:3px 8px;border-radius:999px;box-shadow:0 0 0 2px #fff}
+#gfab:active{transform:scale(.96)}
+body:not(.web):not(.gopen) #gfab{display:grid}
+@media(max-width:700px){body:not(.gopen) #gfab{display:grid}#scr{padding-bottom:84px}}
 @media print{.gd,#gfab{display:none!important}body.web.gopen .app{margin-right:0}}
 </style>
 </head>
@@ -1255,6 +1256,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='toc'){$('app').classList.toggle('tocopen')}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
  else if(a==='ttab'){st.tab=id;draw()}
+ 
  else if(a==='pdf')toast('V aplikaci se stáhne: '+F[id].n+'.pdf');
 });
 /* ===== Průvodce metodikou: chat (worker/pruvodce.js) a prohlídka po dílech ===== */
@@ -1297,6 +1299,9 @@ function gDraw(){let el=$('gd');if(!el){el=document.createElement('section');el.
  el.querySelector('form button').disabled=GD.busy;body.scrollTop=GD.mode==='tour'?0:body.scrollHeight;
  const nb=document.querySelector('.navgd');nb&&nb.setAttribute('aria-pressed',GD.open)}
 function gOpen(o){GD.open=o;document.body.classList.toggle('gopen',o);if(o){gDraw();gIndex().catch(()=>{});if(document.body.classList.contains('web'))setTimeout(()=>{const t=document.querySelector('#gd textarea');t&&t.focus()},50)}else{const nb=document.querySelector('.navgd');nb&&nb.setAttribute('aria-pressed',false)}}
+{const f=document.createElement('button');f.id='gfab';f.type='button';f.innerHTML=GIC+'<span class="gfl">Zeptat se</span>';f.setAttribute('aria-label','Otevřít průvodce metodikou');f.onclick=()=>gOpen(true);document.body.appendChild(f);
+ let q=0;const pos=()=>{q=0;if(getComputedStyle(f).display==='none')return;const H=innerHeight;let top=H;for(const e of document.querySelectorAll('#nav,.rbar')){const r=e.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)top=Math.min(top,r.top)}f.style.bottom=(H-top+20)+'px'};
+ const sch=()=>{if(!q)q=requestAnimationFrame(pos)};addEventListener('scroll',sch,true);addEventListener('resize',sch);new MutationObserver(sch).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});sch()}
 const gBot=(t,x={})=>{GD.msgs.push({r:'b',t,...x});GD.busy=false;gSave();gDraw()};
 async function gAsk(q){q=String(q||'').trim();if(!q||GD.busy)return;const ta=document.querySelector('#gd textarea');if(ta){ta.value='';ta.style.height='auto'}
  GD.mode='ask';const hist=[];for(let i=0;i<GD.msgs.length-1;i++)if(GD.msgs[i].r==='u'&&GD.msgs[i+1].r==='b'&&!GD.msgs[i+1].e)hist.push({q:GD.msgs[i].t,a:GD.msgs[i+1].t});
@@ -1317,10 +1322,8 @@ function gClick(e){const b=e.target.closest('[data-ga]');if(!b)return;const k=b.
  else if(k==='login'){location.href='/auth/'+b.dataset.id}
  else if(k==='go'){const a=b.dataset.a,id=b.dataset.id;if(!document.body.classList.contains('web')||matchMedia('(max-width:700px)').matches)gOpen(false);
   if(a==='dil'||a==='ex'&&E[id]||a==='mk'&&MK[id]||a==='grp'||a==='aintro'||a==='sub'&&K[id.split('|')[0]])go(a,{id});else toast('Tato stránka se ještě načítá, zkuste to prosím znovu.')}}
-{const f=document.createElement('button');f.id='gfab';f.type='button';f.innerHTML=GIC+'Zeptat se';f.setAttribute('aria-label','Otevřít průvodce metodikou');f.onclick=()=>gOpen(true);document.body.appendChild(f)}
 $('nav').addEventListener('click',e=>{if(e.target.closest('.navgd')){e.stopPropagation();gOpen(!GD.open)}},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&GD.open)gOpen(false)});
-new MutationObserver(()=>document.body.classList.toggle('grd',!!document.querySelector('#scr .rbar'))).observe($('app'),{childList:true,subtree:true});
 const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classList.toggle('web',mq.matches);
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
