@@ -591,6 +591,31 @@ a.lcard{padding:16px 18px;font-size:15.5px}
 .web .phead h1{font-size:40px}
 .web .plead{font-size:19px}
 }
+
+/* --- fluid scaling (clamp/vw), wins over the step rules above --- */
+body.web .phone{max-width:max(1600px,80vw)!important;margin:0 auto!important}
+body.web .app{grid-template-columns:clamp(230px,calc(9vw + 100px),300px) minmax(0,1fr)!important}
+@media(max-width:700px){body.web .app{grid-template-columns:minmax(0,1fr)!important}}
+body.web .scr{padding:clamp(16px,1.6vw,40px) clamp(16px,2.2vw,56px)!important}
+body.web .rows:not(.hrows) .row,body.web .favs .row{min-height:clamp(76px,calc(5vw + 12px),150px)!important;padding:clamp(12px,calc(1.1vw - 2px),30px) clamp(14px,1.2vw,30px)!important;gap:clamp(10px,.8vw,18px)!important}
+body.web .rows .row b,body.web .favs .row b{font-size:clamp(16px,calc(.55vw + 9px),22px)!important}
+body.web .rows .row span,body.web .favs .row span{font-size:clamp(13px,calc(.3vw + 9.2px),17px)!important}
+body.web .rows .row .bd,body.web .favs .row .bd{width:clamp(42px,calc(1.9vw + 18px),66px)!important;height:clamp(42px,calc(1.9vw + 18px),66px)!important;font-size:clamp(15px,calc(.6vw + 7.5px),23px)!important}
+body.web .rows .row em{width:clamp(34px,calc(.6vw + 26px),44px)!important;height:clamp(34px,calc(.6vw + 26px),44px)!important}
+body.web .hrows .row.hd{min-height:clamp(104px,calc(7vw + 14px),230px)!important;padding:clamp(12px,calc(1.4vw - 6px),32px) clamp(14px,1.3vw,32px)!important}
+body.web .hrows .row.hd b{font-size:clamp(16px,calc(.6vw + 8.3px),23px)!important}
+body.web .rows,body.web .hrows{gap:clamp(10px,.8vw,18px)!important}
+body.web .sgrid{grid-template-columns:repeat(auto-fill,minmax(clamp(200px,10.5vw,330px),1fr))!important;gap:clamp(10px,.8vw,18px)}
+body.web .stile{min-height:clamp(140px,calc(6vw + 64px),230px)!important;padding:clamp(14px,1vw,22px)!important}
+body.web .stile b{font-size:clamp(16px,calc(.45vw + 10px),22px)!important}
+body.web .stile small,body.web .stile span{font-size:clamp(12.5px,calc(.25vw + 9.3px),16px)!important}
+body.web .doc{font-size:calc(clamp(16px,calc(.2vw + 13.4px),18.5px)*var(--fs,1))!important}
+body.web .phead h1{font-size:clamp(26px,calc(1.1vw + 12px),40px)!important}
+body.web .plead{font-size:clamp(15.5px,calc(.28vw + 12px),19px)!important}
+body.web .home-hero h4{font-size:clamp(20px,calc(.8vw + 10px),30px)!important}
+body.web .dl b{font-size:clamp(15.5px,calc(.3vw + 11.7px),19px)!important}
+body.web .dl span{font-size:clamp(13px,calc(.2vw + 10.4px),15.5px)!important}
+body.web .dl{padding:clamp(10px,.9vw,18px) clamp(12px,1.1vw,22px)!important}
 /* --- print v2 --- */
 @page{size:A4;margin:16mm 15mm 18mm;@top-right{content:"Metodika EDU DECH";font:9pt Lora,Georgia,serif;color:#5c6b69}@bottom-center{content:counter(page) " / " counter(pages);font:9pt Lora,Georgia,serif;color:#5c6b69}}
 @media print{
