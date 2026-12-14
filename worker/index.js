@@ -6,8 +6,10 @@
 //   MICROSOFT_CLIENT_ID  – veřejné ID aplikace z Microsoft Entra (víceklientská, jen školní/pracovní účty)
 //   Obě ID nejsou tajná, žádný client secret se nepoužívá. Prázdné ID = ten způsob přihlášení je vypnutý.
 //   ALLOWED_DOMAINS      – např. "skola1.cz,skola2.cz"; prázdné = kdokoli
+// Průvodce metodikou: viz worker/pruvodce.js (tajný ANTHROPIC_API_KEY, CLAUDE_MODEL, PRUVODCE_LIMIT).
 // Klíč k podpisu přihlášení si Worker vytvoří sám a uloží (nebo ho lze zadat jako secret SESSION_SECRET).
 import { DurableObject } from 'cloudflare:workers';
+import { pruvodce, quota } from './pruvodce.js';
 
 const SESSION_DAYS = 60;
 const MAX_BODY = 256 * 1024;
@@ -15,6 +17,7 @@ const MAX_BODY = 256 * 1024;
 // Data jednoho učitele: jeden Durable Object (SQLite) na účet.
 export class UserData extends DurableObject {
   async fetch(req) {
+    if (new URL(req.url).pathname === '/quota') return json(await quota(this.ctx.storage, req));
     if (new URL(req.url).pathname === '/key') {
       let k = await this.ctx.storage.get('k');
       if (!k) { k = rnd(48); await this.ctx.storage.put('k', k); }
@@ -67,6 +70,7 @@ export default {
       if (p === '/auth/logout') return logout(req, url);
       if (p === '/api/me') return await me(req, env);
       if (p === '/api/data') return await data(req, env);
+      if (p === '/api/pruvodce') return await guide(req, env);
     } catch (e) {
       console.error(e);
       if (p.startsWith('/auth/')) return page('Přihlášení se nepovedlo', 'Něco se pokazilo. Zkuste to prosím znovu.', url);
@@ -190,6 +194,16 @@ async function data(req, env) {
     return stub.fetch('https://do/data', { method: 'PUT', body: JSON.stringify(clean) });
   }
   return json({ error: 'method' }, 405);
+}
+
+// Průvodce metodikou (worker/pruvodce.js): jen pro přihlášené učitele.
+async function guide(req, env) {
+  if (req.method === 'GET') return json({ on: !!env.ANTHROPIC_API_KEY });
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!sameOrigin(req)) return json({ error: 'origin' }, 403);
+  const u = await session(req, env);
+  if (!u) return json({ error: 'login' }, 401);
+  return pruvodce(req, env, u);
 }
 
 function sameOrigin(req) {

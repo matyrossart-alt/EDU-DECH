@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v69';
+const V = 'edudech-v70';
 const PRECACHE = [
   './',
   'index.html',

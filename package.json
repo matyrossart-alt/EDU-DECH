@@ -1,0 +1,11 @@
+{
+  "name": "edu-dech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pruvodce": "node tools/pruvodce-index.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}

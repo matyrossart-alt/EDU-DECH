@@ -756,6 +756,72 @@ body:not(.web) .nav .navcta{display:none}
  .tsheet .toc{display:block!important}
 }
 </style>
+<style id="pruvodce-css">
+/* ===== Průvodce metodikou (chat) ===== */
+.gd{position:fixed;z-index:60;background:var(--card);display:none;flex-direction:column;font-family:Figtree,system-ui,sans-serif;color:var(--ink)}
+body.gopen .gd{display:flex}
+.web .gd{top:0;right:0;bottom:0;width:min(420px,40vw);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(29,92,90,.14)}
+body.web.gopen .app{margin-right:min(420px,40vw)}
+body:not(.web) .gd{inset:0}
+@media(max-width:700px){.web .gd{inset:0;width:auto;border:0}body.web.gopen .app{margin-right:0}}
+.gd .gh{flex:none;display:flex;align-items:center;gap:12px;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));background:linear-gradient(135deg,#1D5C5A,#2E7D78);color:#fff}
+.gd .gh svg{width:42px;height:42px;flex:none;box-shadow:0 0 0 2px #C99A3B;border-radius:50%}
+.gd .gh b{font-family:Lora,serif;font-size:18px;display:block}
+.gd .gh small{font-size:12.5px;opacity:.85}
+.gd .gh button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.gd .gt{flex:none;display:flex;gap:6px;padding:10px 14px;background:var(--sky);border-bottom:1px solid var(--line)}
+.gd .gt button{flex:1;padding:9px 6px;border-radius:999px;border:0;background:none;font:600 14px Figtree,system-ui,sans-serif;color:light-dark(#1D5C5A,#BFE0DA);cursor:pointer}
+.gd .gt button[aria-pressed=true]{background:#1D5C5A;color:#fff}
+.gd .gb{flex:1;overflow:auto;padding:16px 14px;background:var(--soft);display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.gd .gm{max-width:90%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.gd .gm.b{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.gd .gm.u{background:#1D5C5A;color:#fff;border-top-right-radius:4px;align-self:flex-end;white-space:pre-wrap}
+.gd .gm.e{background:var(--cream);border:1px solid #C99A3B}
+.gd .gm p{margin:0 0 8px}.gd .gm p:last-child{margin:0}
+.gd .gm ol,.gd .gm ul{margin:4px 0 8px;padding-left:22px}.gd .gm li{margin:4px 0}
+.gd .gm b{color:var(--head)}
+.gd .gm sup{font-size:11px;font-weight:700;color:light-dark(#7D5713,#EBCF94);margin-left:1px}
+.gd .gs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.gd .gs small{font-size:11.5px;letter-spacing:.08em;font-weight:700;color:light-dark(#7D5713,#EBCF94);text-transform:uppercase}
+.gd .gs button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--sky);color:var(--ink);font:500 13.5px/1.35 Figtree,system-ui,sans-serif;border:1px solid var(--line);text-align:left;cursor:pointer}
+.gd .gs button i{font-style:normal;font-weight:700;color:#fff;background:#1D5C5A;border-radius:8px;padding:3px 7px;font-size:12px;flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd .gs button i.g{background:#8E6114}
+.gd .gs button span{flex:1}.gd .gs button span small{display:block;font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut)}
+.gd .gs button em{font-style:normal;color:var(--head);font-weight:700}
+.gd .gc{display:flex;flex-wrap:wrap;gap:8px}
+.gd .gc button{padding:8px 12px;border-radius:999px;border:1.5px solid #C99A3B;background:var(--cream);color:light-dark(#5e410c,#EBCF94);font:600 13.5px Figtree,system-ui,sans-serif;cursor:pointer}
+.gd .ghn{font-size:12px;color:var(--mut);text-align:center;padding:0 10px}
+.gd .gdots{display:inline-flex;gap:5px;padding:4px 0}.gd .gdots i{width:8px;height:8px;border-radius:50%;background:#2E7D78;animation:gdb 1.2s infinite}.gd .gdots i:nth-child(2){animation-delay:.2s}.gd .gdots i:nth-child(3){animation-delay:.4s}
+@keyframes gdb{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.gd .gf{flex:none;padding:10px 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.gd form{display:flex;align-items:flex-end;gap:8px;border:1.5px solid var(--line);border-radius:22px;padding:6px 6px 6px 16px;background:var(--soft)}
+.gd textarea{flex:1;border:0;background:none;resize:none;font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);padding:7px 0;max-height:120px;outline:none}
+.gd form button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#C99A3B;color:#1f1a10;font-size:19px;font-weight:800;cursor:pointer}
+.gd form button:disabled{opacity:.45;cursor:default}
+.gd .gst{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;align-self:stretch}
+.gd .gst .pr{display:flex;gap:4px;margin-bottom:10px}.gd .gst .pr i{flex:1;height:5px;border-radius:9px;background:var(--line)}.gd .gst .pr i.on{background:#C99A3B}
+.gd .gst small.ey{font-size:12px;font-weight:700;letter-spacing:.06em;color:light-dark(#7D5713,#EBCF94)}
+.gd .gst h4{font-family:Lora,serif;font-size:18px;margin:4px 0 6px;color:var(--head)}
+.gd .gst p{font-size:14.5px;line-height:1.55;margin:0 0 10px}
+.gd .gst .bt{display:flex;gap:8px;margin-top:12px}.gd .gst .bt button{flex:1;padding:11px;border-radius:12px;border:0;font:700 14px Figtree,system-ui,sans-serif;background:var(--sky);color:var(--head);cursor:pointer}
+.gd .gst .bt button.p{background:#1D5C5A;color:#fff}.gd .gst .bt button:disabled{opacity:.4}
+.gd .glog{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gd .glog button{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:600 14.5px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.gd .glog button svg{width:20px;height:20px}
+#gfab{position:fixed;z-index:50;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;padding:7px 16px 7px 7px;border-radius:999px;border:0;background:#1D5C5A;color:#fff;font:700 15px Figtree,system-ui,sans-serif;box-shadow:0 10px 26px rgba(29,92,90,.35),0 0 0 3px #C99A3B;cursor:pointer}
+#gfab svg{width:34px;height:34px}
+body:not(.web):not(.gopen) #gfab{display:flex}
+@media(max-width:700px){body:not(.gopen) #gfab{display:flex}}
+body.grd #gfab{bottom:calc(140px + env(safe-area-inset-bottom))}
+.app.reading~#gfab{bottom:calc(140px + env(safe-area-inset-bottom))}
+.nav .navgd{display:none!important}
+.web .nav .navgd{display:flex!important;align-items:center;gap:12px;margin-top:10px!important;border:2px solid #C99A3B!important;font-family:Lora,serif;color:var(--head)!important;font-weight:600}
+.web .nav .navgd svg{width:30px;height:30px;flex:none}
+.web .nav .navgd small{display:block;font:600 12px Figtree,system-ui,sans-serif;color:light-dark(#7D5713,#EBCF94)}
+.web .nav .navgd[aria-pressed=true]{background:var(--cream)!important}
+@media(max-width:700px){.web .nav .navgd{display:none!important}}
+@media print{.gd,#gfab{display:none!important}body.web.gopen .app{margin-right:0}}
+</style>
 </head>
 <body>
 <div class="phone"><div class="app" id="app">
@@ -867,6 +933,7 @@ const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}ca
 const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(['ed-fav','ed-read','ed-last'].includes(k)&&window.edSync)window.edSync()};
 let FAV=ls('ed-fav',[]),LAST=ls('ed-last',null);
 const isFav=(v,id)=>FAV.some(f=>f.v===v&&f.id===id);
+const GIC='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1D5C5A"/><path d="M8 15c4-3 8 3 12 0s8-3 12 0" stroke="#BFE0DA" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 21c4-3 8 3 12 0s8-3 12 0" stroke="#C99A3B" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 27c4-3 8 3 12 0s8-3 12 0" stroke="#BFE0DA" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const star=(v,id,t,s)=>{PX.fav=[v,id,t,s];return ''};const starBtn=(v,id,t,s)=>`<button class="star" data-a="fav" data-v="${v}" data-id="${id}" data-t="${esc(t)}" data-s="${esc(s)}" aria-pressed="${isFav(v,id)}" aria-label="${isFav(v,id)?'Odebrat z uložených':'Uložit'}" title="${isFav(v,id)?'Odebrat z uložených':'Uložit na úvodní obrazovku'}">${svg('star')}</button>`;
 const TXT={};const plain=(c,i)=>{const k=c+'|'+i;if(!(k in TXT)){const d=document.createElement('div');d.innerHTML=K[c].sec[i].h;TXT[k]=d.textContent.replace(/\s+/g,' ')}return TXT[k]};
@@ -1157,7 +1224,7 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
   if(nv&&gs.length){const w=document.createElement('nav');w.className='gnav';w.innerHTML='<span class="sl">Skupiny karet</span><div class="gg">'+gs.map(p=>{const t=p.textContent.trim(),k=t.split(/\s/)[0],nm=t.slice(k.length).trim(),n=((G.find(g=>g.id===k)||{}).cards||[]).length;return `<button data-go="${p.id}" style="--g:${GC[k]||'#1D5C5A'}"><i>${esc(k)}</i><span><b>${esc(nm.charAt(0).toUpperCase()+nm.slice(1))}</b><small>${n} ${n===1?'karta':n>1&&n<5?'karty':'karet'}</small></span><em>${ARW}</em></button>`}).join('')+'</div>';w.onclick=e=>{const b=e.target.closest('[data-go]');b&&document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};nv.replaceWith(w)}
   d.querySelectorAll('td:first-child').forEach(td=>{const k=td.textContent.trim();if(E[k]){td.innerHTML=`<button class="code" data-a="ex" data-id="${k}" title="Otevřít kartu ${k}">${esc(k)}</button>`}})}}{const o=document.querySelector('#scr .otp'),d=(document.querySelector('#scr .rmain .doc.mainDoc')||document.querySelector('#scr .rmain .doc'));if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length<2&&!o.parentElement.querySelector('.toc'))o.closest('.read').classList.add('solo');if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
- $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"><span class="ni">${svg(i)}</span>${l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
+ $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"><span class="ni">${svg(i)}</span>${l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navgd" type="button" aria-pressed="false">${GIC}<span>Průvodce<small>Zeptejte se na metodiku</small></span></button>`+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
  const q=$('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
 }
 $('app').addEventListener('click',ev=>{
@@ -1190,6 +1257,70 @@ $('app').addEventListener('click',ev=>{
  else if(a==='ttab'){st.tab=id;draw()}
  else if(a==='pdf')toast('V aplikaci se stáhne: '+F[id].n+'.pdf');
 });
+/* ===== Průvodce metodikou: chat (worker/pruvodce.js) a prohlídka po dílech ===== */
+const GTOUR=[
+ {d:'I',p:'Začněte tady. Díl I vysvětluje, proč metodika vznikla, jaké má principy a jak se ve škole bezpečně zavádí. Stačí si přečíst kapitoly 1, 2 a 6 o bezpečnosti, zbytek můžete číst postupně.'},
+ {d:'II',p:'Díl II ukazuje, jak s metodikou pracovat: jak číst metodické karty, co znamenají kódy cvičení a jak vybrat cvičení podle věku žáků a situace ve třídě.'},
+ {d:'III',p:'Díl III je databáze konkrétních cvičení, testů a měření (skupiny B, R, OA a M). Každá karta má věk, postup krok za krokem a co sledovat. Karty s odborným vedením jsou označené.'},
+ {d:'IV',p:'Díl IV propojuje dech s výukou: společná část a kapitoly pro jednotlivé předměty P1 až P17. Najdete tu, jak dech zařadit do hodiny vašeho předmětu.'},
+ {d:'V',p:'Díl V obsahuje metodické karty K pro vzdělávací oblasti RVP ZV. Každá karta má ročníky, délku a hotový postup pro hodinu.'},
+ {d:'VI',p:'Díl VI je slovník pojmů, bibliografie a přílohy k tisku. Hodí se, když potřebujete vysvětlit pojem nebo vytisknout materiál.'}];
+const GQS=['Kde mám začít?','Krátké cvičení na zklidnění třídy','Jak zařadit dech do hodiny matematiky?','Na co si dát pozor kvůli bezpečnosti?'];
+let GD={open:false,mode:'ask',step:0,busy:false,msgs:[]};try{const s=JSON.parse(sessionStorage.getItem('ed-gd')||'null');if(s&&Array.isArray(s.msgs))GD.msgs=s.msgs.slice(-30),GD.step=s.step||0,GD.mode=s.mode||'ask'}catch(e){}
+const gSave=()=>{try{sessionStorage.setItem('ed-gd',JSON.stringify({msgs:GD.msgs.slice(-30),step:GD.step,mode:GD.mode}))}catch(e){}};
+// Vyhledávání pasáží (BM25, jednoduché zkracování českých slov)
+const GSTOP=new Set('a aby ale ani az by byl byla byli bylo byt co do i jak jako je jeho jej jejich jen jsem jsme jsou jste k kam kde kdy kdyz ke ktera ktere ktery mam mame mate mi mit mne mu muj na nad nas ne nebo neni nez o od po pod pro proc pri s se si sve tak take tam te tedy ten to tu ty u uz v ve vas vam z za ze zda'.split(' '));
+const gNorm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const gTok=t=>gNorm(t).split(/[^a-z0-9]+/).filter(w=>w&&!GSTOP.has(w)&&(w.length>1||/\d/.test(w))).map(w=>/\d/.test(w)?w:w.slice(0,5));
+let GIX=null,GIXP=null;
+const GSYN={telocvik:'telesna vychova',tv:'telesna vychova',matika:'matematika',matiky:'matematika',cestina:'cesky jazyk',cestiny:'cesky jazyk',anglictina:'cizi jazyk',anglictiny:'cizi jazyk',nemcina:'cizi jazyk',hudebka:'hudebni vychova',vytvarka:'vytvarna vychova',prvouka:'prvouka clovek jeho svet',zacit:'zacit uvod zaklad',bezpecne:'bezpecnost princip etick',bezpecnosti:'bezpecnost princip etick',bezpecnost:'princip etick',zklidneni:'zklidneni klid relaxace seberegulace',neklidne:'neklid zklidneni relaxace seberegulace',neklidni:'neklid zklidneni relaxace seberegulace'};
+const gQTok=t=>gTok(gNorm(t).split(/[^a-z0-9]+/).map(w=>GSYN[w]?w+' '+GSYN[w]:w).join(' '));
+const gIndex=()=>GIXP||(GIXP=fetch('content/pruvodce/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const df=new Map();let tot=0;const docs=j.d.map(d=>{const tf=new Map();gTok(d.x).forEach(w=>tf.set(w,(tf.get(w)||0)+1));const tt=new Set(gTok(d.t+' '+d.p));let len=0;tf.forEach(v=>len+=v);tot+=len;new Set([...tf.keys(),...tt]).forEach(w=>df.set(w,(df.get(w)||0)+1));return{...d,tf,tt,len,code:gNorm(String(d.k).split('|')[0])}});GIX={docs,df,avg:tot/docs.length,N:docs.length};return GIX}).catch(e=>{GIXP=null;throw e}));
+function gSearch(q,prev){const ix=GIX,sc=new Float64Array(ix.N),terms=new Map(),qt=gQTok(q);qt.forEach(w=>terms.set(w,1));if(prev&&qt.length<=4)gQTok(prev).forEach(w=>terms.has(w)||terms.set(w,.3));
+ const codes=new Set((gNorm(q+' '+(prev&&qt.length<=4?prev:'')).match(/\b(?:b|r|oa|m|k)\d{1,2}\b/g)||[]));
+ ix.docs.forEach((d,i)=>{let s=0;terms.forEach((qw,w)=>{const n=ix.df.get(w);if(!n)return;const idf=Math.log(1+(ix.N-n+.5)/(n+.5)),f=d.tf.get(w)||0;if(f)s+=qw*idf*f*2.2/(f+1.2*(.5+.5*d.len/ix.avg));if(d.tt.has(w))s+=qw*idf*1.6});if(codes.has(d.code))s+=30;sc[i]=s});
+ const ord=[...sc.keys()].filter(i=>sc[i]>0).sort((a,b)=>sc[b]-sc[a]),out=[],per={};
+ for(const i of ord){const d=ix.docs[i],key=d.a+d.k;if((per[key]||0)>=2)continue;per[key]=(per[key]||0)+1;out.push(i);if(out.length>=8)break}return out}
+// Zobrazení odpovědi: jen tučné, seznamy, odstavce a čísla zdrojů [n]
+function gMd(t){const L=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d+)\]/g,'<sup>[$1]</sup>').split('\n');let h='',ls=null;const cl=()=>{if(ls){h+=`</${ls}>`;ls=null}};
+ for(const l of L){const o=l.match(/^\s*\d+[.)]\s+(.*)/),u=l.match(/^\s*[-•*]\s+(.*)/);if(o||u){const tg=o?'ol':'ul';if(ls!==tg){cl();h+=`<${tg}>`;ls=tg}h+=`<li>${(o||u)[1]}</li>`}else{cl();if(l.trim())h+=`<p>${l.replace(/^#+\s*/,'')}</p>`}}cl();return h}
+const gSrc=s=>`<button data-ga="go" data-a="${esc(s.a)}" data-id="${esc(s.k)}"><i class="${s.a==='sub'||s.a==='dil'?'g':''}">${esc(s.a==='ex'||s.a==='mk'?s.k:s.a==='dil'?s.k:s.a==='sub'?s.k.split('|')[0]:'§')}</i><span>${esc(s.t)}<small>${esc(s.p)}</small></span><em>›</em></button>`;
+const gMsg=m=>m.r==='u'?`<div class="gm u">${esc(m.t)}</div>`:`<div class="gm b${m.e?' e':''}">${m.e?`<p>${esc(m.t)}</p>`:gMd(m.t)}${m.src&&m.src.length?`<div class="gs"><small>Kde to najdete</small>${m.src.filter((x,i,a)=>a.findIndex(y=>y.a===x.a&&y.k===x.k)===i).map(x=>gSrc({...x,p:String(x.p).replace(/ \(\d+\/\d+\)$/,'')})).join('')}</div>`:''}${m.login?gLogin():''}</div>`;
+const gLogin=()=>`<div class="glog">${PROV.includes('microsoft')?`<button data-ga="login" data-id="microsoft">${MLOGO}Školní účet Microsoft</button>`:''}${PROV.includes('google')||!PROV.length?`<button data-ga="login" data-id="google">${GLOGO}Školní účet Google</button>`:''}</div>`;
+const GWEL='<div class="gm b"><p>Dobrý den, jsem <b>průvodce metodikou EDU DECH</b>. Odpovídám jen z textu metodiky a u každé odpovědi ukážu, kde to v aplikaci najdete.</p><p>Můžete se zeptat na cokoli, nebo vás metodikou provedu krok za krokem.</p></div>';
+function gTour(){const i=GD.step,t=GTOUR[i],d=D.find(x=>x.id===t.d);return `<div class="gm u">Proveďte mě metodikou.</div><div class="gst"><div class="pr">${GTOUR.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><small class="ey">KROK ${i+1} ZE ${GTOUR.length} · DÍL ${t.d}</small><h4>${esc(d.n)}</h4><p>${esc(t.p)}</p><div class="gs" style="margin:0">${gSrc({a:'dil',k:t.d,t:'Otevřít díl '+t.d,p:d.q})}</div><div class="bt"><button data-ga="prev" ${i?'':'disabled'}>Zpět</button><button class="p" data-ga="${i<GTOUR.length-1?'next':'ask'}">${i<GTOUR.length-1?'Další krok':'Hotovo, zeptat se'}</button></div></div><div class="gm b">Kdykoli se během prohlídky můžete na něco zeptat dole.</div>`}
+function gDraw(){let el=$('gd');if(!el){el=document.createElement('section');el.id='gd';el.className='gd';el.setAttribute('aria-label','Průvodce metodikou');document.body.appendChild(el);el.addEventListener('click',gClick);
+  el.innerHTML=`<div class="gh">${GIC}<div><b>Průvodce EDU DECH</b><small>Odpovídá z metodiky</small></div><button data-ga="close" aria-label="Zavřít průvodce">×</button></div><div class="gt" role="group"><button data-ga="mode" data-id="ask">Zeptat se</button><button data-ga="mode" data-id="tour">Provést metodikou</button></div><div class="gb" aria-live="polite"></div><div class="gf"><form><textarea rows="1" placeholder="Napište otázku…" aria-label="Otázka pro průvodce" maxlength="600"></textarea><button type="submit" aria-label="Odeslat">↑</button></form></div>`;
+  const f=el.querySelector('form'),ta=f.querySelector('textarea');f.onsubmit=e=>{e.preventDefault();gAsk(ta.value)};ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();gAsk(ta.value)}});ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'})}
+ el.querySelectorAll('.gt button').forEach(b=>b.setAttribute('aria-pressed',GD.mode===b.dataset.id));
+ const body=el.querySelector('.gb');body.innerHTML=GD.mode==='tour'?GWEL+gTour():GWEL+(GD.msgs.length?'':`<div class="gc">${GQS.map(q=>`<button data-ga="q">${esc(q)}</button>`).join('')}</div>`)+GD.msgs.map(gMsg).join('')+(GD.busy?'<div class="gm b"><span class="gdots"><i></i><i></i><i></i></span> Hledám v metodice…</div>':'')+'<div class="ghn">Průvodce může udělat chybu. Postup si vždy ověřte na odkázané stránce.</div>';
+ el.querySelector('form button').disabled=GD.busy;body.scrollTop=GD.mode==='tour'?0:body.scrollHeight;
+ const nb=document.querySelector('.navgd');nb&&nb.setAttribute('aria-pressed',GD.open)}
+function gOpen(o){GD.open=o;document.body.classList.toggle('gopen',o);if(o){gDraw();gIndex().catch(()=>{});if(document.body.classList.contains('web'))setTimeout(()=>{const t=document.querySelector('#gd textarea');t&&t.focus()},50)}else{const nb=document.querySelector('.navgd');nb&&nb.setAttribute('aria-pressed',false)}}
+const gBot=(t,x={})=>{GD.msgs.push({r:'b',t,...x});GD.busy=false;gSave();gDraw()};
+async function gAsk(q){q=String(q||'').trim();if(!q||GD.busy)return;const ta=document.querySelector('#gd textarea');if(ta){ta.value='';ta.style.height='auto'}
+ GD.mode='ask';const hist=[];for(let i=0;i<GD.msgs.length-1;i++)if(GD.msgs[i].r==='u'&&GD.msgs[i+1].r==='b'&&!GD.msgs[i+1].e)hist.push({q:GD.msgs[i].t,a:GD.msgs[i+1].t});
+ GD.msgs.push({r:'u',t:q});GD.busy=true;gSave();gDraw();
+ if(!navigator.onLine)return gBot('Průvodce potřebuje internet. Až budete online, zeptejte se prosím znovu.',{e:1});
+ if(!USER)return gBot('Průvodce je pro přihlášené učitele. Přihlaste se prosím školním účtem a otázku pošlete znovu.',{e:1,login:1});
+ let ids=[];try{await gIndex();const prev=hist.length?hist[hist.length-1].q:'';ids=gSearch(q,prev)}catch(e){}
+ let r,j={};try{r=await fetch('/api/pruvodce',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,ids,hist:hist.slice(-3)})});j=await r.json().catch(()=>({}))}catch(e){return gBot('Spojení se nepovedlo. Zkuste to prosím za chvíli.',{e:1})}
+ if(r.ok&&j.a)return gBot(j.a,{src:j.src||[]});
+ const err={login:['Přihlášení vypršelo. Přihlaste se prosím znovu.',{login:1}],limit:['Dnešní limit otázek je vyčerpaný. Zítra se můžete ptát znovu.'],off:['Průvodce zatím není zapnutý. Brzy bude k dispozici.'],busy:['Průvodce je teď vytížený. Zkuste to prosím za minutu.']}[j.error]||['Něco se nepovedlo. Zkuste to prosím znovu.'];
+ if(j.error==='login'){USER=null}gBot(err[0],{e:1,...(err[1]||{})})}
+function gClick(e){const b=e.target.closest('[data-ga]');if(!b)return;const k=b.dataset.ga;
+ if(k==='close')gOpen(false);
+ else if(k==='mode'){GD.mode=b.dataset.id;gSave();gDraw()}
+ else if(k==='q')gAsk(b.textContent);
+ else if(k==='next'||k==='prev'){GD.step=Math.max(0,Math.min(GTOUR.length-1,GD.step+(k==='next'?1:-1)));gSave();gDraw()}
+ else if(k==='ask'){GD.mode='ask';GD.step=0;gSave();gDraw()}
+ else if(k==='login'){location.href='/auth/'+b.dataset.id}
+ else if(k==='go'){const a=b.dataset.a,id=b.dataset.id;if(!document.body.classList.contains('web')||matchMedia('(max-width:700px)').matches)gOpen(false);
+  if(a==='dil'||a==='ex'&&E[id]||a==='mk'&&MK[id]||a==='grp'||a==='aintro'||a==='sub'&&K[id.split('|')[0]])go(a,{id});else toast('Tato stránka se ještě načítá, zkuste to prosím znovu.')}}
+{const f=document.createElement('button');f.id='gfab';f.type='button';f.innerHTML=GIC+'Zeptat se';f.setAttribute('aria-label','Otevřít průvodce metodikou');f.onclick=()=>gOpen(true);document.body.appendChild(f)}
+$('nav').addEventListener('click',e=>{if(e.target.closest('.navgd')){e.stopPropagation();gOpen(!GD.open)}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&GD.open)gOpen(false)});
+new MutationObserver(()=>document.body.classList.toggle('grd',!!document.querySelector('#scr .rbar'))).observe($('app'),{childList:true,subtree:true});
 const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classList.toggle('web',mq.matches);
 mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode);setMode();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
