@@ -507,6 +507,28 @@ dl.kv dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .stile.off{opacity:.7}
 .stile.off i{background:light-dark(#6B7774,#4f5957)}
 .web .scr:has(.sgrid)>*{max-width:1240px;margin-left:auto;margin-right:auto}
+
+/* --- fluid wide screens --- */
+@media(min-width:1700px){
+.web .app{grid-template-columns:260px minmax(0,1fr)}
+.web .scr{padding:28px 40px}
+.wrap,.web .scr>.page,.web .scr:has(.hrows)>*,.web .scr:has(.sgrid)>*{max-width:1640px!important}
+.web .scr>.read,.read{max-width:1640px}
+.sgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.web .read{grid-template-columns:minmax(0,76ch) 320px;gap:56px}
+.web .read.solo{grid-template-columns:minmax(0,80ch)!important}
+.doc{font-size:calc(17px*var(--fs,1))!important}
+}
+@media(min-width:2200px){
+.web .app{grid-template-columns:290px minmax(0,1fr)}
+.web .scr{padding:34px 56px}
+.wrap,.web .scr>.page,.web .scr:has(.hrows)>*,.web .scr:has(.sgrid)>*{max-width:2080px!important}
+.web .scr>.read,.read{max-width:2080px}
+.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.web .read{grid-template-columns:minmax(0,78ch) 360px;gap:72px}
+.doc{font-size:calc(18.5px*var(--fs,1))!important}
+.phead h1{font-size:clamp(30px,1.6vw,40px)}
+}
 /* --- print v2 --- */
 @page{size:A4;margin:16mm 15mm 18mm;@top-right{content:"Metodika EDU DECH";font:9pt Lora,Georgia,serif;color:#5c6b69}@bottom-center{content:counter(page) " / " counter(pages);font:9pt Lora,Georgia,serif;color:#5c6b69}}
 @media print{
