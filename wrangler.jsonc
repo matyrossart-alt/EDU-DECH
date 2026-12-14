@@ -6,7 +6,7 @@
   // Data přihlášených učitelů: jeden Durable Object (SQLite) na účet. Vytvoří se sám při nasazení.
   "durable_objects": { "bindings": [{ "name": "USERS", "class_name": "UserData" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserData"] }],
-  // Veřejné ID klienta z Google Cloud (není tajné). Prázdné = přihlášení vypnuté, aplikace funguje dál bez něj.
-  "vars": { "GOOGLE_CLIENT_ID": "", "ALLOWED_DOMAINS": "" },
+  // Veřejná ID klientů z Google Cloud a Microsoft Entra (nejsou tajná). Prázdné = přihlášení vypnuté, aplikace funguje dál bez něj.
+  "vars": { "GOOGLE_CLIENT_ID": "", "MICROSOFT_CLIENT_ID": "", "ALLOWED_DOMAINS": "" },
   "observability": { "enabled": true }
 }

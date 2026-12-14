@@ -2,7 +2,9 @@
 // Statické soubory aplikace obsluhuje Cloudflare (assets); sem chodí jen /auth/* a /api/*.
 //
 // Nastavení (wrangler.jsonc › vars):
-//   GOOGLE_CLIENT_ID     – veřejné ID OAuth klienta z Google Cloud (není tajné, žádný client secret se nepoužívá)
+//   GOOGLE_CLIENT_ID     – veřejné ID OAuth klienta z Google Cloud
+//   MICROSOFT_CLIENT_ID  – veřejné ID aplikace z Microsoft Entra (víceklientská, jen školní/pracovní účty)
+//   Obě ID nejsou tajná, žádný client secret se nepoužívá. Prázdné ID = ten způsob přihlášení je vypnutý.
 //   ALLOWED_DOMAINS      – např. "skola1.cz,skola2.cz"; prázdné = kdokoli
 // Klíč k podpisu přihlášení si Worker vytvoří sám a uloží (nebo ho lze zadat jako secret SESSION_SECRET).
 import { DurableObject } from 'cloudflare:workers';
@@ -31,14 +33,37 @@ export class UserData extends DurableObject {
   }
 }
 
+// Poskytovatelé přihlášení. Oba vrací podepsaný id_token; žádný client secret se nepoužívá.
+const PROVIDERS = {
+  google: {
+    name: 'Google', idVar: 'GOOGLE_CLIENT_ID', prefix: 'g:',
+    auth: 'https://accounts.google.com/o/oauth2/v2/auth',
+    jwks: env => env.GOOGLE_JWKS_URL || 'https://www.googleapis.com/oauth2/v3/certs',
+    extra: { prompt: 'select_account' },
+    issOk: c => ['accounts.google.com', 'https://accounts.google.com'].includes(c.iss),
+    user: c => (c.email && c.email_verified !== false ? { id: c.sub, e: c.email, n: c.name, p: c.picture } : null),
+  },
+  // Jen školní a pracovní účty Microsoft 365 (ne osobní). Zda je EDU DECH ve škole povolený, rozhoduje správce školy.
+  microsoft: {
+    name: 'Microsoft', idVar: 'MICROSOFT_CLIENT_ID', prefix: 'm:',
+    auth: 'https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize',
+    jwks: env => env.MICROSOFT_JWKS_URL || 'https://login.microsoftonline.com/common/discovery/v2.0/keys',
+    extra: { prompt: 'select_account', response_mode: 'fragment' },
+    issOk: c => !!c.tid && c.iss === `https://login.microsoftonline.com/${c.tid}/v2.0`,
+    user: c => { const e = c.email || c.preferred_username; return e && c.oid ? { id: c.tid + ':' + c.oid, e, n: c.name } : null; },
+  },
+};
+const enabled = env => Object.keys(PROVIDERS).filter(k => env[PROVIDERS[k].idVar]);
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
     try {
-      if (p === '/auth/google') return googleStart(req, env, url);
-      if (p === '/auth/google/callback') return googleReturnPage();
-      if (p === '/auth/google/finish' && req.method === 'POST') return await googleFinish(req, env, url);
+      const m = p.match(/^\/auth\/(google|microsoft)(\/callback|\/finish)?$/);
+      if (m && !m[2]) return start(m[1], env, url);
+      if (m && m[2] === '/callback') return returnPage(m[1]);
+      if (m && m[2] === '/finish' && req.method === 'POST') return await finish(m[1], req, env, url);
       if (p === '/auth/logout') return logout(req, url);
       if (p === '/api/me') return await me(req, env);
       if (p === '/api/data') return await data(req, env);
@@ -51,52 +76,50 @@ export default {
   },
 };
 
-/* ---------- Google (OpenID Connect, bez client secretu) ---------- */
-// Google vrátí podepsaný id_token v adrese (#id_token=...). Stránka /auth/google/callback ho pošle na /auth/google/finish,
-// kde se ověří podpis podle veřejných klíčů Googlu, publikum (client ID), platnost a jednorázový nonce.
+/* ---------- přihlášení (OpenID Connect, id_token s nonce) ---------- */
+// Poskytovatel vrátí podepsaný id_token v adrese (#id_token=...). Stránka /auth/<p>/callback ho pošle na /auth/<p>/finish,
+// kde se ověří podpis podle veřejných klíčů poskytovatele, publikum (client ID), vydavatel, platnost a jednorázový nonce.
 
-function googleStart(req, env, url) {
-  if (!env.GOOGLE_CLIENT_ID)
-    return page('Přihlášení zatím není zapnuté', 'Ve Workeru chybí nastavení GOOGLE_CLIENT_ID.', url);
+function start(pid, env, url) {
+  const P = PROVIDERS[pid], cid = env[P.idVar];
+  if (!cid) return page('Přihlášení zatím není zapnuté', `Přihlášení přes ${P.name} ještě není nastavené.`, url);
   const nonce = rnd(24);
   const q = new URLSearchParams({
-    client_id: env.GOOGLE_CLIENT_ID,
-    redirect_uri: url.origin + '/auth/google/callback',
+    client_id: cid,
+    redirect_uri: url.origin + '/auth/' + pid + '/callback',
     response_type: 'id_token',
     scope: 'openid email profile',
     nonce,
-    prompt: 'select_account',
+    ...P.extra,
   });
   return new Response(null, {
     status: 302,
-    headers: {
-      Location: 'https://accounts.google.com/o/oauth2/v2/auth?' + q,
-      'Set-Cookie': cookie('ed_oauth', nonce, 600, '/auth/'),
-      'Cache-Control': 'no-store',
-    },
+    headers: { Location: P.auth + '?' + q, 'Set-Cookie': cookie('ed_oauth', pid + '.' + nonce, 600, '/auth/'), 'Cache-Control': 'no-store' },
   });
 }
 
-function googleReturnPage() {
+function returnPage(pid) {
   return new Response(`<!DOCTYPE html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Přihlašuji… – EDU DECH</title>
 <body style="font-family:system-ui,sans-serif;background:#DCEDE8;color:#1D5C5A;display:grid;place-items:center;min-height:100vh;margin:0"><p>Přihlašuji…</p>
-<form id="f" method="post" action="/auth/google/finish"><input type="hidden" name="id_token" id="t"><input type="hidden" name="error" id="e"></form>
+<form id="f" method="post" action="/auth/${pid}/finish"><input type="hidden" name="id_token" id="t"><input type="hidden" name="error" id="e"></form>
 <script>const h=new URLSearchParams(location.hash.slice(1));document.getElementById('t').value=h.get('id_token')||'';document.getElementById('e').value=h.get('error')||'';history.replaceState(null,'',location.pathname);document.getElementById('f').submit()</script></body></html>`,
     { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'same-origin' } });
 }
 
-async function googleFinish(req, env, url) {
+async function finish(pid, req, env, url) {
+  const P = PROVIDERS[pid];
   if (!sameOrigin(req)) return page('Přihlášení se nepovedlo', 'Zkuste se prosím přihlásit znovu.', url);
   const f = await req.formData();
-  const nonce = cookies(req).ed_oauth || '';
-  if (f.get('error') || !f.get('id_token')) return page('Přihlášení zrušeno', 'Přihlášení přes Google bylo přerušeno.', url);
-  const c = await verifyGoogle(env, String(f.get('id_token')));
-  if (!c || !nonce || c.nonce !== nonce) return page('Přihlášení se nepovedlo', 'Přihlášení vypršelo nebo nesedí. Zkuste to prosím znovu.', url);
-  if (!c.email || c.email_verified === false) return page('Přihlášení se nepovedlo', 'Účet nemá ověřený e-mail.', url);
-  if (!domainOk(env, c.email))
-    return page('Tento účet nemá přístup', `Účet ${esc(c.email)} nepatří žádné škole, která má EDU DECH povolený.`, url);
+  const [cp, nonce] = (cookies(req).ed_oauth || '').split('.');
+  if (f.get('error') || !f.get('id_token')) return page('Přihlášení zrušeno', 'Přihlášení bylo přerušeno nebo ho škola pro EDU DECH zatím nepovolila.', url);
+  const c = await verify(P, env, String(f.get('id_token')));
+  if (!c || cp !== pid || !nonce || c.nonce !== nonce) return page('Přihlášení se nepovedlo', 'Přihlášení vypršelo nebo nesedí. Zkuste to prosím znovu.', url);
+  const u = P.user(c);
+  if (!u) return page('Přihlášení se nepovedlo', 'Účet nemá ověřený e-mail.', url);
+  if (!domainOk(env, u.e))
+    return page('Tento účet nemá přístup', `Účet ${esc(u.e)} nepatří žádné škole, která má EDU DECH povolený.`, url);
   const now = Math.floor(Date.now() / 1000);
-  const user = { id: 'g:' + c.sub, n: c.name || c.email, e: c.email, p: c.picture || '', x: now + SESSION_DAYS * 86400 };
+  const user = { id: P.prefix + u.id, n: u.n || u.e, e: u.e, p: u.p || '', x: now + SESSION_DAYS * 86400 };
   const sess = await sign(env, user);
   const h = new Headers({ Location: '/?prihlaseni=ok', 'Cache-Control': 'no-store' });
   h.append('Set-Cookie', cookie('ed_sess', sess, SESSION_DAYS * 86400, '/'));
@@ -104,22 +127,23 @@ async function googleFinish(req, env, url) {
   return new Response(null, { status: 303, headers: h });
 }
 
-let JWKS = null, JWKS_AT = 0;
-async function verifyGoogle(env, jwt) {
+const JWKS = {};
+async function verify(P, env, jwt) {
   const [h64, p64, s64] = jwt.split('.');
   if (!h64 || !p64 || !s64) return null;
   const head = JSON.parse(b64dec(h64)), c = JSON.parse(b64dec(p64));
   if (head.alg !== 'RS256') return null;
-  if (!JWKS || Date.now() - JWKS_AT > 3600e3 || !JWKS.keys.some(k => k.kid === head.kid)) {
-    JWKS = await (await fetch(env.GOOGLE_JWKS_URL || 'https://www.googleapis.com/oauth2/v3/certs')).json();
-    JWKS_AT = Date.now();
+  const u = P.jwks(env);
+  let ks = JWKS[u];
+  if (!ks || Date.now() - ks.at > 3600e3 || !ks.keys.some(k => k.kid === head.kid)) {
+    ks = JWKS[u] = { ...(await (await fetch(u)).json()), at: Date.now() };
   }
-  const jwk = JWKS.keys.find(k => k.kid === head.kid);
+  const jwk = ks.keys.find(k => k.kid === head.kid);
   if (!jwk) return null;
   const key = await crypto.subtle.importKey('jwk', { kty: 'RSA', n: jwk.n, e: jwk.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64bytes(s64), new TextEncoder().encode(h64 + '.' + p64));
   const now = Date.now() / 1000;
-  if (!ok || c.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com', 'https://accounts.google.com'].includes(c.iss) || !(c.exp > now - 60)) return null;
+  if (!ok || c.aud !== env[P.idVar] || !P.issOk(c) || !(c.exp > now - 60)) return null;
   return c;
 }
 
@@ -141,8 +165,8 @@ function logout(req, url) {
 
 async function me(req, env) {
   const u = await session(req, env);
-  if (!u) return json({ user: null }, 401);
-  return json({ user: { id: u.id, name: u.n, email: u.e, picture: u.p } });
+  if (!u) return json({ user: null, providers: enabled(env) }, 401);
+  return json({ providers: enabled(env), user: { id: u.id, name: u.n, email: u.e, picture: u.p } });
 }
 
 async function data(req, env) {
