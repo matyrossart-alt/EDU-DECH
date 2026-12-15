@@ -47,6 +47,30 @@ for (const [k, m] of Object.entries(V.cards))
   add('mk', k, `${m.c || k} ${m.n}`, `Díl V · Metodická karta ${m.c || k} · ${m.area}`,
     [`${m.c || k} ${m.n}. Oblast: ${m.area}. Ročníky: ${(m.r || []).join(', ')}. Délka: ${m.min || ''}. Náročnost: ${m.lvl || ''}.`, m.topic || '', plain(m.h)].join('\n'));
 
+// Teorie a pracovní listy (content/materialy-cz.json): kde je v aplikaci najít, a každé téma s odkazem
+const S = new Function('return ' + html.slice(html.indexOf('const S=[') + 8, html.indexOf('\n];', html.indexOf('const S=[')) + 2))();
+const sName = id => (S.find(x => x.id === id) || {}).n || id;
+const MAT = fs.existsSync('content/materialy-cz.json') ? R('content/materialy-cz.json') : null;
+const subjOf = t => (Array.isArray(t.s) ? t.s : []).map(sName);
+const listy = n => n === 1 ? 'pracovní list' : n < 5 ? 'pracovní listy' : 'pracovních listů';
+const WHERE = 'Pracovní listy a teorie pro učitele jsou v aplikaci na třech místech: '
+  + '1) V menu Ke stažení. Tam jsou pracovní listy v PDF po ročnících a tématech a také balíček celého ročníku ke stažení. '
+  + '2) V kapitole Teorie a pracovní listy (menu Ke stažení › Teorie a pracovní listy). Je to přehled podle ročníku nebo podle předmětu se souhrnem všech témat a teorií pro učitele. '
+  + '3) V sekci Pro učitele: vyberte předmět, potom ročník. Pod ním se zobrazí teorie a pracovní listy k tématům daného ročníku. '
+  + 'Sada je pro 3.–9. ročník. Je rozdělená podle ročníků a témat o dechu, nikoli podle předmětů. Každé téma má teorii pro učitele (v 6. ročníku teorie chybí) a několik pracovních listů. '
+  + 'Ke konkrétnímu předmětu vyberte nejbližší téma podle ročníku.';
+if (MAT) {
+  add('ucl', '', 'Kde najdete pracovní listy a teorii', 'Teorie a pracovní listy · přehled', WHERE);
+  for (const g of MAT.grades) for (const t of g.topics) {
+    const sj = subjOf(t);
+    add('mat', `${g.g}|${t.m}`, `${g.g}. ročník · téma ${t.m}: ${t.t}`, `Teorie a pracovní listy · ${g.g}. ročník`,
+      [`Pracovní listy a teorie pro ${g.g}. ročník, téma ${t.m}: ${t.t}.`,
+       sj.length ? `Hodí se pro předměty: ${sj.join(', ')}.` : '',
+       t.th ? `Teorie pro učitele: ${t.th.n} (PDF, ${t.th.p} str.).` : 'Teorie pro učitele k tomuto tématu v sadě není.',
+       t.pl.length ? `Pracovní listy (${t.pl.length}): ` + t.pl.map(p => `${String(p.c).padStart(2, '0')} ${p.n}`).join('; ') + '.' : '',
+       'Najdete je v Ke stažení › Teorie a pracovní listy, nebo v Pro učitele po výběru předmětu a ročníku.'].filter(Boolean).join('\n'));
+  }
+}
 docs.forEach((d, i) => (d.i = i));
 
 // Obsah metodiky pro průvodce (posílá se Claude spolu s každou otázkou, aby věděl, kde co je)
@@ -58,6 +82,8 @@ for (const d of D) {
   for (const c of d.ch) { const ch = K[c]; if (!ch) continue; const name = (C[c] && C[c][0]) || ch.title || c;
     toc.push(`  ${/^\d/.test(c) ? 'Kapitola ' + c : c} ${name}` + (/^P\d/.test(c) ? '' : ': ' + ch.sec.map(s => s.t).join('; '))); }
 }
+if (MAT) { toc.push('TEORIE A PRACOVNÍ LISTY (Ke stažení › Teorie a pracovní listy; také Pro učitele › předmět › ročník), 3.–9. ročník:');
+  for (const g of MAT.grades) toc.push(`  ${g.g}. ročník: ` + g.topics.map(t => `${t.m} ${t.t}` + (subjOf(t).length ? ` [${subjOf(t).join(', ')}]` : '')).join('; ')); }
 const SH = 25;
 fs.rmSync('content/pruvodce', { recursive: true, force: true });
 fs.mkdirSync('content/pruvodce/s', { recursive: true });

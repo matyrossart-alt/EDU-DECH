@@ -49,3 +49,11 @@ DÍL VI: Závěrečné části (Slovník, bibliografie, přílohy, o autorce.)
   Kapitola 20 Odborná bibliografie a zdroje: A. Odborná a vědecká literatura; B. Metodické a aplikační zdroje; C. Vlastní výzkumná činnost autorky; D. České kurikulární a metodické zdroje
   Kapitola 21 Přílohy: Příloha N.1 Pozorovací arch dechového chování žáka; Příloha N.2 Informace pro zákonné zástupce a souhlas s účastí žáka
   Kapitola 22 O autorce: Profesní profil; Odborné zaměření; Odborná kvalifikace; Autorská činnost; Odborná a lektorská činnost; Profesní vize; Kontakt
+TEORIE A PRACOVNÍ LISTY (Ke stažení › Teorie a pracovní listy; také Pro učitele › předmět › ročník), 3.–9. ročník:
+  3. ročník: 1 Proč dýcháme; 2 Cesta vzduchu v těle; 3 Nos nebo ústa?; 4 Nádech a výdech – rytmus; 5 Bránice – náš skrytý sval; 6 Dýchání a pohyb; 7 Dýchání a pocity; 8 Dech, zvířata a příroda; 9 Dech a emoce; 10 Dech při pohybu; 11 Dech a zdraví; 12 Dech během dne
+  4. ročník: 1 Naše dýchací soustava; 2 Dech a srdce; 3 Dech, hlas a řeč; 4 Dech, spánek a péče o tělo; 5 Dech a soustředění; 6 Dech a vzduch okolo nás; 7 Dech a vytrvalost; 8 Dech, tvar obličeje a vývoj zubů
+  5. ročník: 1 Anatomie dýchací soustavy — od nosu po plíce; 2 Výměna plynů; 3 Bránice a mezižeberní svaly; 4 Dýchání a energie; 5 Dýchání a nervová soustava; 6 Dýchání a pohyb; 7 Dýchání a spánek; 8 Hygiena dýchání
+  6. ročník: 1 Dýchání napříč přírodou; 2 Jak tělo pozná, že se má nadechnout; 3 Dvě větve nervové soustavy; 4 Kolik vzduchu se vejde; 5 Dech, který pohání pohyb; 6 Návyky, které mění dech; 7 Můj dech pod lupou
+  7. ročník: 1 Vzduch jako chemická směs; 2 Kyselost a zásaditost; 3 Hemoglobin — taxík pro kyslík; 4 Tlak a objem — fyzika nádechu; 5 Jak vzniká a šíří se hlas; 6 Dech ve výškách a pod vodou
+  8. ročník: 1 Dýchací soustava do hloubky; 2 Oběhová soustava a kyslík k buňkám; 3 Kyseliny, zásady a pH v těle; 4 Buněčné dýchání chemickým zápisem; 5 Dech, prevence a moudrost generací; 6 Dech a sportovní výkonnost
+  9. ročník: 1 Stres, nervová soustava a přijímací zkoušky; 2 Dech, soustředění, paměť a výkon mozku; 3 Otužování vzduchem a vodou; 4 Dech, spánek a péče o tělo; 5 Cirkadiánní rytmus do hloubky
