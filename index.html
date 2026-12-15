@@ -770,6 +770,46 @@ body:not(.web) .nav .navcta{display:none}
  .tsheet::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:light-dark(#BFE0DA,#2a5653);margin:0 auto 12px}
  .tsheet .toc{display:block!important}
 }
+/* ===== zjednodušení v1 (Maty 2026-12-15) ===== */
+.mstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.mstrip>*{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 14.5px/1.25 Lora,Georgia,serif;color:var(--ink);text-decoration:none;cursor:pointer;min-width:0}
+.mstrip>*:hover{background:var(--sky)}
+.mstrip i{font:800 11px/1 Figtree,system-ui,sans-serif;font-style:normal;background:#1D5C5A;color:#fff;border-radius:8px;padding:8px 6px;min-width:36px;text-align:center;flex:none}
+.mstrip small{display:block;font:500 12px/1.3 Figtree,system-ui,sans-serif;color:var(--mut);margin-top:2px}
+.mtgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.mtc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mtc h4{margin:0 0 9px;font:700 15.5px/1.3 Lora,Georgia,serif;color:var(--ink);display:flex;gap:8px;align-items:baseline}
+.mtc h4 i{font:800 12px/1 Figtree,system-ui,sans-serif;font-style:normal;background:var(--sky);color:var(--head);border-radius:8px;padding:5px 8px;flex:none}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-flex;align-items:center;gap:7px;border:1px solid light-dark(#BFE0DA,#2E5E5A);background:light-dark(#F4F9F7,#11201f);border-radius:99px;padding:5px 12px 5px 5px;font:600 13.5px/1.2 Figtree,system-ui,sans-serif;color:light-dark(#1D5C5A,#BFE0DA);text-decoration:none}
+.mchip:hover{background:var(--sky)}
+.mchip b{background:#1D5C5A;color:#fff;border-radius:99px;font-size:11px;padding:3px 7px;flex:none}
+.mchip.th{background:light-dark(#FBF6EC,#2a2416);border-color:light-dark(#e6d2a6,#5a4a26);color:light-dark(#7a5a17,#E3C27E)}.mchip.th b{background:#C99A3B;color:#1f1a10}
+.march .mtgrid{margin-top:6px}
+.nav .nteach .nl small{display:none}
+.web .nav .nteach{border:1.5px solid #C99A3B}
+.web .nav .nteach .nl{display:grid;line-height:1.2}.web .nav .nteach .nl small{display:block;font:700 12px/1.3 Figtree,system-ui,sans-serif;color:light-dark(#8E6114,#E3C27E)}
+.top .tsg{display:none}
+.top:has(.acct) .bg{display:none!important}
+.acth{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.acth small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#8E6114,#E3C27E)}
+.acth .sg{display:flex;background:light-dark(#F4F9F7,#1d3533);border-radius:10px;padding:3px}
+.acth .sg button{flex:1;border:0;background:none;padding:8px 0;font:inherit;font-size:14px;font-weight:700;border-radius:8px;color:var(--head);cursor:pointer}
+.acth .sg button[aria-pressed=true]{background:#1D5C5A;color:#fff}
+@media(min-width:701px){
+ .web .top .logo{display:none}
+ .web .top{flex-wrap:nowrap}
+ .web .top .tsearch{order:5;margin-left:auto!important;flex:0 1 460px;max-width:460px;min-width:150px}
+ .web .top .tsg{display:block}
+ .web .top .acct{order:9}
+ .web .top .bg{order:8}
+}
+@media(max-width:700px){
+ .mtgrid{grid-template-columns:1fr}
+ .mstrip{gap:6px}.mstrip>*{flex-direction:column;align-items:flex-start;gap:5px;padding:8px;font-size:12.5px}.mstrip small{display:none}
+ .mgrades{display:flex!important;gap:6px!important}.mgrades .mgr{flex:1;min-width:0;padding:8px 2px!important;text-align:center;justify-items:center}.mgrades .mgr small,.mgrades .mgr span{display:none!important}
+}
+@media print{.mstrip,.mchips{display:none}}
 </style>
 <style id="pruvodce-css">
 /* ===== Průvodce metodikou (chat) ===== */
@@ -892,15 +932,8 @@ const S=[
  {id:'P.17',n:'Etická výchova',st:[1, 2],o:'Osobnostní a sociální výchova'}
 ];
 let E={},G=[],REG='',MK={},AV={};
-const F={
- 'PL-MAT-03-01':{n:'Počítáme nádechy',t:'Pracovní list',s:2},
- 'PL-MAT-07-01':{n:'Procenta z dat třídy',t:'Pracovní list',s:2},
- 'MK-MAT-07':{n:'Metodická karta K14 k tisku',t:'Metodická karta',s:1},
- 'PL-CJ-02-01':{n:'Čteme s klidným dechem',t:'Pracovní list',s:1},
- 'PL-RK-01':{n:'Můj ranní dech, záznam týdne',t:'Pracovní list',s:1}
-};
+const F={};
 const T=[
- {id:'rk1',pr:'P.15',st:1,r:[1,2,3,4,5],n:'Ranní dechová chvilka',min:5,c:'Třída začíná den společným zklidněním.',h:[['Chvilka',5,'Klidné nosní dýchání a dlaně na břiše, krátké sdílení.']],k:'K70',ko:['personální a sociální'],pt:['OSV: psychohygiena'],e:['B2','R1'],f:['PL-RK-01']}
 ].map(t=>({stav:'HOTOVO',...t}));
 const A=['Jazyk a jazyková komunikace','Matematika a její aplikace','Informatika','Člověk a jeho svět','Člověk a společnost','Geografie','Člověk a příroda','Umění a kultura','Člověk, zdraví a bezpečí','Člověk, jeho osobnost a svět práce'];
 const C={
@@ -1064,12 +1097,13 @@ function matView(){
  if(!MAT)return `<div class="lbl">Pracovní listy a teorie · 3.–9. ročník</div><p class="empty">Načítám materiály…</p>`;
  const gs=MAT.grades,cur=gs.find(x=>x.g===st.mg)||gs[0],n=matCnt(cur),th=matTh(cur);
  const tiles=`<div class="mgrades">${gs.map(g=>`<button class="mgr" data-a="mg" data-id="${g.g}" aria-pressed="${g===cur}"><b>${g.g}.</b><small>ročník</small><span>${matCnt(g)} listů${matTh(g)?' · '+matTh(g)+' teorií':''}</span></button>`).join('')}</div>`;
- const topics=cur.topics.map(t=>`<div class="mtopic" id="mt-${cur.g}-${t.m}"><div class="lbl">Téma ${t.m} · ${esc(t.t)}</div>${t.th?matA(t.th.u,'T','Teorie pro učitele: '+t.th.n,`Teorie · ${t.th.p} ${strN(t.th.p)} · ${esc(t.th.s)}`):''}${t.pl.length?t.pl.map(p=>matA(p.u,String(p.c).padStart(2,'0'),p.n,`Pracovní list ${String(p.c).padStart(2,'0')} · ${p.p} ${strN(p.p)} · ${esc(p.s)}`,p.f)).join(''):'<p class="mnote">K tomuto tématu zatím nejsou české pracovní listy.</p>'}</div>`).join('');
- const ar=MAT.archive&&MAT.archive.g===cur.g?`<details class="march"><summary>${esc(MAT.archive.title)} · ${MAT.archive.topics.reduce((a,t)=>a+t.pl.length,0)} původních listů</summary><p class="mnote">${esc(MAT.archive.note)}</p>${MAT.archive.topics.map(t=>`<div class="lbl">Téma ${t.m} · ${esc(t.t)}</div>${t.pl.map(p=>matA(p.u,String(p.c).padStart(2,'0'),p.n,`Archivní list ${String(p.c).padStart(2,'0')} · ${esc(p.s)}`)).join('')}`).join('')}</details>`:'';
+ const chip=(u,ic,b,ttl,th)=>`<a class="mchip${th?' th':''}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(ttl)}"><b>${ic}</b>${esc(b)}</a>`;
+ const pad=n=>String(n).padStart(2,'0');
+ const topics=`<div class="mtgrid">${cur.topics.map(t=>`<div class="mtopic mtc" id="mt-${cur.g}-${t.m}"><h4><i>${t.m}</i>${esc(t.t)}</h4><div class="mchips">${t.th?chip(t.th.u,'T','Teorie pro učitele','Teorie pro učitele: '+t.th.n+' · '+t.th.p+' '+strN(t.th.p)+' · '+t.th.s,1):''}${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Pracovní list '+pad(p.c)+' · '+p.p+' '+strN(p.p)+' · '+p.s)).join('')}</div>${t.pl.length?'':'<p class="mnote">K tomuto tématu zatím nejsou české pracovní listy.</p>'}</div>`).join('')}</div>`;
+ const ar=MAT.archive&&MAT.archive.g===cur.g?`<details class="march"><summary>${esc(MAT.archive.title)} · ${MAT.archive.topics.reduce((a,t)=>a+t.pl.length,0)} původních listů</summary><p class="mnote">${esc(MAT.archive.note)}</p><div class="mtgrid">${MAT.archive.topics.map(t=>`<div class="mtc"><h4><i>${t.m}</i>${esc(t.t)}</h4><div class="mchips">${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Archivní list '+pad(p.c)+' · '+p.s)).join('')}</div></div>`).join('')}</div></details>`:'';
  return `<div class="lbl">Pracovní listy a teorie · 3.–9. ročník</div>${tiles}
   <div class="mhead"><div><b>${cur.g}. ročník</b><span>${n} pracovních listů${th?' · '+th+' '+(th<5?'teorie':'teorií')+' pro učitele':''} · ${cur.topics.length} témat</span></div><button class="pact pri" data-a="mzip" data-id="${cur.g}">${svg('dl')}Stáhnout celý ročník (ZIP)</button></div>
-  ${cur.note?`<p class="mnote">${esc(cur.note)}</p>`:''}${topics}${ar}
-  <div class="lbl">Přehled všech PDF</div>${matA(MAT.catalog,'PDF','Katalog všech PDF','Klikací seznam všech listů a teorií 3.–9. ročníku','EDU_DYCH_CZ_Katalog_PDF.pdf')}`;
+  ${cur.note?`<p class="mnote">${esc(cur.note)}</p>`:''}${topics}${ar}`;
 }
 // ZIP bez komprese (PDF se už nekomprimují), sestavený v prohlížeči
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -1193,11 +1227,11 @@ const views={
   const segs=s.st.length>1?`<div class="seg">${[1,2].map(n=>`<button data-a="stage" data-id="${n}" aria-pressed="${st.stage===n}">${n}. stupeň</button>`).join('')}</div>`:'';
   const pc=pk(s.id),pks=pc?(K[pc]?K[pc].sec.map(x=>x.t):C[pc][1]):[];
   const key=pks.map((t,i)=>[t,i]).filter(([t])=>/^(Diferenciace|Kdy zařadit|Didaktické okénko|Bezpečnost)/.test(t));
-  const chapBox=pc?`<div class="lbl">Předmětová kapitola ${pc}</div>${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`:'';
+  const chapBox=pc?`<div class="lbl">K přečtení · předmětová kapitola ${pc}</div>${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`:'';
   return [top(s.n,s.id.replace('.','')+' · '+s.o),
-  `${chapBox}${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
+  `${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
    ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.area+' · '+m.min)).join('')}`:''})()}
-   ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${subjMat()}`]
+   ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${subjMat()}${chapBox}`]
  },
  topic(){
   const t=T.find(x=>x.id===st.id),s=subj(t.pr);
@@ -1246,10 +1280,9 @@ const views={
  },
  ucl:uclView,
  files(){
-  const g={};for(const[k,f]of Object.entries(F))(g[f.t]=g[f.t]||[]).push(k);
-  const pr=K['21']?K['21'].sec.map((x,i)=>row('sub','21|'+i,x.t,'Otevřít a vytisknout nebo uložit jako PDF')).join(''):'';
   return [`<div><h3 style="margin:0">Ke stažení</h3><small style="color:var(--mut)">Pracovní listy, teorie pro učitele, přílohy</small></div>`,
-   `<button class="teach ucta" data-a="tab" data-id="ucl"><i class="ti">${svg('n_tsh')}</i><div><small class="ey">Přehled</small><b>Teorie a pracovní listy</b><span>Všechny teorie a pracovní listy podle ročníků a témat na jednom místě, se souhrnem a proklikem.</span></div><em>${ARW}</em></button>`+matView()+(pr?`<div class="lbl">Přílohy k tisku</div>${pr}`:'')+Object.entries(g).map(([t,ks])=>`<div class="lbl">${t}</div>${ks.map(fileBtn).join('')}`).join('')]
+   `<div class="mstrip">${(K['21']?K['21'].sec:[]).map((x,i)=>`<button data-a="sub" data-id="21|${i}"><i>N.${i+1}</i><span title="${esc(x.t)}">${esc(['Pozorovací arch','Informace pro rodiče a souhlas'][i]||x.t.replace(/^Příloha N\.\d+\s*/,''))}<small>Příloha k tisku</small></span></button>`).join('')}${MAT?`<a href="${esc(MAT.catalog)}" target="_blank" rel="noopener"><i>PDF</i><span>Katalog všech PDF<small>Seznam všech listů a teorií</small></span></a>`:''}</div>`+
+   `<button class="teach ucta" data-a="tab" data-id="ucl"><i class="ti">${svg('n_tsh')}</i><div><small class="ey">Přehled</small><b>Teorie a pracovní listy</b><span>Všechny teorie a pracovní listy podle ročníků a témat na jednom místě, se souhrnem a proklikem.</span></div><em>${ARW}</em></button>`+matView()]
  }
 };
 const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',ucl:'ucl',saved:'saved',reg:'db',grp:'db'};
@@ -1310,7 +1343,7 @@ function draw(){
  else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
  else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files')c=DC.VI;else if(v==='ucl')c='#2E7D78';
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
- PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+acct();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
+ PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+(st.v==='home'?'':`<input class="search tsearch tsg" id="q2" type="search" placeholder="Hledat v celé metodice…" aria-label="Hledat v celé metodice">`)+acct();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
 if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=sc.querySelector('.rmain')||sc;let h=host.querySelector('.phead');
   if(!h){h=document.createElement('header');h.className='phead';h.innerHTML=`<h1>${PX.t}</h1>`;host.prepend(h)}
   const hh=h.querySelector('h1');if(PX.lead)hh.insertAdjacentHTML('afterend',`<p class="plead">${PX.lead}</p>`);
@@ -1329,7 +1362,8 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
   if(nv&&gs.length){const w=document.createElement('nav');w.className='gnav';w.innerHTML='<span class="sl">Skupiny karet</span><div class="gg">'+gs.map(p=>{const t=p.textContent.trim(),k=t.split(/\s/)[0],nm=t.slice(k.length).trim(),n=((G.find(g=>g.id===k)||{}).cards||[]).length;return `<button data-go="${p.id}" style="--g:${GC[k]||'#1D5C5A'}"><i>${esc(k)}</i><span><b>${esc(nm.charAt(0).toUpperCase()+nm.slice(1))}</b><small>${n} ${n===1?'karta':n>1&&n<5?'karty':'karet'}</small></span><em>${ARW}</em></button>`}).join('')+'</div>';w.onclick=e=>{const b=e.target.closest('[data-go]');b&&document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};nv.replaceWith(w)}
   d.querySelectorAll('td:first-child').forEach(td=>{const k=td.textContent.trim();if(E[k]){td.innerHTML=`<button class="code" data-a="ex" data-id="${k}" title="Otevřít kartu ${k}">${esc(k)}</button>`}})}}{const o=document.querySelector('#scr .otp'),d=(document.querySelector('#scr .rmain .doc.mainDoc')||document.querySelector('#scr .rmain .doc'));if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length<2&&!o.parentElement.querySelector('.toc'))o.closest('.read').classList.add('solo');if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
- $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['ucl','Teorie a pracovní listy','n_tsh'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"${v==='ucl'?' class="nucl"':''}><span class="ni">${svg(i)}</span>${l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navgd" type="button" aria-pressed="false">${GIC}<span>Průvodce<small>Zeptejte se na metodiku</small></span></button>`+`<button class="navcta" data-a="tab" data-id="teach"><small>Pro učitele</small><b>Co dnes učíte?</b><span>Předmět a ročník, hotové karty a cvičení</span><em>${ARW}</em></button>`;
+ $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['ucl','Teorie a pracovní listy','n_tsh'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"${v==='ucl'?' class="nucl"':v==='teach'?' class="nteach"':''}><span class="ni">${svg(i)}</span>${v==='teach'?`<span class="nl">${l}<small>Co dnes učíte?</small></span>`:l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navgd" type="button" aria-pressed="false">${GIC}<span>Průvodce<small>Zeptejte se na metodiku</small></span></button>`;
+ const q2=$('q2');if(q2){q2.oninput=()=>{st.q=q2.value;go('home');const n=$('q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}}
  const q=$('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
 }
 $('app').addEventListener('click',ev=>{
