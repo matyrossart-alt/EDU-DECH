@@ -1389,14 +1389,15 @@ const GSYN={telocvik:'telesna vychova',tv:'telesna vychova',matika:'matematika',
 const gQTok=t=>gTok(gNorm(t).split(/[^a-z0-9]+/).map(w=>GSYN[w]?w+' '+GSYN[w]:w).join(' '));
 const gIndex=()=>GIXP||(GIXP=fetch('content/pruvodce/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const df=new Map();let tot=0;const docs=j.d.map(d=>{const tf=new Map();gTok(d.x).forEach(w=>tf.set(w,(tf.get(w)||0)+1));const tt=new Set(gTok(d.t+' '+d.p));let len=0;tf.forEach(v=>len+=v);tot+=len;new Set([...tf.keys(),...tt]).forEach(w=>df.set(w,(df.get(w)||0)+1));return{...d,tf,tt,len,code:gNorm(String(d.k).split('|')[0])}});GIX={docs,df,avg:tot/docs.length,N:docs.length};return GIX}).catch(e=>{GIXP=null;throw e}));
 function gSearch(q,prev){const ix=GIX,sc=new Float64Array(ix.N),terms=new Map(),qt=gQTok(q);qt.forEach(w=>terms.set(w,1));if(prev&&qt.length<=4)gQTok(prev).forEach(w=>terms.has(w)||terms.set(w,.3));
+ const mi=/pracovn|\blist|teori|material|stahn|pdf/.test(gNorm(q));
  const codes=new Set((gNorm(q+' '+(prev&&qt.length<=4?prev:'')).match(/\b(?:b|r|oa|m|k)\d{1,2}\b/g)||[]));
- ix.docs.forEach((d,i)=>{let s=0;terms.forEach((qw,w)=>{const n=ix.df.get(w);if(!n)return;const idf=Math.log(1+(ix.N-n+.5)/(n+.5)),f=d.tf.get(w)||0;if(f)s+=qw*idf*f*2.2/(f+1.2*(.5+.5*d.len/ix.avg));if(d.tt.has(w))s+=qw*idf*1.6});if(codes.has(d.code))s+=30;sc[i]=s});
+ ix.docs.forEach((d,i)=>{let s=0;terms.forEach((qw,w)=>{const n=ix.df.get(w);if(!n)return;const idf=Math.log(1+(ix.N-n+.5)/(n+.5)),f=d.tf.get(w)||0;if(f)s+=qw*idf*f*2.2/(f+1.2*(.5+.5*d.len/ix.avg));if(d.tt.has(w))s+=qw*idf*1.6});if(codes.has(d.code))s+=30;if(mi&&s>0||mi&&d.a==='ucl')s+=d.a==='ucl'?60:d.a==='mat'?4:0;sc[i]=s});
  const ord=[...sc.keys()].filter(i=>sc[i]>0).sort((a,b)=>sc[b]-sc[a]),out=[],per={};
  for(const i of ord){const d=ix.docs[i],key=d.a+d.k;if((per[key]||0)>=2)continue;per[key]=(per[key]||0)+1;out.push(i);if(out.length>=8)break}return out}
 // Zobrazení odpovědi: jen tučné, seznamy, odstavce a čísla zdrojů [n]
 function gMd(t){const L=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d+)\]/g,'<sup>[$1]</sup>').split('\n');let h='',ls=null;const cl=()=>{if(ls){h+=`</${ls}>`;ls=null}};
  for(const l of L){const o=l.match(/^\s*\d+[.)]\s+(.*)/),u=l.match(/^\s*[-•*]\s+(.*)/);if(o||u){const tg=o?'ol':'ul';if(ls!==tg){cl();h+=`<${tg}>`;ls=tg}h+=`<li>${(o||u)[1]}</li>`}else{cl();if(l.trim())h+=`<p>${l.replace(/^#+\s*/,'')}</p>`}}cl();return h}
-const gSrc=s=>`<button data-ga="go" data-a="${esc(s.a)}" data-id="${esc(s.k)}"><i class="${s.a==='sub'||s.a==='dil'?'g':''}">${esc(s.a==='ex'||s.a==='mk'?s.k:s.a==='dil'?s.k:s.a==='sub'?s.k.split('|')[0]:'§')}</i><span>${esc(s.t)}<small>${esc(s.p)}</small></span><em>›</em></button>`;
+const gSrc=s=>`<button data-ga="go" data-a="${esc(s.a)}" data-id="${esc(s.k)}"><i class="${s.a==='sub'||s.a==='dil'?'g':''}">${esc(s.a==='ex'||s.a==='mk'?s.k:s.a==='dil'?s.k:s.a==='sub'?s.k.split('|')[0]:s.a==='mat'?s.k.split('|')[0]+'.':s.a==='ucl'?'PL':'§')}</i><span>${esc(s.t)}<small>${esc(s.p)}</small></span><em>›</em></button>`;
 const gMsg=m=>m.r==='u'?`<div class="gm u">${esc(m.t)}</div>`:`<div class="gm b${m.e?' e':''}">${m.e?`<p>${esc(m.t)}</p>`:gMd(m.t)}${m.src&&m.src.length?`<div class="gs"><small>Kde to najdete</small>${m.src.filter((x,i,a)=>a.findIndex(y=>y.a===x.a&&y.k===x.k)===i).map(x=>gSrc({...x,p:String(x.p).replace(/ \(\d+\/\d+\)$/,'')})).join('')}</div>`:''}${m.login?gLogin():''}</div>`;
 const gLogin=()=>`<div class="glog">${PROV.includes('microsoft')?`<button data-ga="login" data-id="microsoft">${MLOGO}Školní účet Microsoft</button>`:''}${PROV.includes('google')||!PROV.length?`<button data-ga="login" data-id="google">${GLOGO}Školní účet Google</button>`:''}</div>`;
 const GWEL='<div class="gm b"><p>Dobrý den, jsem <b>průvodce metodikou EDU DECH</b>. Odpovídám jen z textu metodiky a u každé odpovědi ukážu, kde to v aplikaci najdete.</p><p>Můžete se zeptat na cokoli, nebo vás metodikou provedu krok za krokem.</p></div>';
@@ -1431,7 +1432,7 @@ function gClick(e){const b=e.target.closest('[data-ga]');if(!b)return;const k=b.
  else if(k==='ask'){GD.mode='ask';GD.step=0;gSave();gDraw()}
  else if(k==='login'){location.href='/auth/'+b.dataset.id}
  else if(k==='go'){const a=b.dataset.a,id=b.dataset.id;if(!document.body.classList.contains('web')||matchMedia('(max-width:700px)').matches)gOpen(false);
-  if(a==='dil'||a==='ex'&&E[id]||a==='mk'&&MK[id]||a==='grp'||a==='aintro'||a==='sub'&&K[id.split('|')[0]])go(a,{id});else toast('Tato stránka se ještě načítá, zkuste to prosím znovu.')}}
+  if(a==='mat'||a==='ucl'){go('ucl',{um:'g'});if(a==='mat'){const x=document.createElement('button');x.dataset.a='ugo';x.dataset.id=id;$('app').appendChild(x);x.click();x.remove()}}else if(a==='dil'||a==='ex'&&E[id]||a==='mk'&&MK[id]||a==='grp'||a==='aintro'||a==='sub'&&K[id.split('|')[0]])go(a,{id});else toast('Tato stránka se ještě načítá, zkuste to prosím znovu.')}}
 $('nav').addEventListener('click',e=>{if(e.target.closest('.navgd')){e.stopPropagation();gOpen(!GD.open)}},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&GD.open)gOpen(false)});
 const mq=matchMedia('(min-width:760px)');const setMode=()=>document.body.classList.toggle('web',mq.matches);
