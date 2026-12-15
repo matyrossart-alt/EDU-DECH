@@ -841,7 +841,7 @@ body:not(.web):not(.gopen) #gfab{display:grid}
 .smat{display:grid;gap:6px;margin-bottom:8px}.smt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 10px}.smt[open]{padding-bottom:10px}
 .smt summary{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:42px;font-size:15px;list-style:none}.smt summary::-webkit-details-marker{display:none}
 .smt summary i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:800;background:light-dark(#E8F3F0,#1f3d3b);color:light-dark(#1D5C5A,#BFE0DA)}
-.smt summary span{flex:1;display:grid}.smt summary b{font-weight:600}.smt summary small{color:var(--mut);font-size:12.5px}.smt summary::after{content:"›";font-size:22px;color:#C99A3B;transition:transform .2s}.smt[open] summary::after{transform:rotate(90deg)}
+.smt summary span{flex:1;display:grid}.smt summary i{width:auto!important;min-width:26px;padding:0 5px}.smore{margin:6px 0 10px}.smore>summary{cursor:pointer;font-weight:700;color:var(--head);min-height:36px;display:flex;align-items:center}.smore .smat{margin-top:6px}.smt summary b{font-weight:600}.smt summary small{color:var(--mut);font-size:12.5px}.smt summary::after{content:"›";font-size:22px;color:#C99A3B;transition:transform .2s}.smt[open] summary::after{transform:rotate(90deg)}
 /* ===== Listy pro učitele ===== */
 .web .read.uread{grid-template-columns:minmax(0,1fr)!important;max-width:1240px;margin:0 auto}
 @media(min-width:1100px){.web .read.uread{grid-template-columns:minmax(0,1fr) clamp(290px,22vw,380px)!important}.web .uread .usum-m{display:none}}
@@ -1089,10 +1089,16 @@ async function matZip(g){if(MZB||!MAT)return;const gr=MAT.grades.find(x=>x.g===g
 
 /* ===== Listy pro učitele: samostatná kapitola (ročník / předmět) se souhrnem všech témat vpravo ===== */
 const ucSum=()=>MAT?MAT.grades.map(g=>`<div class="usg" id="usg-${g.g}"><small class="ey">${g.g}. ročník</small>${g.topics.map(t=>`<button data-a="ugo" data-id="${g.g}|${t.m}" class="${st.um==='g'&&st.mg===g.g&&st.ut===t.m?'cur':''}" id="us-${g.g}-${t.m}"><i>${t.m}</i><span>${esc(t.t)}<small>${t.th?'<b class="ut">Teorie pro učitele</b>':'<b class="ux">bez teorie</b>'}${t.pl.length?' · '+t.pl.length+' '+(t.pl.length<5?'listy':'listů')+'':''}</small></span></button>`).join('')}</div>`).join(''):'<p class="note">Načítám…</p>';
-const subjMat=()=>{if(!MAT)return '';const lb=`<div class="lbl">Teorie a pracovní listy${st.gr?' · '+st.gr+'. ročník':''}</div>`;
- if(!st.gr)return lb+'<p class="mnote">Vyberte ročník a zobrazí se teorie a pracovní listy k jeho tématům.</p>';
- const g=MAT.grades.find(x=>x.g===st.gr);if(!g)return lb+`<p class="mnote">Pro ${st.gr}. ročník teorie a pracovní listy v sadě nejsou.</p>`;
- return lb+`<div class="smat">${g.topics.map(t=>`<details class="smt"><summary><i>${t.m}</i><span><b>${esc(t.t)}</b><small>${[t.th?'teorie':'',t.pl.length?t.pl.length+' '+(t.pl.length<5?'pracovní listy':'pracovních listů'):''].filter(Boolean).join(' + ')||'zatím bez materiálů'}</small></span></summary>${t.th?matA(t.th.u,'T','Teorie pro učitele: '+t.th.n,`Teorie · ${t.th.p} ${strN(t.th.p)} · ${esc(t.th.s)}`):''}${t.pl.map(p=>matA(p.u,String(p.c).padStart(2,'0'),p.n,`Pracovní list ${String(p.c).padStart(2,'0')} · ${p.p} ${strN(p.p)} · ${esc(p.s)}`,p.f)).join('')}</details>`).join('')}</div>`};
+const smHas=(sid,g,m)=>{const gr=MAT&&MAT.grades.find(x=>x.g===g),t=gr&&gr.topics.find(x=>x.m===m);return !!(t&&(t.s||[]).includes(sid))};
+const smRow=(g,t,lab)=>`<details class="smt"><summary><i>${lab}</i><span><b>${esc(t.t)}</b><small>${g.g}. ročník · ${[t.th?'teorie':'',t.pl.length?t.pl.length+' '+(t.pl.length<5?'pracovní listy':'pracovních listů'):''].filter(Boolean).join(' + ')||'zatím bez materiálů'}</small></span></summary>${t.th?matA(t.th.u,'T','Teorie pro učitele: '+t.th.n,`Teorie · ${t.th.p} ${strN(t.th.p)} · ${esc(t.th.s)}`):''}${t.pl.map(p=>matA(p.u,String(p.c).padStart(2,'0'),p.n,`Pracovní list ${String(p.c).padStart(2,'0')} · ${p.p} ${strN(p.p)} · ${esc(p.s)}`,p.f)).join('')}</details>`;
+const subjTopics=(sid,gs)=>{const r=[];MAT.grades.forEach(g=>{if(gs&&!gs.includes(g.g))return;g.topics.forEach(t=>{if(smHas(sid,g.g,t.m))r.push([g,t])})});return r};
+const subjMat=()=>{if(!MAT)return '';const sid=st.id,lb=`<div class="lbl">Teorie a pracovní listy${st.gr?' · '+st.gr+'. ročník':''}</div>`;
+ const mine=subjTopics(sid,st.gr?[st.gr]:null),g=st.gr&&MAT.grades.find(x=>x.g===st.gr);
+ const rest=g?g.topics.filter(t=>!smHas(sid,g.g,t.m)):[];
+ let h=lb+(mine.length?`<div class="smat">${mine.map(([gg,t])=>smRow(gg,t,gg.g+'.'+t.m)).join('')}</div>`:`<p class="mnote">${st.gr?`K tomuto předmětu se v ${st.gr}. ročníku přímo nehodí žádné téma.`:'K tomuto předmětu se přímo nehodí žádné téma.'}</p>`);
+ if(st.gr&&!g)h=lb+`<p class="mnote">Pro ${st.gr}. ročník teorie a pracovní listy v sadě nejsou.</p>`;
+ else if(rest.length)h+=`<details class="smore"><summary>Další témata ${st.gr}. ročníku (${rest.length})</summary><div class="smat">${rest.map(t=>smRow(g,t,g.g+'.'+t.m)).join('')}</div></details>`;
+ return h};
 function uclView(){
  const head=`<div class="uintro"><b>Přehled všech teorií a pracovních listů</b><span>Teorie k tématům 3.–9. ročníku na jednom místě. V souhrnu všech témat se kliknutím dostanete přímo k teorii. Pracovní listy k tématu otevřete odkazem Ke stažení.</span></div>
   <div class="seg useg"><button data-a="um" data-id="g" aria-pressed="${st.um==='g'}">Podle ročníku</button><button data-a="um" data-id="s" aria-pressed="${st.um==='s'}">Podle předmětu</button></div>`;
@@ -1107,7 +1113,7 @@ function uclView(){
   const s=st.us&&subj(st.us);
   body=`<div class="sgrid usgrid">${S.map(x=>{const n=Object.values(MK).filter(m=>m.subj.includes(x.id)).length,ch=pk(x.id);return `<button class="stile${x.id===st.us?' on':''}" style="--c:#2E7D78" data-a="us" data-id="${x.id}" aria-pressed="${x.id===st.us}"><i>${x.id.replace('.','')}</i><b>${x.n}</b><span>${[ch?'kapitola':'',n?n+(n===1?' karta':n<5?' karty':' karet'):''].filter(Boolean).join(' · ')||'připravujeme'}</span><em>${ARW}</em></button>`}).join('')}</div>`+
   (s?`<div class="usel" id="usel"><div class="mhead"><div><b>${esc(s.n)}</b><span>Kde v metodice najdete podklady k předmětu</span></div></div>
-      ${pk(s.id)?row('chap',pk(s.id),'Předmětová kapitola '+pk(s.id)+' · '+s.n,'Díl IV · k přečtení'):''}
+      ${MAT?(()=>{const r=subjTopics(s.id);return `<div class="lbl">Teorie a pracovní listy k předmětu</div>`+(r.length?`<div class="smat">${r.map(([g,t])=>smRow(g,t,g.g+'.'+t.m)).join('')}</div>`:'<p class="mnote">K tomuto předmětu se přímo nehodí žádné téma.</p>')})():''}<div class="lbl">V metodice</div>${pk(s.id)?row('chap',pk(s.id),'Předmětová kapitola '+pk(s.id)+' · '+s.n,'Díl IV · k přečtení'):''}
    ${(()=>{const mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.r[0]+'.–'+m.r[m.r.length-1]+'. ročník · '+m.min)).join('')}`:''})()}</div>`:'<p class="mnote">Vyberte předmět.</p>');
  }
  return [`<div><h3 style="margin:0">Teorie a pracovní listy</h3><small style="color:var(--mut)">Přehled podle ročníků, témat a předmětů</small></div>`,
