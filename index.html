@@ -421,7 +421,7 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .facts{display:flex;flex-wrap:wrap;gap:10px}
 .fact{flex:1 1 150px;min-width:140px}.fact.w{flex:2 1 260px}
 .fact{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:light-dark(color-mix(in srgb,var(--c,var(--deep)) 7%,var(--card)),color-mix(in srgb,var(--c,var(--deep)) 20%,var(--card)));border:1px solid color-mix(in srgb,var(--c,var(--deep)) 16%,transparent)}
-.fact i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:light-dark(color-mix(in srgb,var(--c,var(--deep)) 14%,var(--card)),color-mix(in srgb,var(--c,var(--deep)) 40%,var(--card)));color:light-dark(var(--c,var(--deep)),#E2C07A)}
+.fact i{flex:none;width:26px;height:26px;border-radius:7px;font-size:13px;display:grid;place-items:center;background:light-dark(color-mix(in srgb,var(--c,var(--deep)) 14%,var(--card)),color-mix(in srgb,var(--c,var(--deep)) 40%,var(--card)));color:light-dark(var(--c,var(--deep)),#E2C07A)}
 .fact i svg{width:18px;height:18px}
 .fact small{display:block;font:700 11px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(color-mix(in srgb,var(--c,var(--deep)) 85%,#000),#E2C07A);margin-bottom:3px}
 .fact span{display:block;font-size:15px;line-height:1.4;color:var(--ink)}
@@ -838,10 +838,10 @@ body:not(.web):not(.gopen) #gfab{display:grid}
 @media(max-width:700px){body:not(.gopen) #gfab{display:grid}#scr{padding-bottom:84px}}
 @media print{.gd,#gfab{display:none!important}body.web.gopen .app{margin-right:0}}
 
-.smat{display:grid;gap:8px;margin-bottom:8px}.smt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}.smt[open]{padding-bottom:10px}
-.smt summary{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:52px;list-style:none}.smt summary::-webkit-details-marker{display:none}
+.smat{display:grid;gap:6px;margin-bottom:8px}.smt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 10px}.smt[open]{padding-bottom:10px}
+.smt summary{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:42px;font-size:15px;list-style:none}.smt summary::-webkit-details-marker{display:none}
 .smt summary i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:800;background:light-dark(#E8F3F0,#1f3d3b);color:light-dark(#1D5C5A,#BFE0DA)}
-.smt summary span{flex:1;display:grid}.smt summary small{color:var(--mut);font-size:13px}.smt summary::after{content:"›";font-size:22px;color:#C99A3B;transition:transform .2s}.smt[open] summary::after{transform:rotate(90deg)}
+.smt summary span{flex:1;display:grid}.smt summary b{font-weight:600}.smt summary small{color:var(--mut);font-size:12.5px}.smt summary::after{content:"›";font-size:22px;color:#C99A3B;transition:transform .2s}.smt[open] summary::after{transform:rotate(90deg)}
 /* ===== Listy pro učitele ===== */
 .web .read.uread{grid-template-columns:minmax(0,1fr)!important;max-width:1240px;margin:0 auto}
 @media(min-width:1100px){.web .read.uread{grid-template-columns:minmax(0,1fr) clamp(290px,22vw,380px)!important}.web .uread .usum-m{display:none}}
@@ -1189,10 +1189,8 @@ const views={
   const chapBox=pc?`<div class="lbl">Předmětová kapitola ${pc}</div>${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`:'';
   return [top(s.n,s.id.replace('.','')+' · '+s.o),
   `${chapBox}${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
-   ${subjMat()}
    ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.area+' · '+m.min)).join('')}`:''})()}
-   <div class="lbl">Témata</div>
-   ${ts.length?ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):`<div class="empty"><b>${st.gr?'Pro '+st.gr+'. ročník':'Pro tento stupeň'} zatím nic</b>Témata přibývají postupně. Mezitím můžete vybrat cvičení z databáze.<br><br><button class="chip" data-a="tab" data-id="db">Otevřít Databázi cvičení</button></div>`}`]
+   ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${subjMat()}`]
  },
  topic(){
   const t=T.find(x=>x.id===st.id),s=subj(t.pr);
