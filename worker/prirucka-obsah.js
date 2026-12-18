@@ -153,6 +153,7 @@ export const STAVY = ['Zatím neoslovena', 'Oslovena', 'Schůzka domluvena', 'Je
 
 // Novinky ve zvonečku aplikace (jen obsah a funkce, nikdy vzhled). Nové přidávej nahoru; d = čas v ms.
 export const NOVINKY = [
+  { d: Date.UTC(2026, 11, 18, 18, 0), t: 'Kontakty a přání škol', x: 'U každé školy rozklikni Kontakty a co škola chce: kontaktní osoba, telefon, e-mail, ročníky a co od projektu očekávají.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Školy si můžeš zamluvit', x: 'U každé školy je tlačítko Zamluvit si školu. Autorka metodiky žádost schválí.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Nový oddíl Instruktoři', x: 'Kontakty na kolegy. Doplň si svůj profil s fotkou.', go: 'tym' },
 ];
