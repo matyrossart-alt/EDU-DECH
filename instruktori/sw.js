@@ -1,10 +1,10 @@
 // Samostatná aplikace pro instruktory (rozsah /instruktori/). Při změně zvyšte číslo verze.
-const V = 'instruktori-v15';
+const V = 'instruktori-v16';
 const PRECACHE = [
   '/instruktori/',
   '/instruktori/manifest.webmanifest',
-  '/instruktori/icons/icon-192.png',
-  '/instruktori/icons/favicon-48.png',
+  '/instruktori/icons/v2/icon-192.png',
+  '/instruktori/icons/v2/favicon-48.png',
   '/fonts/lora-latin-700-normal.woff2', '/fonts/lora-latin-ext-700-normal.woff2',
   '/fonts/lora-latin-400-normal.woff2', '/fonts/lora-latin-ext-400-normal.woff2',
   '/fonts/figtree-latin-500-normal.woff2', '/fonts/figtree-latin-ext-500-normal.woff2',
@@ -40,7 +40,7 @@ self.addEventListener('push', e => {
       const s = j.sekce.find(x => x.typ === 'skoly'), z = ((s && s.skoly) || []).filter(x => x.zad).sort((a, b) => b.zad.d - a.zad.d);
       if (z.length) body = `${z[0].zad.a} si chce zamluvit školu ${z[0].n}.` + (z.length > 1 ? ` Ke schválení celkem: ${z.length}.` : '');
     } catch (x) {}
-    await self.registration.showNotification('Žádost o školu', { body, icon: '/instruktori/icons/icon-192.png', badge: '/instruktori/icons/favicon-48.png', tag: 'zadost', renotify: true, data: '/instruktori/#skoly' });
+    await self.registration.showNotification('Žádost o školu', { body, icon: '/instruktori/icons/v2/icon-192.png', badge: '/instruktori/icons/v2/favicon-48.png', tag: 'zadost', renotify: true, data: '/instruktori/#skoly' });
   })());
 });
 self.addEventListener('notificationclick', e => {
