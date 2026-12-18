@@ -1,7 +1,7 @@
 // Prodejní příručka pro instruktory: přístup heslem INSTRUKTOR_HESLO, výchozí obsah z prirucka-obsah.js,
 // doplňky instruktorů a úpravy autorky (ADMIN_EMAILS) v jednom Durable Objectu „__prirucka__“.
 // Školy: Worker čte sdílenou Google tabulku SKOLY_TABULKA (ID tabulky, přístup „kdokoli s odkazem“) nejvýš jednou za 5 minut.
-// Z tabulky bere jen kraj, název, město a instruktora; kontakty do aplikace nejdou. Zabrání školy a výsledek jednání ukládá aplikace.
+// Z tabulky bere kraj, název, město, instruktora a všechny další sloupce (kontakty, očekávání školy…); vidí je jen instruktoři s heslem. Zabrání školy a výsledek jednání ukládá aplikace.
 import { SEKCE, STAVY, NOVINKY } from './prirucka-obsah.js';
 
 const DNY = 180;
@@ -87,12 +87,25 @@ function csv(t) {
   return out;
 }
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const POPISKY = [
+  ['vase jmeno', 'Kontaktní osoba'], ['vase role', 'Role ve škole'], ['kontaktni email', 'E-mail', 'm'], ['kontaktni telefon', 'Telefon', 't'],
+  ['ktere rocniky', 'Ročníky do pilotu'], ['co od pilotniho', 'Co od projektu očekávají'], ['o jakou formu', 'Forma zapojení'],
+  ['jaky je priblizny pocet', 'Počet žáků'], ['je vedeni', 'Vedení školy'], ['kolik trid', 'Počet tříd'],
+  ['ma vase skola', 'Zkušenosti s dechovými technikami'], ['ve kterych oblastech', 'Kde vidí největší prostor ke zlepšení'], ['jak casto', 'Jak často dechové aktivity'],
+];
 function radky(t) {
   const hi = t.findIndex(r => r.some(c => norm(c) === 'nazev skoly'));
   if (hi < 0) return null;
   const H = t[hi].map(norm), col = n => H.indexOf(n);
   const cN = col('nazev skoly'), cK = col('kraj'), cM = col('mesto'), cI = col('instruktor');
-  return t.slice(hi + 1).map(r => ({ n: cut(r[cN], 200), kraj: cut(r[cK], 60), m: cut(r[cM], 80), ins: cut(r[cI], 80) }))
+  // Ostatní sloupce jdou do detailu školy pod krátkým popiskem; typ t: m = e-mail, t = telefon.
+  const X = t[hi].map((h, i) => ({ i, h: String(h).replace(/\s+/g, ' ').trim(), n: H[i] }))
+    .filter(c => c.h && ![cN, cK, cM, cI].includes(c.i)).map(c => {
+      const f = POPISKY.find(([p]) => c.n.startsWith(p));
+      return { i: c.i, l: f ? f[1] : cut(c.h, 80), t: f ? f[2] || '' : (/mail/.test(c.n) ? 'm' : /telefon/.test(c.n) ? 't' : '') };
+    });
+  return t.slice(hi + 1).map(r => ({ n: cut(r[cN], 200), kraj: cut(r[cK], 60), m: cut(r[cM], 80), ins: cut(r[cI], 80),
+    x: X.map(c => [c.l, cut(String(r[c.i] || '').trim(), 2000), c.t]).filter(v => v[1]) }))
     .filter(r => r.n).map(r => ({ ...r, k: norm(r.n + ' ' + r.m).slice(0, 200), ins: /^[?\s-]*$/.test(r.ins) ? '' : r.ins })).slice(0, 3000);
 }
 
@@ -101,7 +114,7 @@ function slouc(st) {
   const ted = Date.now(), cl = st.claims || {}, seen = st.seen || {};
   const skoly = (st.rows || []).map(r => {
     const c = cl[r.k] || {};
-    return { k: r.k, n: r.n, m: r.m, kraj: r.kraj, tab: r.ins, app: c.ins || '', ins: [r.ins, c.ins].filter(Boolean).join(', '), zad: c.zad ? { a: c.zad.a, d: c.zad.d } : null, stav: STAVY.includes(c.stav) ? c.stav : STAVY[0], p: c.p || '', ka: c.ka || '', d: seen[r.k] || 0 };
+    return { k: r.k, n: r.n, m: r.m, kraj: r.kraj, x: r.x || [], tab: r.ins, app: c.ins || '', ins: [r.ins, c.ins].filter(Boolean).join(', '), zad: c.zad ? { a: c.zad.a, d: c.zad.d } : null, stav: STAVY.includes(c.stav) ? c.stav : STAVY[0], p: c.p || '', ka: c.ka || '', d: seen[r.k] || 0 };
   });
   return SEKCE.map(s => {
     if (s.typ === 'skoly') return { ...s, skoly };
@@ -165,6 +178,7 @@ export async function priruckaDO(storage, req) {
       if (d.zamluvit) {
         if (!a) return err('jmeno');
         if (moje) return err('uz', 409);
+        if (c.ins) return err('obsazena', 409);
         if (c.zad && c.zad.a !== a) return err('zadost', 409);
         if (!c.zad) push = `${a} si chce zamluvit školu ${r.n}.`;
         c.zad = { a, d: Date.now() };
@@ -178,6 +192,13 @@ export async function priruckaDO(storage, req) {
       if (!c.zad) return err('nenalezeno', 404);
       if (d.schvalit) { c.ins = c.zad.a; if (!c.stav || c.stav === STAVY[0]) c.stav = STAVY[1]; }
       c.zad = null;
+    }
+    if ('prirad' in d) {
+      // Autorka (nebo jiný správce) přidělí školu instruktorovi přímo, bez žádosti; prázdné jméno přidělení zruší.
+      if (!d.admin) return err('admin', 403);
+      c.ins = cut(d.prirad, L.a); c.zad = null;
+      if (c.ins && (!c.stav || c.stav === STAVY[0])) c.stav = STAVY[1];
+      if (!c.ins) c.stav = STAVY[0];
     }
     if ('beru' in d && !d.beru) { if (!moje && !d.admin) return err('admin', 403); c.ins = ''; c.stav = STAVY[0]; }
     // Výsledek a poznámku mění ten, kdo školu má, autorka, nebo kdokoli u školy přidělené už v tabulce.

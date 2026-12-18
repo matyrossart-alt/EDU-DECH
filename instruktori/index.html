@@ -116,7 +116,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 .prlk h2{font:700 26px/1.2 Lora,serif;color:light-dark(#143F3E,#E8F3F0);margin:6px 0 8px}
 .prlk p{color:var(--mut);margin:0 0 18px;line-height:1.5}
 .prlk form{text-align:left;display:flex;flex-direction:column;gap:6px}.prlk label{font-weight:700;font-size:14px;color:light-dark(#1D5C5A,#A8D8D2);margin-top:6px}
-.prlk input,.prl input,.prl textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:2px solid light-dark(#BFE0DA,#2a4442);border-radius:14px;background:light-dark(#F4F9F7,#132524);color:var(--ink)}
+.prlk input,.prl input,.prl select,.prl textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:2px solid light-dark(#BFE0DA,#2a4442);border-radius:14px;background:light-dark(#F4F9F7,#132524);color:var(--ink)}
 .prlk input:focus,.prl input:focus,.prl textarea:focus{outline:none;border-color:#2E7D78;background:var(--card)}
 .prlk .prbtn{margin-top:14px;width:100%}.prlk .prmut{display:block;margin-top:14px}
 /* oddíl */
@@ -261,6 +261,10 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 .dbhub .dbt.sk em{z-index:2}
 @media(max-width:700px){.dbhub .dbt.sk{min-height:300px;padding-bottom:150px}.dbhub .dbt.sk .skart{width:100%;opacity:.3}.dbhub .dbt.sk em{bottom:auto;top:14px;right:14px}}
 /* školy podle krajů */
+.prkraj:not([open])>summary{border-bottom:0;margin-bottom:0}.prkraj:not([open]){padding-bottom:4px!important;margin-top:10px!important}
+.prinfo .prkon{margin:0 0 8px;font-size:15px}.prinfo .prlk2{margin-bottom:10px}
+.prdl{margin:0;display:grid;gap:2px}.prdl dt{font:600 12.5px/1.3 Figtree,system-ui,sans-serif;color:var(--mut);margin-top:8px;text-transform:uppercase;letter-spacing:.03em}.prdl dd{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
+.prprir{display:inline-flex;align-items:center;gap:6px;margin-top:6px}.prprir svg{width:16px;height:16px}
 .prtop{margin:0 0 14px}
 .prkraj{margin-top:14px}
 .prkraj>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 4px;border-bottom:2px solid light-dark(#C99A3B,#8E6114);margin-bottom:4px}
@@ -336,7 +340,7 @@ const SKOLA_ART=`<svg class="skart" viewBox="0 0 600 220" preserveAspectRatio="x
 <g fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M40 60c14-10 26 10 40 0s26 10 40 0"/><path d="M60 82c14-10 26 10 40 0s26 10 40 0"/></g>
 </svg>`;
 const PRG={skoly:'#2E7D78',prodej:'#1D5C5A',pitch:'#B8892E',prinosy:'#2E7D78',dukazy:'#1D5C5A',slib:'#8E6114',schuzka:'#2E7D78',namitky:'#B8892E',kviz:'#8E6114',tym:'#1D5C5A'};
-let PR={st:ls('ed-pr',null)?'ok':'?',d:ls('ed-pr',null),busy:false,q:'',sq:'',sf:'vse',k:ls('ed-prk',[]),qi:0,qa:false};
+let PR={ko:[],st:ls('ed-pr',null)?'ok':'?',d:ls('ed-pr',null),busy:false,q:'',sq:'',sf:'vse',k:ls('ed-prk',[]),qi:0,qa:false};
 const st={v:'home',id:''};
 const prJm=()=>ls('ed-prjm','');
 const prFmt=x=>esc(x).split(/\n{2,}/).map(b=>{const L=b.split('\n');if(L.every(l=>/^- /.test(l)))return '<ul>'+L.map(l=>'<li>'+l.slice(2)+'</li>').join('')+'</ul>';return '<p>'+L.join('<br>')+'</p>'}).join('').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
@@ -363,13 +367,21 @@ async function prSend(body){
  try{const r=await fetch('/api/prirucka/zmena',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:prJm(),...body})});
   const j=await r.json().catch(()=>({}));
   if(r.status===401){PR.st='lock';draw();return false}
-  if(!r.ok){toast(j.error==='zadost'?'Tuhle školu si už zamluvil někdo jiný a čeká na schválení.':j.error==='uz'?'Tahle škola už je tvoje.':j.error==='obsazeno'?'Tuhle školu už má jiný instruktor.':j.error==='admin'?'Tohle může změnit jen autorka metodiky.':j.error==='prazdne'?'Vyplň prosím obě pole.':'Uložení se nepovedlo.');return false}
+  if(!r.ok){toast(j.error==='zadost'?'Tuhle školu si už zamluvil někdo jiný a čeká na schválení.':j.error==='uz'?'Tahle škola už je tvoje.':j.error==='obsazeno'||j.error==='obsazena'?'Tuhle školu už má jiný instruktor.':j.error==='admin'?'Tohle může změnit jen autorka metodiky.':j.error==='prazdne'?'Vyplň prosím obě pole.':'Uložení se nepovedlo.');return false}
   PR.d=j;lss('ed-pr',j);draw();return true}
  catch(e){toast('Uložení se nepovedlo. Zkus to prosím znovu.');return false}}
 
-const prLock=()=>`<div class="prlock"><div class="prlk"><i class="bd">${svg('pr_lock')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>Prodejní příručka</h2><p>Aplikace je jen pro proškolené instruktory. Heslo dostaneš na konci školení od autorky metodiky. Aplikace si tě zapamatuje.</p>
- <form id="prform"><label for="prjm">Tvoje jméno</label><input id="prjm" autocomplete="name" required value="${esc(prJm())}" placeholder="Jméno a příjmení"><label for="prpw">Heslo instruktora</label><input id="prpw" type="password" autocomplete="current-password" required><button class="prbtn">Otevřít příručku</button></form>
- <small class="prmut">Jméno uvidí ostatní instruktoři u tvých doplňků a u škol, které si vezmeš.</small></div></div>`;
+// Vstup: heslo + profil instruktora (jméno, telefon, e-mail, město povinné, fotka dobrovolně). Profil se rovnou uloží do seznamu Instruktoři.
+const prMuj=()=>{const L=(prSek('tym')||{}).lide||[];return L.find(x=>x.jm===prJm())};
+const prReg=pw=>`<div class="prlock"><div class="prlk"><i class="bd">${svg(pw?'pr_lock':'f_user')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>${pw?'Prodejní příručka':'Ještě tvůj profil'}</h2><p>${pw?'Aplikace je jen pro proškolené instruktory. Heslo dostaneš na konci školení od autorky metodiky. Vyplň i svůj kontakt, uloží se do seznamu instruktorů.':'Než budeš pokračovat, vyplň prosím svůj kontakt. Uloží se do seznamu instruktorů, ať se navzájem najdete.'}</p>
+ <form id="prform"><label for="prjm">Jméno a příjmení</label><input id="prjm" autocomplete="name" required value="${esc(prJm())}" placeholder="Jméno a příjmení">
+ <label for="prtel">Telefon</label><input id="prtel" type="tel" autocomplete="tel" required placeholder="+420 …">
+ <label for="prmail">E-mail</label><input id="prmail" type="email" autocomplete="email" required placeholder="jmeno@…">
+ <label for="prmesto">Město, kde působíš</label><input id="prmesto" autocomplete="address-level2" required placeholder="např. Zlín">
+ <div class="prfoto"><span class="prph ini" id="prfv">${svg('f_user')}</span><label class="prbtn ghost sm">Přidat fotku (nepovinné)<input type="file" id="prff" accept="image/*" hidden></label></div>
+ ${pw?'<label for="prpw">Heslo instruktora</label><input id="prpw" type="password" autocomplete="current-password" required>':''}<button class="prbtn">${pw?'Otevřít příručku':'Uložit a pokračovat'}</button></form>
+ <small class="prmut">Tvůj kontakt uvidí jen instruktoři s heslem.</small></div></div>`;
+const prLock=()=>prReg(true);
 
 function vHome(){
  const S=PR.d.sekce,nn=S.reduce((a,s)=>a+s.items.filter(i=>i.nove).length,0),nam=prSek('namitky'),sk=prSek('skoly'),skn=prSkNew();
@@ -402,12 +414,19 @@ function prSkoly(s){
  const stv=PR.d.stavy||[];
  return `<div class="prskt"><div class="seg prseg">${F.map(([k,l,n])=>`<button data-a="prx" data-op="sf" data-id="${k}" aria-pressed="${PR.sf===k}">${l} <small>${n}</small></button>`).join('')}</div>
   <input class="search" id="prsq" type="search" placeholder="Hledat školu, město nebo instruktora" value="${esc(PR.sq)}" aria-label="Hledat školu"></div>
-  ${K.map((g,gi)=>`<details class="prkraj kt${gi%4}" open><summary><b>${esc(g.k)}</b><span>${prN(g.L.length,'škola','školy','škol')}${g.L.filter(x=>!x.ins).length?' · '+g.L.filter(x=>!x.ins).length+' volné':''}${g.L.filter(isNew).length?' · <em>'+prN(g.L.filter(isNew).length,'nová','nové','nových')+'</em>':''}</span></summary><div class="prsk">${g.L.map(x=>{const my=mine(x),si=Math.max(0,stv.indexOf(x.stav)),can=my||x.tab||PR.d.admin;return `<div class="prskc${my?' mine':''}${x.ins&&!my?' taken':''}${isNew(x)?' new':''}">
+  ${K.map((g,gi)=>`<details class="prkraj kt${gi%4}" data-kraj="${esc(g.k)}"${q||PR.sf==='zad'||PR.ko.includes(g.k)?' open':''}><summary><b>${esc(g.k)}</b><span>${prN(g.L.length,'škola','školy','škol')}${g.L.filter(x=>!x.ins).length?' · '+g.L.filter(x=>!x.ins).length+' volné':''}${g.L.filter(isNew).length?' · <em>'+prN(g.L.filter(isNew).length,'nová','nové','nových')+'</em>':''}</span></summary><div class="prsk">${g.L.map(x=>{const my=mine(x),si=Math.max(0,stv.indexOf(x.stav)),can=my||x.tab||PR.d.admin;return `<div class="prskc${my?' mine':''}${x.ins&&!my?' taken':''}${isNew(x)?' new':''}">
    <div class="prskh"><i class="bd">${svg('pr_school')}</i><div><b>${esc(x.n)}${isNew(x)?'<span class="prnb">Nová</span>':''}</b><span>${esc(x.m||'')}</span></div></div>
    <div class="prskf">${x.ins?`<span class="prwho">${svg('f_user')}${my?'Moje škola':esc(x.ins)}</span>`:'<span class="prwho free">Volná, zatím bez instruktora</span>'}<span class="prstav s${si}">${esc(x.stav)}</span></div>
    ${x.p?`<p class="prskp">${esc(x.p)}</p>`:''}
-   ${x.zad?`<div class="przad"><span>${svg('pr_clock')}<b>${x.zad.a===me?'Zamluvila jsi ji ty':'Zamluvil(a) '+esc(x.zad.a)}</b> · čeká na schválení</span>${adm?`<span class="przb"><button class="prbtn sm" data-a="prx" data-op="schvalit" data-id="${esc(x.k)}">Schválit</button><button class="prbtn sm ghost" data-a="prx" data-op="zamitnout" data-id="${esc(x.k)}">Zamítnout</button></span>`:x.zad.a===me?`<button class="prlink" data-a="prx" data-op="zrusit" data-id="${esc(x.k)}">Zrušit žádost</button>`:''}</div>`:mine(x)?'':`<button class="prbtn sm gold" data-a="prx" data-op="zamluvit" data-id="${esc(x.k)}">${svg('pr_plus')}Zamluvit si školu</button>`}
+   ${prInfo(x)}
+   ${x.zad?`<div class="przad"><span>${svg('pr_clock')}<b>${x.zad.a===me?'Zamluvila jsi ji ty':'Zamluvil(a) '+esc(x.zad.a)}</b> · čeká na schválení</span>${adm?`<span class="przb"><button class="prbtn sm" data-a="prx" data-op="schvalit" data-id="${esc(x.k)}">Schválit</button><button class="prbtn sm ghost" data-a="prx" data-op="zamitnout" data-id="${esc(x.k)}">Zamítnout</button></span>`:x.zad.a===me?`<button class="prlink" data-a="prx" data-op="zrusit" data-id="${esc(x.k)}">Zrušit žádost</button>`:''}</div>`:mine(x)||x.app?'':`<button class="prbtn sm gold" data-a="prx" data-op="zamluvit" data-id="${esc(x.k)}">${svg('pr_plus')}Zamluvit si školu</button>`}
+   ${adm?`<button class="prlink prprir" data-a="prx" data-op="prirad" data-id="${esc(x.k)}">${svg('f_user')}${x.app?'Změnit přidělení':'Přiřadit instruktorovi'}</button>`:''}
    ${can?`<details class="prskd"><summary>Zapsat výsledek jednání</summary><div class="prstavy">${stv.slice(1).map(t=>`<button data-a="prx" data-op="stav" data-id="${esc(x.k)}" data-t="${esc(t)}" aria-pressed="${x.stav===t}">${esc(t)}</button>`).join('')}</div><div class="prskb"><button data-a="prx" data-op="pozn" data-id="${esc(x.k)}">${svg('pr_edit')}Poznámka</button>${my||(PR.d.admin&&!x.tab&&x.ins)?`<button data-a="prx" data-op="pustit" data-id="${esc(x.k)}">Uvolnit školu</button>`:''}</div></details>`:''}</div>`}).join('')}</div></details>`).join('')||`<div class="empty"><b>${all.length?'Žádná škola neodpovídá':'Seznam je zatím prázdný'}</b>${all.length?'Zkus jiný filtr.':'Školy se načtou ze sdílené tabulky.'}</div>`}</div>`}
+function prInfo(x){const X=x.x||[];if(!X.length)return'';
+ const kon=X.filter(v=>v[2]||/^(Kontaktní osoba|Role ve škole)$/.test(v[0])),ost=X.filter(v=>!kon.includes(v));
+ const lnk=v=>v[2]==='m'?`<a href="mailto:${esc(v[1])}">${svg('pr_mail')}${esc(v[1])}</a>`:`<a href="tel:${esc(v[1].replace(/[^+0-9]/g,''))}">${svg('pr_tel')}${esc(v[1])}</a>`;
+ const os=kon.filter(v=>!v[2]).map(v=>esc(v[1])).join(', ');
+ return `<details class="prskd prinfo"><summary>Kontakty a co škola chce</summary>${os?`<p class="prkon"><b>${os}</b></p>`:''}<div class="prlk2">${kon.filter(v=>v[2]).map(lnk).join('')}</div>${ost.length?`<dl class="prdl">${ost.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join('')}</dl>`:''}</details>`}
 const prIni=n=>esc(String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
 function prLide(s){
  const L=s.lide||[],me=prJm(),my=L.find(x=>x.jm===me);
@@ -475,6 +494,7 @@ function draw(){
  else if(PR.st==='off')m='<div class="empty"><b>Příručka zatím není zapnutá</b>Zkuste to prosím později.</div>';
  else if(PR.st==='net')m='<div class="empty"><b>Jsi offline</b>Příručku poprvé otevři s internetem.</div>';
  else if(PR.st==='lock')m=prLock();
+ else if(!PR.d.admin&&!prMuj())m=prReg(false);
  else if(st.v==='sec'&&!s)m='<div class="empty"><b>Oddíl nenalezen</b><button class="prlink" data-a="home">Zpět na příručku</button></div>';
  else m=s?vSec(s):vHome();
  $('main').innerHTML=m;
@@ -490,12 +510,14 @@ function prSheet(html,onsave){
 const prFld=(n,l,v,big,req=true,ph='')=>`<label class="prl">${l}${big?`<textarea name="${n}" rows="5"${req?' required':''} placeholder="${esc(ph)}">${esc(v||'')}</textarea>`:`<input name="${n}" value="${esc(v||'')}"${req?' required':''} placeholder="${esc(ph)}">`}</label>`;
 const prJmF=()=>prJm()?'':prFld('jm','Tvoje jméno','',false,true,'Jméno a příjmení');
 
-document.addEventListener('submit',async e=>{if(e.target.id!=='prform')return;e.preventDefault();const jm=$('prjm').value.trim(),pw=$('prpw').value;if(!jm)return;lss('ed-prjm',jm);
- const bt=e.target.querySelector('button');bt.disabled=true;bt.textContent='Ověřuji…';
- try{const r=await fetch('/api/prirucka/vstup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({heslo:pw})});
-  if(r.ok){PR.st='?';toast('Vítej v příručce, '+jm.split(' ')[0]+'.');await prLoad();scrollTo(0,0);return}
-  toast(r.status===404?'Příručka zatím není zapnutá.':'Heslo nesedí. Zkus to prosím znovu.')}catch(x){toast('Spojení se nepovedlo.')}
- bt.disabled=false;bt.textContent='Otevřít příručku'});
+document.addEventListener('submit',async e=>{if(e.target.id!=='prform')return;e.preventDefault();const jm=$('prjm').value.trim(),pw=$('prpw')&&$('prpw').value,v=id=>$(id).value.trim();if(!jm)return;lss('ed-prjm',jm);
+ const prof={op:'profil',tel:v('prtel'),mail:v('prmail'),kraj:v('prmesto'),foto:PR.foto||undefined};
+ const bt=e.target.querySelector('button.prbtn:not(.ghost)'),lbl=bt.textContent;bt.disabled=true;bt.textContent=pw!=null?'Ověřuji…':'Ukládám…';
+ try{if(pw!=null){const r=await fetch('/api/prirucka/vstup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({heslo:pw})});
+   if(!r.ok){toast(r.status===404?'Příručka zatím není zapnutá.':'Heslo nesedí. Zkus to prosím znovu.');bt.disabled=false;bt.textContent=lbl;return}}
+  const m=prMuj();if(m&&m.o)prof.o=m.o;
+  if(await prSend(prof)){PR.foto=null;PR.st='ok';toast('Vítej v příručce, '+jm.split(' ')[0]+'.');await prLoad();scrollTo(0,0);return}}catch(x){toast('Spojení se nepovedlo.')}
+ bt.disabled=false;bt.textContent=lbl});
 document.addEventListener('change',async e=>{if(e.target.id!=='prff'||!e.target.files[0])return;try{PR.foto=await prFoto(e.target.files[0]);$('prfv').className='prph';$('prfv').innerHTML='<img src="'+PR.foto+'" alt="">'}catch(x){toast('Tuhle fotku se nepodařilo načíst.')}});
 document.addEventListener('input',e=>{const id=e.target.id;if(id!=='prq'&&id!=='prsq')return;const p=e.target.selectionStart;if(id==='prq')PR.q=e.target.value;else PR.sq=e.target.value;draw();const n=$(id);if(n){n.focus();n.setSelectionRange(p,p)}});
 document.addEventListener('click',async ev=>{
@@ -519,6 +541,9 @@ document.addEventListener('click',async ev=>{
  else if(op==='zamluvit'){const k=prSek('skoly'),x=k&&(k.skoly||[]).find(y=>y.k===id);const go2=()=>prSend({op:'skola',k:id,zamluvit:true}).then(ok=>{ok&&toast('Žádost odeslána. Jakmile ji autorka schválí, škola bude tvoje.');return ok});if(!prJm()){prSheet(`<h3>Jak se jmenuješ?</h3>${prFld('jm','Jméno a příjmení','')}`,go2);return}if(confirm('Zamluvit si školu „'+(x?x.n:'')+'“? Autorka metodiky dostane žádost ke schválení.'))go2()}
  else if(op==='zrusit'){if(confirm('Zrušit žádost o tuhle školu?'))prSend({op:'skola',k:id,zamluvit:false})}
  else if(op==='schvalit'||op==='zamitnout'){prSend({op:'skola',k:id,schvalit:op==='schvalit'}).then(ok=>ok&&toast(op==='schvalit'?'Schváleno. Škola je přidělená instruktorovi.':'Žádost zamítnuta.'))}
+ else if(op==='prirad'){const k=prSek('skoly'),x=k&&(k.skoly||[]).find(y=>y.k===id),L=((prSek('tym')||{}).lide||[]).map(y=>y.jm);if(!x)return;
+  prSheet(`<h3>Přiřadit instruktorovi</h3><p class="prmut">${esc(x.n)}</p>${L.length?`<label class="prl">Instruktor<select name="v"><option value="">Vyber ze seznamu</option>${L.map(n=>`<option${n===x.app?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}${prFld('jin',L.length?'Nebo napiš jméno':'Jméno instruktora',L.includes(x.app)?'':x.app,false,false,'Jméno a příjmení')}${x.app?'<p class="prmut">Když necháš obě pole prázdná, škola bude zase volná.</p>':''}`,
+  v=>{const jm=(v.jin||'').trim()||v.v||'';return prSend({op:'skola',k:id,prirad:jm}).then(ok=>{ok&&toast(jm?'Škola je přidělená: '+jm+'.':'Škola je zase volná.');return ok})})}
  else if(op==='push')prPush();
  else if(op==='bell')prBellOpen();
  else if(op==='beru'){const go2=()=>prSend({op:'skola',k:id,beru:true}).then(ok=>{ok&&toast('Škola je tvoje. Ostatní ji uvidí jako obsazenou.');return ok});if(!prJm()){prSheet(`<h3>Jak se jmenuješ?</h3>${prFld('jm','Jméno a příjmení','')}`,go2);return}go2()}
@@ -530,6 +555,7 @@ document.addEventListener('click',async ev=>{
  else if(op==='qne'){PR.qi++;PR.qa=false;draw()}
  else if(op==='qreset'){PR.k=[];lss('ed-prk',PR.k);PR.qi=0;PR.qa=false;draw()}
 });
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.kraj;if(k==null)return;PR.ko=PR.ko.filter(x=>x!==k);if(e.target.open)PR.ko.push(k)},true);
 /* nové školy a doplňky se načtou při každém návratu do aplikace */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PR.st==='ok')prLoad()});
 route();draw();if(PR.st==='ok')prLoad();
