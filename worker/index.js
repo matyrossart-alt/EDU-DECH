@@ -126,7 +126,9 @@ async function nahledToken(env) {
 async function nahled(req, env, url) {
   const p = url.pathname;
   if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
-  if (/^\/(fonts|icons)\//.test(p)) return null;
+  // Manifest a ikony musí být dostupné i bez hesla: telefon si je stahuje bez cookie, a když je nedostane,
+  // místo aplikace uloží na plochu jen obyčejný odkaz (záložku).
+  if (/^\/(fonts|icons)\//.test(p) || /^\/(manifest\.webmanifest|apple-touch-icon(-precomposed)?\.png|favicon\.ico)$/.test(p)) return null;
   const tok = await nahledToken(env);
   if (p === '/nahled' && req.method === 'POST') {
     const f = await req.formData().catch(() => null);
@@ -153,6 +155,10 @@ function nahledPage(chyba) {
   return new Response(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>EDU DECH – demo verze</title>
 <link rel="icon" href="/icons/v2/favicon-48.png" sizes="48x48" type="image/png"><meta name="theme-color" content="#1D5C5A">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/icons/v2/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EDU DECH">
+<meta property="og:title" content="EDU DECH – metodika dechových aktivit"><meta property="og:description" content="Aplikace pro učitele základních škol. Otevřete odkaz a přidejte si ji na plochu telefonu.">
+<meta property="og:image" content="/icons/v2/icon-512.png"><meta property="og:type" content="website">
 <style>
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:FigtreeX;font-weight:700;src:url(/fonts/figtree-latin-700-normal.woff2) format('woff2')}
@@ -172,6 +178,9 @@ button{margin-top:16px;width:100%;font:inherit;font-weight:700;color:#fff;backgr
 button:hover{background:#2E7D78}
 .err{background:#FBF6EC;border-left:4px solid #C99A3B;color:#6b4e12;text-align:left;padding:10px 12px;border-radius:8px;margin:0 0 16px;font-size:15px}
 small{display:block;margin-top:20px;color:#5f6f6d;font-size:13px}
+.plocha{margin-top:22px;padding:14px 16px;border-radius:14px;background:#E8F3F0;text-align:left;font-size:15px;color:#2B2B2B}
+.plocha b{color:#1D5C5A;font-weight:400;font-size:16px}.plocha p{margin:4px 0 0;color:#2B2B2B}
+#inst{display:none;margin-top:10px;background:#fff;color:#1D5C5A;border:2px solid #2E7D78}#inst:hover{background:#F4F9F7}
 </style></head><body><main>
 <img src="/icons/v2/icon-192.png" alt="">
 <div class="logo">EDU <b>DECH</b></div>
@@ -181,8 +190,20 @@ ${chyba ? '<div class="err" role="alert">Heslo nesedí. Zkuste to prosím znovu.
 <form method="post" action="/nahled"><label for="h">Heslo</label>
 <input id="h" name="heslo" type="password" autocomplete="current-password" required autofocus>
 <button type="submit">Vstoupit do demo verze</button></form>
+<div class="plocha" id="plocha"><b>Přidat na plochu telefonu</b>
+<p id="pt">iPhone: otevřete odkaz v Safari, ťukněte na Sdílet a zvolte Přidat na plochu. Android: v Chromu menu ⋮ a Přidat na plochu (Instalovat aplikaci).</p>
+<button type="button" id="inst">Nainstalovat aplikaci</button></div>
 <small>Prosíme, heslo ani obsah dál nesdílejte.</small>
-</main></body></html>`, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+</main>
+<script>
+(function(){var u=navigator.userAgent,t=document.getElementById('pt'),b=document.getElementById('inst'),ev;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.getElementById('plocha').style.display='none';return}
+var app=/FBAN|FBAV|Instagram|Messenger|WhatsApp| Line|GSA/.test(u);
+if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))t.textContent=app?'Odkaz je otevřený uvnitř jiné aplikace. Otevřete ho v Safari (v menu zvolte Otevřít v Safari), pak ťukněte na Sdílet a zvolte Přidat na plochu.':'Ťukněte dole na tlačítko Sdílet (čtvereček se šipkou) a zvolte Přidat na plochu.';
+else if(/Android/.test(u))t.textContent=app?'Odkaz je otevřený uvnitř jiné aplikace. Otevřete ho v Chromu (menu ⋮ › Otevřít v Chromu), pak v menu ⋮ zvolte Přidat na plochu.':'V Chromu ťukněte na menu ⋮ a zvolte Přidat na plochu (nebo Instalovat aplikaci).';
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.style.display='block'});
+b.onclick=function(){if(ev){ev.prompt();ev=null;b.style.display='none'}};})();
+</script></body></html>`, { status: chyba ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 }
 
 /* ---------- přihlášení (OpenID Connect, id_token s nonce) ---------- */
