@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v86';
+const V = 'edudech-v87';
 const PRECACHE = [
   './',
   'index.html',
@@ -46,6 +46,7 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname;
+  if (p.startsWith('/video/')) return; // videa jdou rovnou ze sítě (přehrávání po částech)
   if (p.startsWith('/api/') || p.startsWith('/auth/')) return; // přihlášení a data účtu nikdy z mezipaměti
   const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest|json)$/.test(p) || p.endsWith('sw.js');
   if (fresh) {
