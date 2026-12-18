@@ -221,7 +221,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 .prkraj>summary b::before{content:'▾';display:inline-block;margin-right:8px;color:#C99A3B;transition:transform .15s}
 .prkraj:not([open])>summary b::before{transform:rotate(-90deg)}
 .prkraj>summary span{font:600 13.5px/1.3 Figtree,system-ui,sans-serif;color:var(--mut)}.prkraj>summary em{font-style:normal;color:light-dark(#8E6114,#E2C07A)}
-.prkraj .prsk{margin-top:8px}
+.prkraj .prsk{margin-top:8px}.prgrp .pris{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -343,7 +343,11 @@ function vSec(s){
  else if(s.typ==='kroky')b=`<ol class="prkroky">${s.items.map((i,n)=>`<li id="pri-${esc(i.id)}"><i>${n+1}</i><div><b>${esc(i.t)}${prBadge(i)}</b>${prFmt(i.x)}${prMeta(i,s)}</div></li>`).join('')}</ol>`;
  else if(s.typ==='slib')b=`<div class="prslib"><div class="prslh"><span class="ok">Říkej</span><span class="ne">Nikdy neříkej</span></div>${s.items.map(i=>`<div class="prsl" id="pri-${esc(i.id)}"><div class="ok"><i>✓</i><p>${esc(i.t)}${prBadge(i)}</p></div><div class="ne"><i>✕</i><p>${esc(i.x)}</p></div>${prMeta(i,s)}</div>`).join('')}</div>`;
  else{const q=s.hledat?PR.sq.trim().toLowerCase():'';const L=q?s.items.filter(i=>(i.t+' '+i.x).toLowerCase().includes(q)):s.items;
-  b=(s.hledat?`<input class="search" id="prsq" type="search" placeholder="Hledat námitku" value="${esc(PR.sq)}" aria-label="Hledat">`:'')+`<div class="pris">${L.map(i=>`<details class="pri" id="pri-${esc(i.id)}"${s.otevrene||PR.open===i.id?' open':''}><summary><b>${esc(i.t)}</b>${prBadge(i)}<em>${ARW}</em></summary><div class="prib">${prFmt(i.x)}${prMeta(i,s)}</div></details>`).join('')||'<p class="empty">Nic nenalezeno.</p>'}</div>`}
+  b=(s.hledat?`<input class="search" id="prsq" type="search" placeholder="Hledat námitku" value="${esc(PR.sq)}" aria-label="Hledat">`:'')+(()=>{const card=i=>`<details class="pri" id="pri-${esc(i.id)}"${s.otevrene||PR.open===i.id?' open':''}><summary><b>${esc(i.t)}</b>${prBadge(i)}<em>${ARW}</em></summary><div class="prib">${prFmt(i.x)}${prMeta(i,s)}</div></details>`;
+  if(!L.length)return '<p class="empty">Nic nenalezeno.</p>';
+  if(!s.skupiny||q)return `<div class="pris">${L.map(card).join('')}</div>`;
+  const G=[];L.forEach(i=>{const k=i.g||'Doplnili instruktoři';let g=G.find(g=>g.k===k);if(!g)G.push(g={k,L:[]});g.L.push(i)});
+  return G.map(g=>`<details class="prkraj prgrp" open><summary><b>${esc(g.k)}</b><span>${prN(g.L.length,'námitka','námitky','námitek')}${g.L.some(i=>i.nove)?' · <em>nové</em>':''}</span></summary><div class="pris">${g.L.map(card).join('')}</div></details>`).join('')})()}
  const add=s.typ==='skoly'?'':s.typ==='kviz'?'Přidat otázku':s.id==='namitky'?'Přidat námitku':'Přidat';
  return `${s.lead?`<p class="lead">${esc(s.lead)}</p>`:''}<div class="prsec" style="--g:${PRG[s.id]||'#2E7D78'}">${add?`<button class="prbtn gold pradd" data-a="prx" data-op="add" data-s="${s.id}">${svg('pr_plus')}${add}</button>`:''}${b}</div>`}
 

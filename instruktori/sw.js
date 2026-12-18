@@ -1,5 +1,5 @@
 // Samostatná aplikace pro instruktory (rozsah /instruktori/). Při změně zvyšte číslo verze.
-const V = 'instruktori-v3';
+const V = 'instruktori-v4';
 const PRECACHE = [
   '/instruktori/',
   '/instruktori/manifest.webmanifest',
