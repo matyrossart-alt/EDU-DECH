@@ -877,6 +877,44 @@ a.pact{text-decoration:none}
 
 
 
+
+/* ===== Videoprůvodce pro učitele (tlačítko v úvodním banneru, v menu a přehrávač v okně) ===== */
+.vpbtn{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:7px 20px 7px 7px;border:0;border-radius:999px;cursor:pointer;text-align:left;font-family:Figtree,system-ui,sans-serif;color:#1f1a10;background:linear-gradient(120deg,#E2C07A,#C99A3B 55%,#B8892E);box-shadow:0 10px 24px -12px #000,inset 0 1px 0 #fff6;transition:transform .18s,box-shadow .18s;z-index:1}
+.vpbtn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px #000,inset 0 1px 0 #fff6}
+.vpbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vpbtn .vpp{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#143F3E;color:#E2C07A;display:grid;place-items:center}
+.vpbtn .vpp::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #143F3E;opacity:.55;animation:vpRing 2.4s ease-out infinite}
+.home-hero .vpbtn .vpp svg,.vpbtn .vpp svg{position:static!important;display:block!important;width:18px!important;height:18px!important;margin-left:3px;opacity:1!important}
+.vpbtn b{display:block;font-size:16px;font-weight:800;line-height:1.15;letter-spacing:.01em}
+.vpbtn small{display:block;font-size:12.5px;font-weight:600;color:#3d2c08;line-height:1.3}
+@keyframes vpRing{0%{transform:scale(.9);opacity:.6}70%,100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vpbtn .vpp::after{animation:none}}
+body.web .home-hero .vpbtn{position:absolute;right:24px;top:50%;transform:translateY(-50%);margin:0}
+body.web .home-hero .vpbtn:hover{transform:translateY(calc(-50% - 2px))}
+body.web .home-hero p{padding-right:270px!important}
+body.web .home-hero .stats{max-width:calc(100% - 290px)!important}
+@media(max-width:700px){body.web .home-hero .vpbtn{position:relative;right:auto;top:auto;transform:none;margin-top:12px}body.web .home-hero p{padding-right:0!important}body.web .home-hero .stats{max-width:none!important}}
+@media(max-width:759px){.home-hero .vpbtn{display:flex;width:100%}}
+.nav .navvp{display:none!important}
+.web .nav .navvp{display:flex!important;align-items:center;gap:12px;margin-top:8px!important;background:linear-gradient(120deg,#1D5C5A,#143F3E)!important;color:#fff!important;border:2px solid #C99A3B!important;font-family:Lora,serif;font-weight:600}
+.web .nav .navvp .vpp{flex:none;width:30px;height:30px;border-radius:50%;background:#C99A3B;color:#143F3E;display:grid;place-items:center}
+.web .nav .navvp .vpp svg{width:13px;height:13px;margin-left:2px;color:#143F3E!important}
+.web .nav .navvp>span{text-align:left;font-size:15px;line-height:1.2}
+.web .nav .navvp small{white-space:nowrap;display:block;font:600 12px Figtree,system-ui,sans-serif;color:#E2C07A}
+.web .nav .navvp:hover{background:linear-gradient(120deg,#2E7D78,#1D5C5A)!important}
+@media(max-width:700px){.web .nav .navvp{display:none!important}}
+.vpdim{position:fixed;inset:0;z-index:90;background:#0b1f1ecc;backdrop-filter:blur(3px)}
+.vpop{position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(160deg,#1D5C5A,#143F3E);color:#fff;border-radius:22px;padding:18px 20px 20px;box-shadow:0 30px 80px -20px #000;border:1.5px solid #C99A3B}
+.vpop .vph{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vpop .vph .ey{display:block;font:700 12px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E2C07A;margin-bottom:4px}
+.vpop h2{margin:0;font:600 clamp(19px,2vw,26px)/1.2 Lora,serif;color:#fff}
+.vpop .vph p{margin:4px 0 0;color:#BFE0DA;font-size:14px}
+.vpop .vpx{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.vpop .vpx:hover{background:#ffffff2a}
+.vpop video{display:block;width:100%;aspect-ratio:1364/936;max-height:calc(100dvh - 170px);border-radius:14px;background:#0b1f1e;box-shadow:0 0 0 2px #C99A3B55}
+body.vpopen{overflow:hidden}
+@media(max-width:600px){.vpop{padding:14px;border-radius:18px}.vpop .vph p{display:none}}
+@media print{.vpbtn,.navvp,.vpop,.vpdim{display:none!important}}
 @media print{.ovgo{display:none}.ovban,.ovnote,.ovb,tr.ovtr>td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="pruvodce-css">
@@ -1305,6 +1343,7 @@ function uclView(){
  return [`<div><h3 style="margin:0">Teorie a pracovní listy</h3><small style="color:var(--mut)">Přehled podle ročníků, témat a předmětů</small></div>`,
   `<div class="read uread"><div class="rmain">${head}<details class="usum-m"><summary>Souhrn všech témat</summary><div class="toc usum">${ucSum()}</div></details>${body}</div><aside class="rside"><div class="toc usum"><small class="ey">Souhrn všech témat</small><p class="ulg">Klikněte na téma, otevře se jeho teorie.</p>${ucSum()}</div></aside></div>`]
 }
+const VP={src:'video/videopruvodce-pro-ucitele.mp4',poster:'video/videopruvodce-pro-ucitele.jpg',len:'21'};
 const views={
  home(){
   return [`<div class="logo">EDU <i>DECH</i></div><input class="search tsearch" id="q" type="search" placeholder="Hledat v celé metodice…" value="${esc(st.q)}" aria-label="Hledat v celé metodice">${fsCtl()}<div class="bg" role="group" aria-label="Barva pozadí"><span>Pozadí</span>${[['light','Světlé'],['dark','Tmavé'],['auto','Auto']].map(([k,l])=>`<button data-a="th" data-id="${k}" aria-pressed="${theme===k}" title="${k==='auto'?'Podle nastavení zařízení':'Změnit barvu pozadí'}">${l}</button>`).join('')}</div>`,
@@ -1312,7 +1351,7 @@ const views={
    ${st.q.trim().length>1?(()=>{const r=search(st.q.trim());return `<div class="lbl">Nalezeno: ${r.length}</div>`+(r.slice(0,40).join('')||'<p class="empty">Nic nenalezeno.</p>')})():`
    
    
-   <div class="home-hero"><small class="ey">Metodika funkčního dýchání pro školy</small><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><div class="stats"><span><b>6</b> dílů</span><span><b>${D.reduce((a,d)=>a+d.ch.length,0)}</b> kapitol</span><span><b>${Object.keys(MK).length||'–'}</b> metodických karet</span><span><b>${Object.keys(E).length||'–'}</b> cvičení</span></div><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
+   <div class="home-hero"><small class="ey">Metodika funkčního dýchání pro školy</small><h4>Metodika EDU DECH</h4><p>Šest dílů, každý má svou barvu. Barva vás provází i uvnitř dílu.</p><div class="stats"><span><b>6</b> dílů</span><span><b>${D.reduce((a,d)=>a+d.ch.length,0)}</b> kapitol</span><span><b>${Object.keys(MK).length||'–'}</b> metodických karet</span><span><b>${Object.keys(E).length||'–'}</b> cvičení</span></div><button class="vpbtn" type="button" data-vp="1" aria-label="Přehrát videoprůvodce pro učitele: Jak pracovat s metodikou, ${VP.len} minut"><i class="vpp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></i><span><b>Videoprůvodce pro učitele</b><small>Jak pracovat s metodikou · ${VP.len} min</small></span></button><svg viewBox="0 0 190 110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/><path d="M10 65c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#C99A3B" stroke-width="10"/><path d="M10 90c25-28 45 28 70 0s45 28 70 0 30-20 40-10" stroke="#BFE0DA" stroke-width="7" opacity=".5"/></svg></div>
    <button class="teach" data-a="tab" data-id="teach"><i class="ti">${svg('home')}</i><div><small class="ey">Pro učitele</small><b>Co dnes učíte?</b><span>Vyberte předmět a ročník, aplikace vám nabídne vhodné karty a cvičení.</span></div><em>${ARW}</em></button>
    <div class="lbl">Metodický systém EDU DECH</div>
    <div class="rows hrows">${D.map(d=>{const ids=[...d.ch.flatMap(c=>K[c]?K[c].sec.map((_,i)=>c+'|'+i):[]),...(d.id==='III'?Object.keys(E).map(k=>'ex:'+k):[]),...(d.id==='V'?Object.keys(MK).map(k=>'mk:'+k):[])],n=ids.length,r=ids.filter(x=>READ.includes(x)).length;return `<button class="row hd" style="--c:${DC[d.id]}" data-a="dil" data-id="${d.id}"><i class="bd">${d.id}</i><div><small class="ey">Díl ${d.id}</small><b>${d.n}</b><span>${d.f}</span>${n?`<span class="prog"><i style="width:${Math.round(r/n*100)}%"></i></span><span class="pt">Přečteno ${r} z ${n}</span>`:''}</div><em>${ARW}</em></button>`}).join('')}</div>`}`]
@@ -1522,7 +1561,7 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
   if(nv&&gs.length){const w=document.createElement('nav');w.className='gnav';w.innerHTML='<span class="sl">Skupiny karet</span><div class="gg">'+gs.map(p=>{const t=p.textContent.trim(),k=t.split(/\s/)[0],nm=t.slice(k.length).trim(),n=((G.find(g=>g.id===k)||{}).cards||[]).length;return `<button data-go="${p.id}" style="--g:${GC[k]||'#1D5C5A'}"><i>${esc(k)}</i><span><b>${esc(nm.charAt(0).toUpperCase()+nm.slice(1))}</b><small>${n} ${n===1?'karta':n>1&&n<5?'karty':'karet'}</small></span><em>${ARW}</em></button>`}).join('')+'</div>';w.onclick=e=>{const b=e.target.closest('[data-go]');b&&document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};nv.replaceWith(w)}
   d.querySelectorAll('td:first-child').forEach(td=>{const k=td.textContent.trim();if(E[k]){td.innerHTML=`<button class="code${E[k].b==='c'?' ov':''}" data-a="ex" data-id="${k}" title="Otevřít kartu ${k}">${esc(k)}</button>`}})}}{const o=document.querySelector('#scr .otp'),d=(document.querySelector('#scr .rmain .doc.mainDoc')||document.querySelector('#scr .rmain .doc'));if(o&&d){const hs=[...d.querySelectorAll(':scope>h2,:scope>h3,:scope>p.ph')].filter(h=>h.textContent.trim().length>1);if(hs.length<2&&!o.parentElement.querySelector('.toc'))o.closest('.read').classList.add('solo');if(hs.length>1){o.innerHTML='<small class="ey">Na této stránce</small>'+hs.map((h,i)=>{h.id='h'+i;return `<a href="#h${i}" data-go="h${i}">${esc(h.textContent.trim().slice(0,70))}</a>`}).join('');o.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}}}}}[$('scr'),...document.querySelectorAll('#scr :is(div,section,article):has(>.row+.row)')].forEach(g=>{if(g.classList.contains('rows'))return;let run=[];const fl=()=>{if(run.length>1){const w=document.createElement('div');w.className='rows';run[0].before(w);w.append(...run)}run=[]};[...g.children].forEach(ch=>{if(ch.classList.contains('row'))run.push(ch);else fl()});fl()});
  const cur=tabsOf[st.v];
- $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['ucl','Teorie a pracovní listy','n_tsh'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"${v==='ucl'?' class="nucl"':v==='teach'?' class="nteach"':''}><span class="ni">${svg(i)}</span>${v==='teach'?`<span class="nl">${l}<small>Co dnes učíte?</small></span>`:l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navgd" type="button" aria-pressed="false">${GIC}<span>Průvodce<small>Zeptejte se na metodiku</small></span></button>`;
+ $('nav').innerHTML=[['home','Metodika','n_book'],['teach','Pro učitele','n_teach'],['db','Cvičení','n_ex'],['files','Ke stažení','n_dl'],['ucl','Teorie a pracovní listy','n_tsh'],['saved','Uložené','n_star']].map(([v,l,i])=>`<button data-a="tab" data-id="${v}" aria-current="${cur===v}"${v==='ucl'?' class="nucl"':v==='teach'?' class="nteach"':''}><span class="ni">${svg(i)}</span>${v==='teach'?`<span class="nl">${l}<small>Co dnes učíte?</small></span>`:l}${v==='saved'&&FAV.length?`<b class="ncount">${FAV.length}</b>`:''}</button>`).join('')+`<button class="navgd" type="button" aria-pressed="false">${GIC}<span>Průvodce<small>Zeptejte se na metodiku</small></span></button><button class="navvp" type="button" data-vp="1"><i class="vpp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></i><span>Videoprůvodce<small>Jak pracovat s metodikou</small></span></button>`;
  const q2=$('q2');if(q2){q2.oninput=()=>{st.q=q2.value;go('home');const n=$('q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}}
  const q=$('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
 }
@@ -1646,6 +1685,15 @@ function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage=
  const tabs=L.length>1?`<div class="vtabs" role="tablist" aria-label="Verze videa">${L.map((x,i)=>`<button role="tab" data-a="vtab" data-id="${i}" aria-selected="${i===k}">${esc(x.t)}</button>`).join('')}</div>`:'';
  return `<figure class="exvid" data-ex="${esc(id)}">${tabs}<video controls playsinline preload="none" poster="${v.poster}" src="${v.src}" aria-label="Video ke cvičení ${esc(id)}"></video><figcaption><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>Video ke cvičení${L.length>1?' · '+esc(v.t):''} · ${v.len} min</span></figcaption></figure>`}
 function vTab(b){const f=b.closest('.exvid'),L=VID[f.dataset.ex],v=L[+b.dataset.id],m=f.querySelector('video');m.pause();m.poster=v.poster;m.src=v.src;f.querySelectorAll('.vtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('figcaption span').textContent=`Video ke cvičení · ${v.t} · ${v.len} min`}
+// Videoprůvodce pro učitele (soubor ve složce video/, okno s přehrávačem).
+function vpOpen(o){document.querySelectorAll('.vpop,.vpdim').forEach(e=>{const v=e.querySelector('video');v&&v.pause();e.remove()});document.body.classList.toggle('vpopen',o);
+ if(!o){const b=document.querySelector('.vpbtn');b&&b.focus();return}
+ const dm=document.createElement('div');dm.className='vpdim';dm.onclick=()=>vpOpen(false);
+ const p=document.createElement('section');p.className='vpop';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-label','Videoprůvodce pro učitele');
+ p.innerHTML=`<div class="vph"><div><small class="ey">Videoprůvodce pro učitele · ${VP.len} min</small><h2>Jak pracovat s metodikou EDU DECH</h2><p>Jak se v aplikaci zorientovat a rychle najít, co potřebujete do hodiny.</p></div><button class="vpx" type="button" aria-label="Zavřít video">×</button></div><video controls playsinline preload="metadata" poster="${VP.poster}" src="${VP.src}"></video>`;
+ p.querySelector('.vpx').onclick=()=>vpOpen(false);document.body.append(dm,p);const v=p.querySelector('video');p.querySelector('.vpx').focus();const pr=v.play();pr&&pr.catch(()=>{})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-vp]')){e.preventDefault();e.stopPropagation();vpOpen(true)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.vpop'))vpOpen(false)});
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
 window.fetch&&fetch('content/materialy-cz.json').then(r=>r.ok?r.json():null).then(j=>{if(j){MAT=j;if(['files','ucl','subj','mk'].includes(st.v))draw()}}).catch(()=>{});
 window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
@@ -1654,6 +1702,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:11,d:'2026-12-18',k:'n',t:'Videoprůvodce pro učitele',x:'Krátký film o tom, jak s metodikou a aplikací pracovat. Spustíte ho zlatým tlačítkem na úvodní stránce nebo v menu.',a:'vp'},
  {n:10,d:'2026-12-18',k:'n',t:'Video ke cvičení R5 Dechové schůdky',x:'U cvičení je první video, ve dvou verzích: pro 1. a pro 2. stupeň. Přepnete je tlačítkem nad videem.',a:'ex',id:'R5'},
  {n:9,d:'2026-12-18',k:'n',t:'Člověk a jeho svět: úvod a karty K76–K81',x:'Nová vzdělávací oblast pro 1. stupeň se šesti metodickými kartami. U karet jsou i pracovní listy, které se k tématu hodí.',a:'area',id:'3'},
  {n:7,d:'2026-12-18',k:'n',t:'Zvoneček s novinkami',x:'Aplikace se stále vyvíjí. Tady se vždy dozvíte, co přibylo, co se změnilo a co jsme odebrali.'},
@@ -1680,7 +1729,7 @@ function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove())
  p.innerHTML=`<div class="zh"><div class="zhr"><h2>${ZIC}Novinky</h2><button class="zx" type="button" aria-label="Zavřít">×</button></div><p>Aplikace se stále vyvíjí. Tady vždy uvidíte, co přibylo, co se změnilo a co jsme odebrali.</p></div><div class="zlist">${h}</div>${NEWS.some(x=>x.n>ZWAS)?'<div class="zfoot">Zlatě podbarvené = nové od vaší poslední návštěvy.</div>':''}`;
  p.querySelector('.zx').onclick=()=>zOpen(false);
  p.addEventListener('click',e=>{const i=e.target.closest('[data-za]');if(!i)return;const a=i.dataset.za,id=i.dataset.zid;zOpen(false);
-  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='ex')go('ex',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
+  if(a==='gd')gOpen(true);else if(a==='vp')vpOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='ex')go('ex',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
  document.body.append(dm,p);p.querySelector('.zx').focus()}
 function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
 document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
