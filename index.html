@@ -1751,6 +1751,8 @@ const VID={
      {t:'2. stupeň',src:'video/OA1-klidny-rytmus-2-stupen.mp4',poster:'video/OA1-klidny-rytmus-2-stupen.jpg',len:'3:10'}],
  B9:[{t:'1. stupeň',src:'video/B9-volny-nosik-1-stupen.mp4',poster:'video/B9-volny-nosik-1-stupen.jpg',len:'2:37'},
      {t:'2. stupeň',src:'video/B9-volny-nosik-2-stupen.mp4',poster:'video/B9-volny-nosik-2-stupen.jpg',len:'2:55'}],
+ B3:[{t:'1. stupeň',src:'video/B3-kratke-zadrze-1-stupen.mp4',poster:'video/B3-kratke-zadrze-1-stupen.jpg',len:'2:04'},
+     {t:'2. stupeň',src:'video/B3-kratke-zadrze-2-stupen.mp4',poster:'video/B3-kratke-zadrze-2-stupen.jpg',len:'2:11'}],
  R5:[{t:'1. stupeň',src:'video/R5-dechove-schudky-1-stupen.mp4',poster:'video/R5-dechove-schudky-1-stupen.jpg',len:'2:45'},
      {t:'2. stupeň',src:'video/R5-dechove-schudky-2-stupen.mp4',poster:'video/R5-dechove-schudky-2-stupen.jpg',len:'2:47'}]};
 function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage===2?1:0,v=L[k];
@@ -1780,6 +1782,7 @@ if(APPMODE&&AUTH){const tk=()=>fetch('/api/tisk',{method:'POST',credentials:'sam
 
 /* ===== Novinky (zvoneček). Jen změny obsahu, struktury a přidané věci, NE vzhled ani velikost (Maty). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:20,d:'2026-12-18',k:'n',t:'Video ke cvičení B3 Krátké zádrže po výdechu',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'B3'},
  {n:19,d:'2026-12-18',k:'u',t:'Video B9 Volný nosík i pro 2. stupeň',x:'U cvičení B9 teď přepnete video pro 1. a 2. stupeň.',a:'ex',id:'B9'},
  {n:18,d:'2026-12-18',k:'n',t:'Video ke cvičení B9 Volný nosík',x:'Video pro 1. stupeň.',a:'ex',id:'B9'},
  {n:17,d:'2026-12-18',k:'n',t:'Video ke cvičení OA1 Klidný rytmus',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'OA1'},
