@@ -1063,6 +1063,43 @@ body.web .scr>.page,body.web .scr:has(.sgrid)>*,body.web .scr:has(.hrows)>*{max-
 .fillrow>*{min-width:0}
 .lcards{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
 .rows:not(.hrows){grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+/* ===== úvod Metodika vyplní celou výšku obrazovky (Maty 2026-12-18): dlaždice dílů rostou do výšky, obsah se zvětšuje podle výšky okna ===== */
+@media(min-width:701px){
+body.web .scr:has(>.hrows){display:flex;flex-direction:column}
+body.web .scr:has(>.hrows)>*{flex:0 0 auto;width:100%}
+body.web .scr>.hrows{flex:1 1 auto;grid-auto-rows:minmax(0,1fr);align-content:stretch;margin-bottom:0}
+body.web .hrows .row.hd{min-height:0!important;align-items:center!important;grid-template-columns:clamp(54px,7vh,104px) minmax(0,1fr) clamp(38px,4.4vh,60px)!important;gap:clamp(14px,1.6vh,28px)!important;padding:clamp(16px,2.6vh,44px) clamp(18px,1.6vw,40px)!important}
+body.web .hrows .row.hd .bd{width:clamp(54px,7vh,104px)!important;height:clamp(54px,7vh,104px)!important;font-size:clamp(18px,2.3vh,34px)!important;border-radius:clamp(14px,1.6vh,24px)!important}
+body.web .hrows .row.hd em{width:clamp(38px,4.4vh,60px)!important;height:clamp(38px,4.4vh,60px)!important}
+body.web .hrows .row.hd .ey{font-size:clamp(11px,1.25vh,15px)!important;margin-bottom:clamp(4px,.8vh,12px)!important}
+body.web .hrows .row.hd b{font-size:clamp(18px,2.4vh,32px)!important;margin-bottom:clamp(4px,.8vh,12px)!important}
+body.web .hrows .row.hd>div>span:not(.prog):not(.pt){font-size:clamp(14px,1.65vh,21px)!important}
+body.web .hrows .row.hd .prog{margin-top:clamp(8px,1.4vh,22px)!important;height:clamp(5px,.6vh,8px)!important}
+body.web .hrows .row.hd .pt{font-size:clamp(13px,1.5vh,19px)!important}
+}
+/* ===== Cvičení jako rozcestník (Maty 2026-12-18) ===== */
+.dbhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:clamp(10px,.9vw,18px);margin:6px 0 14px}
+.dbt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid light-dark(#d5e6e1,#2a4442);border-top:5px solid var(--g);border-radius:18px;padding:clamp(16px,1.3vw,26px);padding-bottom:clamp(58px,4vw,72px);min-height:clamp(200px,24vh,300px);box-shadow:0 1px 2px rgba(20,63,62,.05),0 6px 18px -10px rgba(20,63,62,.25);transition:transform .15s,box-shadow .15s}
+.dbt:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,63,62,.06),0 12px 26px -12px rgba(20,63,62,.35)}
+.dbt .bd{font-style:normal;display:grid;place-items:center;width:clamp(48px,3.4vw,64px);height:clamp(48px,3.4vw,64px);border-radius:14px;background:var(--g);color:#fff;font:800 clamp(17px,1.2vw,22px)/1 Lora,serif;margin-bottom:6px}
+.dbt .bd svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:1.8}
+.dbt .ey{font:700 clamp(11px,.7vw,13px)/1.2 Figtree,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:light-dark(color-mix(in srgb,var(--g) 85%,#000),#E2C07A)}
+.dbt b{font:700 clamp(19px,1.3vw,26px)/1.2 Lora,serif;color:light-dark(#143F3E,#E8F3F0)}
+.dbt>span{font-size:clamp(14px,.85vw,16.5px);line-height:1.45;color:light-dark(#4f5957,#b9c7c4)}
+.dbt .dbc{margin-top:auto;padding-top:8px;font:600 clamp(12.5px,.75vw,14.5px)/1.3 Figtree,system-ui,sans-serif;color:light-dark(#276B67,#A8D8D2);display:flex;align-items:center;gap:6px}
+.dbt .dbc.ov{color:light-dark(#B3261E,#FF9C94)}
+.dbt .dbc .ovi{width:15px;height:15px}
+.dbt em{position:absolute;right:clamp(14px,1.1vw,22px);bottom:clamp(14px,1.1vw,22px);width:clamp(36px,2.4vw,46px);height:clamp(36px,2.4vw,46px);border-radius:50%;background:light-dark(color-mix(in srgb,var(--g) 12%,#fff),#1f3a38);color:light-dark(var(--g),#A8D8D2);display:grid;place-items:center}
+.dbt.reg{background:light-dark(#FFF9EE,var(--card))}
+@media(min-width:701px){body.web .scr:has(>.dbhub){display:flex;flex-direction:column}body.web .scr:has(>.dbhub)>*{flex:0 0 auto;width:100%}body.web .scr>.dbhub{flex:1 1 auto;grid-auto-rows:minmax(0,1fr);margin-bottom:0}body.web .scr>.dbhub .dbt{min-height:clamp(200px,24vh,300px)}}
+.dbt .dbk{display:flex;flex-wrap:wrap;gap:clamp(5px,.4vw,8px);margin-top:clamp(6px,1vh,14px)}
+.dbt .dbk>span{font:700 clamp(12px,.75vw,14.5px)/1 Figtree,system-ui,sans-serif;padding:clamp(5px,.45vw,8px) clamp(8px,.6vw,12px);border-radius:999px;background:light-dark(color-mix(in srgb,var(--g) 10%,#fff),color-mix(in srgb,var(--g) 30%,var(--card)));color:light-dark(color-mix(in srgb,var(--g) 85%,#000),#E8F3F0)}
+.dbt .dbk>span.ov{box-shadow:inset 3px 0 0 #C62828}
+@media(max-width:700px){.dbt .dbk{display:none}}
+button.pchip.pgo{font-family:Figtree,system-ui,sans-serif;cursor:pointer;border:0}
+button.pchip.pgo:hover{filter:brightness(.95);text-decoration:underline}
+@media(max-width:700px){.dbhub{grid-template-columns:1fr 1fr;gap:10px}.dbt{min-height:0;padding:14px 14px 50px}.dbt>span:not(.dbc){display:none}.dbt b{font-size:17px}.dbt em{width:32px;height:32px;right:12px;bottom:12px}}
+@media print{.dbhub{display:none}}
 </style>
 </head>
 <body>
@@ -1269,6 +1306,10 @@ const tags=b=>`<span class="tag ${E[b].b}">${E[b].bl}</span>`;
 const fileBtn=k=>`<button class="dl" data-a="pdf" data-id="${k}"><span class="ic">PDF</span><div><b>${F[k].n}</b><span>${F[k].t} · ${F[k].s} str.</span></div><em>${svg('dl')}</em></button>`;
 
 const GC={B:'#1D5C5A',R:'#2E7D78',OA:'#8E6114',M:'#7D5713'};
+/* Cvičení jako rozcestník (Maty 2026-12-18): dlaždice Registr + skupiny, dlaždice skupiny otevře její cvičení (view dbg) */
+const GDESC={B:'Dýchání nosem, kontrolní pauza, klidné a tiché dýchání.',R:'Zklidnění, uvolnění a práce s napětím a pocity.',OA:'Kadenční dýchání v rytmu, dech při pohybu.',M:'Orientační pedagogická měření dechu.'};
+const krt=n=>n+' '+(n===1?'karta':n<5?'karty':'karet');
+const dbHub=()=>`<div class="dbhub">${REG?`<button class="dbt reg" data-a="reg" data-id="reg" style="--g:#8E6114"><i class="bd">${svg('n_tsh')}</i><small class="ey">Přehled</small><b>Registr databáze</b><span>Tabulka všech ${Object.keys(E).length} karet: věk, délka, pomůcky, odborné vedení.</span><span class="dbk reg">${['Věk','Délka','Pomůcky','Organizace','Odborné vedení'].map(x=>`<span>${x}</span>`).join('')}</span><span class="dbc">Všechny karty v jedné tabulce</span><em>${ARW}</em></button>`:''}${G.map(g=>{const ov=g.cards.filter(c=>E[c]&&E[c].b==='c').length,cs=g.cards;return `<button class="dbt" data-a="dbg" data-id="${esc(g.id)}" style="--g:${GC[g.id]||'#1D5C5A'}"><i class="bd">${esc(g.id)}</i><small class="ey">${krt(cs.length)}${cs.length>1?' · '+esc(cs[0])+'–'+esc(cs[cs.length-1]):' · '+esc(cs[0]||'')}</small><b>${esc(g.n)}</b><span>${esc(GDESC[g.id]||g.t||'')}</span><span class="dbk">${cs.map(c=>`<span class="${E[c]&&E[c].b==='c'?'ov':''}" title="${esc(c+' '+(E[c]?E[c].n:''))}">${esc(c)}</span>`).join('')}</span>${ov?`<span class="dbc ov">${OVI}${ov} s odborným vedením</span>`:'<span class="dbc">Vše bez odborného vedení</span>'}<em>${ARW}</em></button>`}).join('')}</div>`;;
 const dbList=()=>G.map(g=>`<div class="ghd" style="--g:${GC[g.id]||'#1D5C5A'}"><i>${esc(g.id)}</i><b>${esc(g.n)}</b><span>${g.cards.length} ${g.cards.length===1?'karta':g.cards.length<5?'karty':'karet'}</span></div><div style="--c:${GC[g.id]||'#1D5C5A'}">${row('grp',g.id,esc(g.t||g.n),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)):'').join('')}</div>`).join('');
 /* ===== Pracovní listy a teorie z původní sady EDU DYCH CZ (content/materialy-cz.json, soubory v materialy/cz/) ===== */
 let MAT=null;
@@ -1365,7 +1406,7 @@ const views={
  dil(){
   const d=D.find(x=>x.id===st.id);
   let extra='';
-  PX.lead=d.q+'.';if(d.id==='III')return [top(d.n,'Díl '+d.id+' · Metodický systém EDU DECH'),`${REG?row('reg','reg','Registr databáze cvičení a měření','Přehled všech '+Object.keys(E).length+' karet'):'<p class="note">Načítám databázi…</p>'}${dbList()}`];
+  PX.lead=d.q+'.';if(d.id==='III')return [top(d.n,'Díl '+d.id+' · Metodický systém EDU DECH'),`${G.length?dbHub():'<p class="note">Načítám databázi…</p>'}`];
   if(d.id==='V')extra=`<div class="lbl">Vzdělávací oblasti RVP ZV</div>${A.map((a,i)=>{const n=inArea(a).length+(AV[a]?AV[a].cards.length:0);return row('area',i,a,n?n+' karet':'připravujeme')}).join('')}`;
   const chs=d.ch.map(c=>{const n=K[c]?K[c].sec.length:C[c][1].length;return (d.id==='IV'&&c==='15'?'<div class="lbl">Společná část</div>':'')+(d.id==='IV'&&c==='P1'?'<div class="lbl">Předmětové kapitoly P1–P17</div>':'')+row('chap',c,(/^\d/.test(c)?c+'. ':'')+C[c][0],(n?n+' částí':'Kapitola')+(K[c]?' · k přečtení':''))}).join('');
   return [top(d.n,'Díl '+d.id+' · Metodický systém EDU DECH'),
@@ -1454,7 +1495,7 @@ const views={
   const e=E[st.id];
   if(!e)return [top(st.id,'Databáze cvičení'),'<p class="note">Načítám kartu…</p>'];
   if(!READ.includes('ex:'+st.id)){READ.push('ex:'+st.id);lss('ed-read',READ)}
-  {const gr=G.find(g=>g.id===e.g)||{};PX.lead=e.sub?esc(e.sub.split(' · Kategorie')[0]):'';PX.chips=`<span class="pchip g">${esc(e.g)} · ${esc(gr.n||'')}</span>${e.b==='c'?`<span class="pchip warn">${OVI}Odborné vedení</span>`:'<span class="pchip">Bez odborného vedení</span>'}`;if(e.b!=='c'&&typeof openClass==='function'&&e.p.length)PX.cls=st.id}
+  {const gr=G.find(g=>g.id===e.g)||{};PX.lead=e.sub?esc(e.sub.split(' · Kategorie')[0]):'';PX.chips=`<button class="pchip g pgo" data-a="dbg" data-id="${esc(e.g)}" title="Všechna cvičení ve skupině">${esc(e.g)} · ${esc(gr.n||'')} ›</button>${e.b==='c'?`<span class="pchip warn">${OVI}Odborné vedení</span>`:'<span class="pchip">Bez odborného vedení</span>'}`;if(e.b!=='c'&&typeof openClass==='function'&&e.p.length)PX.cls=st.id}
   return [top(st.id+' '+e.n,'Díl III · Databáze cvičení · '+(G.find(g=>g.id===e.g)||{}).n)+star('ex',st.id,e.n,'Cvičení '+st.id),
    `${e.b==='c'?`<div class="ovban" role="note">${OVI}<div><b>Vyžaduje odborné vedení</b><p>Aktivitu vede jen pedagog s příslušným odborným vzděláním v metodice <strong class="brand">EDU DECH</strong> nebo s odpovídající odbornou kvalifikací či instruktorskou certifikací v oblasti funkčního dýchání. Samotné přečtení karty nestačí.</p><button class="ovgo" type="button">Podmínky v této kartě ↓</button></div></div>`:''}${exVid(st.id)}<div class="doc">${e.h}</div>
     <div class="lbl">Použito v tématech</div>${T.filter(t=>t.stav==='HOTOVO'&&(t.e||[]).includes(st.id)).map(t=>row('topic',t.id,t.n,subj(t.pr).n)).join('')||'<p class="note">Zatím v žádném tématu.</p>'}`]
@@ -1463,12 +1504,14 @@ const views={
  db(){
   return [`<div><h3 style="margin:0">Databáze cvičení a měření</h3><small style="color:var(--mut)">Díl III · ${Object.keys(E).length} metodických karet</small></div>`,
    `<div class="ovleg">${OVB}<span>Takto označená cvičení vede jen pedagog s odbornou přípravou. Ostatní můžete vést podle karty.</span></div>
-    ${REG?row('reg','reg','Registr databáze cvičení a měření','Přehledová tabulka všech karet'):'<p class="note">Načítám databázi…</p>'}${dbList()}`]
+    ${G.length?dbHub():'<p class="note">Načítám databázi…</p>'}`]
  },
+ dbg(){const g=G.find(x=>x.id===st.id)||{cards:[]};const ov=g.cards.filter(c=>E[c]&&E[c].b==='c').length;PX.lead=esc((g.t||'').replace(/^\d+\.?\s*/,''));PX.chips=`<span class="pchip g">${krt(g.cards.length)}</span>${ov?`<span class="pchip warn">${OVI}${ov} s odborným vedením</span>`:'<span class="pchip">Bez odborného vedení</span>'}`;
+  return [top(g.n||st.id,'Cvičení · Díl III'),`<div style="--c:${GC[g.id]||'#1D5C5A'}">${row('grp',g.id,esc(g.t||g.n||''),'Úvod ke skupině, bezpečnost, vazba na RVP ZV')}<div class="lbl">Cvičení ve skupině</div><div class="rows">${g.cards.map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)):'').join('')}</div></div>`]},
  reg(){return [top('Registr databáze','Díl III · Databáze cvičení a měření'),`<div class="doc">${REG}</div>`]},
  grp(){const g=G.find(x=>x.id===st.id)||{};return [top(g.t||g.n||'','Díl III · Databáze cvičení a měření'),`<div class="doc">${g.intro||''}</div><div class="lbl">Karty</div>${(g.cards||[]).map(c=>E[c]?row('ex',c,c+' '+esc(E[c].n),esc(E[c].v)):'').join('')}`]},
  saved(){
-  const T={sub:'Kapitoly a části',chap:'Kapitoly a části',aintro:'Kapitoly a části',ex:'Cvičení',grp:'Cvičení',reg:'Cvičení',mk:'Metodické karty',area:'Metodické karty',subj:'Pro učitele',topic:'Pro učitele'};
+  const T={sub:'Kapitoly a části',chap:'Kapitoly a části',aintro:'Kapitoly a části',ex:'Cvičení',grp:'Cvičení',dbg:'Cvičení',reg:'Cvičení',mk:'Metodické karty',area:'Metodické karty',subj:'Pro učitele',topic:'Pro učitele'};
   const order=['Kapitoly a části','Metodické karty','Cvičení','Pro učitele','Ostatní'];const g={};
   FAV.forEach(f=>{const t=T[f.v]||'Ostatní';(g[t]=g[t]||[]).push(f)});
   return [`<div><h3 style="margin:0">Uložené</h3><small style="color:var(--mut)">${FAV.length} ${FAV.length===1?'položka':FAV.length<5&&FAV.length?'položky':'položek'}</small></div>`,
@@ -1482,7 +1525,7 @@ const views={
    `<button class="teach ucta" data-a="tab" data-id="ucl"><i class="ti">${svg('n_tsh')}</i><div><small class="ey">Přehled</small><b>Teorie a pracovní listy</b><span>Všechny teorie a pracovní listy podle ročníků a témat na jednom místě, se souhrnem a proklikem.</span></div><em>${ARW}</em></button>`+matView()+mkFiles()]
  }
 };
-const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',allpdf:'files',ucl:'ucl',saved:'saved',reg:'db',grp:'db'};
+const tabsOf={aintro:'home',mk:'home',home:'home',dil:'home',chap:'home',sub:'home',area:'home',teach:'teach',subj:'teach',topic:'teach',ex:'db',db:'db',files:'files',allpdf:'files',ucl:'ucl',saved:'saved',reg:'db',grp:'db',dbg:'db'};
 
 const KT=['Funkční dýchání','Dechová gramotnost','Dechový návyk','Dechová regulace','Dechová aktivita','Dechová rutina','Dechový stereotyp','Sebeuvědomování dechu','Aktuální stav žáka','Aplikační pedagogická praxe','Pedagogická implementace','Pedagogické pozorování','Pedagogické monitorování','Pedagogické měření','Odborné vedení','EDU moment','Bezpečnost dechové aktivity','Dobrovolnost','Individualizace','Inkluzivní přístup','Psychická pohoda','wellbeing','Hranice pedagogických kompetencí','Ochrana osobních údajů','Kontrolní pauza','Kadencované dýchání','Spirometrie','Klíčové kompetence','Seberegulace','Bránice','Dýchání nosem'].map(t=>new RegExp('(?<![\\p{L}])'+t.split(/\s+/).map(w=>w.length>4?w.slice(0,Math.max(4,w.length-2))+'\\p{L}*':w).join('\\s+')+'(?![\\p{L}])','iu'));
 const SKIP='H1,H2,H3,H4,H5,H6,STRONG,B,A,TH,BUTTON,MARK';
@@ -1546,7 +1589,7 @@ function draw(){
  const v=st.v;let c='';
  if(v==='dil')c=DC[st.id];else if(v==='chap')c=DC[/^\d/.test(st.id)?chapDil(st.id):st.id];else if(v==='sub')c=DC[chapDil(st.id.split('|')[0])]||DC[st.id.split('|')[0]];
  else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
- else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files'||v==='allpdf')c=DC.VI;else if(v==='ucl')c='#2E7D78';
+ else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='dbg')c=GC[st.id]||DC.III;else if(v==='files'||v==='allpdf')c=DC.VI;else if(v==='ucl')c='#2E7D78';
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
  PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+(st.v==='home'?'':`<input class="search tsearch tsg" id="q2" type="search" placeholder="Hledat v celé metodice…" aria-label="Hledat v celé metodice">`)+acct()+zBell();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
 if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=sc.querySelector('.rmain')||sc;let h=host.querySelector('.phead');
@@ -1595,6 +1638,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='gr'){st.gr=+id;draw()}
  else if(a==='reg')go('reg',{id});
  else if(a==='grp')go('grp',{id});
+ else if(a==='dbg')go('dbg',{id});
  else if(a==='fav'){const v=b.dataset.v;if(isFav(v,id))FAV=FAV.filter(f=>!(f.v===v&&f.id===id));else FAV.unshift({v,id,t:b.dataset.t,s:b.dataset.s});lss('ed-fav',FAV);draw()}
  else if(a==='subx'){$('app').classList.remove('tocopen');st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='toc'){$('app').classList.toggle('tocopen')}
@@ -1708,6 +1752,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:13,d:'2026-12-18',k:'u',t:'Cvičení jako rozcestník',x:'Stránka Cvičení má dlaždice: Registr databáze, Buteyko, Relaxace a seberegulace, Oxygen Advantage a Měření. Dlaždice otevře cvičení dané skupiny.',a:'tab',id:'db'},
  {n:12,d:'2026-12-18',k:'u',t:'Dlaždice vždy přes celou šířku',x:'Mřížky dlaždic (Pro učitele, Ke stažení, Cvičení, Uložené) se na každé obrazovce dorovnají, aby v poslední řadě nezůstávalo prázdné místo.'},
  {n:11,d:'2026-12-18',k:'n',t:'Videoprůvodce pro učitele',x:'Krátký film o tom, jak s metodikou a aplikací pracovat. Spustíte ho zlatým tlačítkem na úvodní stránce nebo v menu.',a:'vp'},
  {n:10,d:'2026-12-18',k:'n',t:'Video ke cvičení R5 Dechové schůdky',x:'U cvičení je první video, ve dvou verzích: pro 1. a pro 2. stupeň. Přepnete je tlačítkem nad videem.',a:'ex',id:'R5'},
@@ -1743,7 +1788,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropa
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ZOPEN)zOpen(false)});
 /* dlaždice přes celou šířku (Maty 2026-12-18): poslední neúplná řada se roztáhne, aby mřížka vždy vyplnila šířku.
    Vybere počet sloupců (o jeden víc nebo míň), u kterého se poslední řada nejméně roztahuje. */
-const FILLSEL='.sgrid,.favs.favlist,.mgrades,.mtgrid,.facts,.lcards,.rows:not(.hrows),.hrows,.mstrip';
+const FILLSEL='.dbhub,.sgrid,.favs.favlist,.mgrades,.mtgrid,.facts,.lcards,.rows:not(.hrows),.hrows,.mstrip';
 function fillRows(){document.querySelectorAll('#scr :is('+FILLSEL+')').forEach(g=>{
  g.style.removeProperty('grid-template-columns');g.classList.remove('fillrow');[...g.children].forEach(k=>k.style.removeProperty('grid-column'));
  if(!g.offsetParent)return;const cs=getComputedStyle(g);if(cs.display!=='grid')return;
