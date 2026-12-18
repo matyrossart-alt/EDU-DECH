@@ -931,6 +931,19 @@ body:not(.web) .gd{inset:0}
 body:not(.web):not(.gopen) #gfab{display:grid}
 @media(max-width:700px){body:not(.gopen) #gfab{display:grid}#scr{padding-bottom:84px}}
 @media print{.gd,#gfab{display:none!important}body.web.gopen .app{margin-right:0}}
+/* Demo verze: prohlížeč PDF jako obrázky, bez stažení a tisku */
+button.mopen{background:none;border:0;font:inherit;text-align:left;cursor:pointer;width:100%}
+.dl.mat .mview{color:var(--mute,#5f6f6d)}
+.pvnote{margin-top:-4px}
+.pact svg{vertical-align:-4px}
+.pv{position:fixed;inset:0;z-index:200;background:rgba(12,34,32,.94);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pvh{width:min(900px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff;font-family:Figtree,system-ui,sans-serif}
+.pvh b{display:block;font-size:17px}.pvh small{opacity:.8;font-size:13px}
+.pvx{flex:none;width:44px;height:44px;border-radius:99px;border:0;background:#fff;color:#1D5C5A;font-size:28px;line-height:1;cursor:pointer}
+.pvb{flex:1;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 12px 24px;-webkit-overflow-scrolling:touch}
+.pvb img{width:min(860px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+html.pvon,html.pvon body{overflow:hidden}
+@media print{body.nopdf>*{display:none!important}body.nopdf::before{content:"Tisk je v demo verzi vypnutý.";display:block;font:20px Figtree,sans-serif;padding:40px}}
 
 .smat{display:grid;gap:6px;margin-bottom:8px}.smt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 10px}.smt[open]{padding-bottom:10px}
 .smt summary{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:42px;font-size:15px;list-style:none}.smt summary::-webkit-details-marker{display:none}
@@ -1090,6 +1103,24 @@ const sc=s=>{const i=A.findIndex(a=>s.o.includes(a));return i<0?'#1D5C5A':AC[i]}
 const chapDil=c=>(D.find(d=>d.ch.includes(c))||D[0]).id;
 let READ=ls('ed-read',[]);let FS=1;try{localStorage.removeItem('ed-fs')}catch(e){}const fsCtl=()=>'';
 /* ---------- přihlášení učitelů (Google) a synchronizace uložených a přečtených ---------- */
+/* ===== Demo verze: PDF jen k prohlédnutí (obrázky stránek z materialy/nahled/, tools/nahledy.py), bez stažení a tisku ===== */
+let PDFOK=ls('ed-pdf',true)!==false,NAHL=null;
+const DEMO_NOTE='V demo verzi si listy a teorie prohlédnete přímo v aplikaci. Stažení a tisk jsou jen pro přihlášené učitele.';
+const PVI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const setPdf=v=>{if(v===PDFOK)return;PDFOK=v;lss('ed-pdf',v);document.body.classList.toggle('nopdf',!v);draw()};
+async function pView(u,t){
+ if(!NAHL){try{const r=await fetch('content/nahledy.json');NAHL=r.ok?await r.json():{}}catch(e){NAHL={}}}
+ const n=NAHL[u];if(!n){toast('Náhled se nepodařilo načíst. Zkontrolujte připojení.');return}
+ const base='materialy/nahled/'+u.replace(/^materialy\//,'').replace(/\.pdf$/i,'')+'/';
+ const o=document.createElement('div');o.className='pv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t);
+ o.innerHTML=`<div class="pvh"><div><b>${esc(t)}</b><small>${n} ${strN(n)} · jen k prohlédnutí v demo verzi</small></div><button class="pvx" aria-label="Zavřít">×</button></div><div class="pvb">${Array.from({length:n},(_,i)=>`<img src="${base}${i+1}.webp" alt="Strana ${i+1} z ${n}" loading="${i<2?'eager':'lazy'}" draggable="false" width="1100" height="1556">`).join('')}</div>`;
+ const close=()=>{o.remove();document.removeEventListener('keydown',k);document.documentElement.classList.remove('pvon')};
+ const k=e=>{if(e.key==='Escape')close()};
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.pvx'))close()});
+ o.addEventListener('contextmenu',e=>e.preventDefault());o.addEventListener('dragstart',e=>e.preventDefault());
+ document.addEventListener('keydown',k);document.documentElement.classList.add('pvon');document.body.append(o);o.querySelector('.pvx').focus()}
+document.addEventListener('keydown',e=>{if(!PDFOK&&(e.ctrlKey||e.metaKey)&&/^[ps]$/i.test(e.key)){e.preventDefault();toast('Tisk a ukládání jsou v demo verzi vypnuté.')}});
+document.body.classList.toggle('nopdf',!PDFOK);
 let USER=ls('ed-user',null),PROV=ls('ed-prov',[]),ACM=false,AUTH=location.protocol.startsWith('http'),SYT=0;
 const lsDel=(...k)=>{try{k.forEach(x=>localStorage.removeItem(x))}catch(e){}};
 const dirty=()=>{try{return !!localStorage.getItem('ed-dirty')}catch(e){return false}};
@@ -1105,7 +1136,7 @@ const authInit=async()=>{
  if(out){USER=null;clearMine();draw();toast('Byli jste odhlášeni.')}
  let r;try{r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'})}catch(e){return}
  if(r.status===404||!(r.headers.get('content-type')||'').includes('json')){PROV=[];lss('ed-prov',[]);draw();return}
- const me=await r.json();PROV=me.providers||[];lss('ed-prov',PROV);
+ const me=await r.json();PROV=me.providers||[];lss('ed-prov',PROV);setPdf(me.pdf!==false);
  if(!r.ok){if(USER)authLost();else draw();return}
  const u=me.user;let d;
  try{const x=await fetch('/api/data',{credentials:'same-origin',cache:'no-store'});if(!x.ok)return;d=await x.json()}catch(e){return}
@@ -1148,18 +1179,18 @@ const dbList=()=>G.map(g=>`<div class="ghd" style="--g:${GC[g.id]||'#1D5C5A'}"><
 let MAT=null;
 const strN=n=>n===1?'strana':n>1&&n<5?'strany':'stran';
 const matCnt=g=>g.topics.reduce((a,t)=>a+t.pl.length,0),matTh=g=>g.topics.filter(t=>t.th).length;
-const matA=(u,ic,b,s,fn)=>`<div class="dl mat"><a class="mopen" href="${esc(u)}" target="_blank" rel="noopener"><span class="ic${ic==='T'?' th':''}">${ic}</span><div><b>${esc(b)}</b><span>${s}</span></div></a><a class="mdl" href="${esc(u)}" download="${esc(fn||u.split('/').pop())}" aria-label="Stáhnout: ${esc(b)}" title="Stáhnout PDF">${svg('dl')}</a></div>`;
+const matA=(u,ic,b,s,fn)=>!PDFOK?`<div class="dl mat"><button class="mopen" data-a="pview" data-id="${esc(u)}" data-t="${esc(b)}"><span class="ic${ic==='T'?' th':''}">${ic}</span><div><b>${esc(b)}</b><span>${s}</span></div></button><span class="mdl mview" aria-hidden="true">${PVI}</span></div>`:`<div class="dl mat"><a class="mopen" href="${esc(u)}" target="_blank" rel="noopener"><span class="ic${ic==='T'?' th':''}">${ic}</span><div><b>${esc(b)}</b><span>${s}</span></div></a><a class="mdl" href="${esc(u)}" download="${esc(fn||u.split('/').pop())}" aria-label="Stáhnout: ${esc(b)}" title="Stáhnout PDF">${svg('dl')}</a></div>`;
 const mkFiles=()=>{const ks=Object.keys(MK);if(!ks.length)return '';const nn=k=>+String((MK[k].c||k)).replace(/\D/g,'');const by={};ks.forEach(k=>(by[MK[k].area]=by[MK[k].area]||[]).push(k));
- return `<div class="lbl" id="mkfiles">Metodické karty k tisku · ${ks.length} karet</div><p class="mnote">Kartu otevřete kliknutím. Tlačítkem „Tisk / PDF“ ji vytisknete nebo uložíte jako PDF.</p><div class="mtgrid">${Object.keys(by).sort((a,b)=>A.indexOf(a)-A.indexOf(b)).map(a=>`<div class="mtc"><h4>${esc(a)}</h4><div class="mchips">${by[a].sort((x,y)=>nn(x)-nn(y)).map(k=>`<button class="mchip" data-a="mk" data-id="${k}" title="${esc((MK[k].c||k)+' '+MK[k].n)}"><b>${esc(MK[k].c||k)}</b>${esc(MK[k].n)}</button>`).join('')}</div></div>`).join('')}</div>`};
+ return `<div class="lbl" id="mkfiles">Metodické karty k tisku · ${ks.length} karet</div><p class="mnote">${PDFOK?'Kartu otevřete kliknutím. Tlačítkem „Tisk / PDF“ ji vytisknete nebo uložíte jako PDF.':'Kartu otevřete kliknutím. Tisk a ukládání do PDF jsou v demo verzi vypnuté.'}</p><div class="mtgrid">${Object.keys(by).sort((a,b)=>A.indexOf(a)-A.indexOf(b)).map(a=>`<div class="mtc"><h4>${esc(a)}</h4><div class="mchips">${by[a].sort((x,y)=>nn(x)-nn(y)).map(k=>`<button class="mchip" data-a="mk" data-id="${k}" title="${esc((MK[k].c||k)+' '+MK[k].n)}"><b>${esc(MK[k].c||k)}</b>${esc(MK[k].n)}</button>`).join('')}</div></div>`).join('')}</div>`};
 const SICO={"P.1": "<path d=\"M10 14q11-5 22 1v36q-11-6-22-1z\"/><path d=\"M32 15q11-6 22-1v36q-11-5-22 1z\"/><path class=\"g\" d=\"M38 24h10M38 31h10M38 38h7\"/><path d=\"M15 24h10M15 31h10\"/>", "P.2": "<path d=\"M12 52h40M14 46h36M18 22v24M28 22v24M36 22v24M46 22v24M12 22h40L32 10z\"/><path class=\"g\" d=\"M30 16h4\"/>", "P.3": "<path d=\"M18 12v14M11 19h14M40 19h14M12 42l12 12M24 42L12 54\"/><path class=\"g\" d=\"M40 44h14M40 52h14\"/><circle class=\"g\" cx=\"47\" cy=\"12\" r=\"0.6\"/>", "P.4": "<path d=\"M14 50C14 26 30 12 52 12c0 24-14 38-38 38z\"/><path class=\"g\" d=\"M14 50L40 24M26 38h10M32 32v-9\"/>", "P.5": "<path d=\"M26 10h12M28 10v16L14 50q-2 4 3 4h30q5 0 3-4L36 26V10\"/><path class=\"g\" d=\"M19 42h26\"/><circle class=\"g\" cx=\"30\" cy=\"47\" r=\"1.5\"/><circle class=\"g\" cx=\"37\" cy=\"45\" r=\"1\"/>", "P.6": "<ellipse cx=\"32\" cy=\"32\" rx=\"22\" ry=\"8\"/><ellipse cx=\"32\" cy=\"32\" rx=\"22\" ry=\"8\" transform=\"rotate(60 32 32)\"/><ellipse cx=\"32\" cy=\"32\" rx=\"22\" ry=\"8\" transform=\"rotate(120 32 32)\"/><circle class=\"g\" cx=\"32\" cy=\"32\" r=\"3\"/>", "P.7": "<rect x=\"12\" y=\"14\" width=\"40\" height=\"27\" rx=\"3\"/><path d=\"M6 48h52l-4 5H10z\"/><path class=\"g\" d=\"M22 24l-4 4 4 4M42 24l4 4-4 4M34 22l-4 12\"/>", "P.8": "<circle cx=\"32\" cy=\"30\" r=\"18\"/><path d=\"M14 30h36M32 12q-9 18 0 36M32 12q9 18 0 36\"/><path class=\"g\" d=\"M32 48v6M22 56h20\"/>", "P.9": "<path d=\"M24 46V14l26-5v30\"/><path class=\"g\" d=\"M24 20l26-5\"/><ellipse cx=\"18\" cy=\"46\" rx=\"6\" ry=\"4.5\"/><ellipse cx=\"44\" cy=\"39\" rx=\"6\" ry=\"4.5\"/>", "P.10": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><path d=\"M32 12v40M12 32h40\"/><path class=\"g\" d=\"M18 18q10 14 0 28M46 18q-10 14 0 28\"/>", "P.11": "<circle cx=\"20\" cy=\"22\" r=\"6\"/><circle cx=\"44\" cy=\"22\" r=\"6\"/><path d=\"M8 50q2-14 12-14t12 14M32 50q2-14 12-14t12 14\"/><circle class=\"g\" cx=\"32\" cy=\"14\" r=\"4\"/>", "P.12": "<path d=\"M32 10c-14 0-24 10-24 22s10 22 20 22c4 0 4-4 2-7s0-7 4-7h8c8 0 14-5 14-12C56 18 46 10 32 10z\"/><circle class=\"g\" cx=\"20\" cy=\"30\" r=\"3\"/><circle class=\"g\" cx=\"28\" cy=\"20\" r=\"3\"/><circle cx=\"40\" cy=\"20\" r=\"3\"/><circle cx=\"47\" cy=\"30\" r=\"3\"/>", "P.13": "<circle cx=\"24\" cy=\"38\" r=\"8\"/><path d=\"M24 24v4M24 48v4M10 38h4M34 38h4M14 28l3 3M31 45l3 3M14 48l3-3M31 31l3-3\"/><path class=\"g\" d=\"M38 26L52 12M48 10l6 6M36 28l-4-4 4-4 4 4\"/>", "P.14": "<path d=\"M8 14h28v18H20l-7 6v-6H8z\"/><path class=\"g\" d=\"M30 36h26v16h-5v6l-7-6H30z\"/><path d=\"M15 21h14M15 26h9\"/>", "P.15": "<circle cx=\"32\" cy=\"32\" r=\"7\"/><circle class=\"g\" cx=\"32\" cy=\"32\" r=\"2\"/><circle cx=\"32\" cy=\"10\" r=\"3\"/><circle cx=\"32\" cy=\"54\" r=\"3\"/><circle cx=\"10\" cy=\"32\" r=\"3\"/><circle cx=\"54\" cy=\"32\" r=\"3\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"3\"/><circle cx=\"47.5\" cy=\"47.5\" r=\"3\"/><circle cx=\"16.5\" cy=\"47.5\" r=\"3\"/><circle cx=\"47.5\" cy=\"16.5\" r=\"3\"/>", "P.16": "<rect x=\"24\" y=\"28\" width=\"16\" height=\"26\" rx=\"2\"/><path d=\"M32 28v-5\"/><path class=\"g\" d=\"M32 22c-5-5-1-10 0-13 1 3 5 8 0 13z\"/><path d=\"M14 54h36\"/>", "P.17": "<path d=\"M32 10v42M20 52h24M14 18h36\"/><path class=\"g\" d=\"M14 18L7 34q7 5 14 0zM50 18l-7 16q7 5 14 0z\"/><circle cx=\"32\" cy=\"12\" r=\"2.5\"/>"};
 const sArt=id=>SICO[id]?`<u class="sart" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SICO[id]}</svg></u>`:'';
-const chip=(u,ic,b,ttl,th)=>`<a class="mchip${th?' th':''}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(ttl)}"><b>${ic}</b>${esc(b)}</a>`;
+const chip=(u,ic,b,ttl,th)=>!PDFOK?`<button class="mchip${th?' th':''}" data-a="pview" data-id="${esc(u)}" data-t="${esc(ttl.split(' · ')[0])}" title="${esc(ttl)}"><b>${ic}</b>${esc(b)}</button>`:`<a class="mchip${th?' th':''}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(ttl)}"><b>${ic}</b>${esc(b)}</a>`;
 const pad=n=>String(n).padStart(2,'0');
 const matCards=g=>`<div class="mtgrid">${g.topics.map(t=>`<div class="mtopic mtc" id="mt-${g.g}-${t.m}"><h4><i>${t.m}</i>${esc(t.t)}</h4><div class="mchips">${t.th?chip(t.th.u,'T','Teorie pro učitele','Teorie pro učitele: '+t.th.n+' · '+t.th.p+' '+strN(t.th.p)+' · '+t.th.s,1):''}${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Pracovní list '+pad(p.c)+' · '+p.p+' '+strN(p.p)+' · '+p.s)).join('')}</div>${t.pl.length?'':'<p class="mnote">K tomuto tématu zatím nejsou české pracovní listy.</p>'}</div>`).join('')}</div>`;
 function allPdf(){if(!MAT)return [top('Seznam všech listů a teorií','Ke stažení'),'<p class="empty">Načítám materiály…</p>'];
  const L=MAT.grades.reduce((a,g)=>a+matCnt(g),0),T=MAT.grades.reduce((a,g)=>a+matTh(g),0);
- PX.lead=`${L} pracovních listů a ${T} teorií pro učitele, 3.–9. ročník. Kliknutím se soubor otevře.`;
- return [top('Seznam všech listů a teorií','Ke stažení'),`<div class="page"><div class="mhead"><div><b>Všechny ročníky</b><span>${MAT.grades.map(g=>`<a href="#ap-${g.g}" class="aplink">${g.g}.</a>`).join(' ')}</span></div><a class="pact pri" href="${esc(MAT.catalog)}" download="EDU_DECH_Katalog_PDF.pdf">${svg('dl')}Katalog jako PDF</a></div>${MAT.grades.map(g=>`<div class="lbl aphead" id="ap-${g.g}">${g.g}. ročník · ${matCnt(g)} listů${matTh(g)?' · '+matTh(g)+' '+(matTh(g)<5?'teorie':'teorií'):' · teorie zatím nejsou'}</div>${matCards(g)}`).join('')}</div>`]}
+ PX.lead=`${L} pracovních listů a ${T} teorií pro učitele, 3.–9. ročník. ${PDFOK?'Kliknutím se soubor otevře.':DEMO_NOTE}`;
+ return [top('Seznam všech listů a teorií','Ke stažení'),`<div class="page"><div class="mhead"><div><b>Všechny ročníky</b><span>${MAT.grades.map(g=>`<a href="#ap-${g.g}" class="aplink">${g.g}.</a>`).join(' ')}</span></div>${PDFOK?`<a class="pact pri" href="${esc(MAT.catalog)}" download="EDU_DECH_Katalog_PDF.pdf">${svg('dl')}Katalog jako PDF</a>`:`<button class="pact pri" data-a="pview" data-id="${esc(MAT.catalog)}" data-t="Katalog všech PDF">${PVI}Prohlédnout katalog</button>`}</div>${MAT.grades.map(g=>`<div class="lbl aphead" id="ap-${g.g}">${g.g}. ročník · ${matCnt(g)} listů${matTh(g)?' · '+matTh(g)+' '+(matTh(g)<5?'teorie':'teorií'):' · teorie zatím nejsou'}</div>${matCards(g)}`).join('')}</div>`]}
 function matView(){
  if(!MAT)return `<div class="lbl">Pracovní listy a teorie · 3.–9. ročník</div><p class="empty">Načítám materiály…</p>`;
  const gs=MAT.grades,cur=gs.find(x=>x.g===st.mg)||gs[0],n=matCnt(cur),th=matTh(cur);
@@ -1167,7 +1198,7 @@ function matView(){
  const topics=matCards(cur);
  const ar=MAT.archive&&MAT.archive.g===cur.g?`<details class="march"><summary>${esc(MAT.archive.title)} · ${MAT.archive.topics.reduce((a,t)=>a+t.pl.length,0)} původních listů</summary><p class="mnote">${esc(MAT.archive.note)}</p><div class="mtgrid">${MAT.archive.topics.map(t=>`<div class="mtc"><h4><i>${t.m}</i>${esc(t.t)}</h4><div class="mchips">${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Archivní list '+pad(p.c)+' · '+p.s)).join('')}</div></div>`).join('')}</div></details>`:'';
  return `<div class="lbl">Pracovní listy a teorie · 3.–9. ročník</div>${tiles}
-  <div class="mhead"><div><b>${cur.g}. ročník</b><span>${n} pracovních listů${th?' · '+th+' '+(th<5?'teorie':'teorií')+' pro učitele':''} · ${cur.topics.length} témat</span></div><button class="pact pri" data-a="mzip" data-id="${cur.g}">${svg('dl')}Stáhnout celý ročník (ZIP)</button></div>
+  <div class="mhead"><div><b>${cur.g}. ročník</b><span>${n} pracovních listů${th?' · '+th+' '+(th<5?'teorie':'teorií')+' pro učitele':''} · ${cur.topics.length} témat</span></div>${PDFOK?`<button class="pact pri" data-a="mzip" data-id="${cur.g}">${svg('dl')}Stáhnout celý ročník (ZIP)</button>`:''}</div>${PDFOK?'':`<p class="mnote pvnote">${DEMO_NOTE}</p>`}
   ${cur.note?`<p class="mnote">${esc(cur.note)}</p>`:''}${topics}${ar}`;
 }
 // ZIP bez komprese (PDF se už nekomprimují), sestavený v prohlížeči
@@ -1181,7 +1212,7 @@ function mkZip(files){const en=new TextEncoder(),parts=[],cen=[];let off=0,cs=0;
  const e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,cs,true);v.setUint32(16,off,true);
  return new Blob([...parts,...cen,e],{type:'application/zip'})}
 let MZB=false;
-async function matZip(g){if(MZB||!MAT)return;const gr=MAT.grades.find(x=>x.g===g);if(!gr)return;MZB=true;
+async function matZip(g){if(MZB||!MAT||!PDFOK)return;const gr=MAT.grades.find(x=>x.g===g);if(!gr)return;MZB=true;
  const it=[];gr.topics.forEach(t=>{if(t.th)it.push(t.th.u);t.pl.forEach(p=>it.push(p.u))});
  const files=[];try{for(let i=0;i<it.length;i++){toast(`Připravuji ZIP: ${i+1} z ${it.length} PDF`);const r=await fetch(it[i]);if(!r.ok)throw new Error(it[i]);files.push({name:`${g}_rocnik/${it[i].split('/').pop()}`,bytes:new Uint8Array(await r.arrayBuffer())})}
   const a=document.createElement('a');a.href=URL.createObjectURL(mkZip(files));a.download=`EDU_DECH_CZ_${g}_rocnik.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast(`ZIP je hotový: ${files.length} PDF`)}
@@ -1424,7 +1455,7 @@ if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=s
   if(PX.chips)(h.querySelector('.plead')||hh).insertAdjacentHTML('afterend',`<div class="pchips">${PX.chips}</div>`);
   const f=PX.fav;let ac='';if(PX.cls)ac+=`<button class="pact pri" data-a="cls" data-id="${PX.cls}">${svg('full')}Ve třídě</button>`;
   if(f)ac+=`<button class="pact" data-a="fav" data-v="${f[0]}" data-id="${f[1]}" data-t="${esc(f[2])}" data-s="${esc(f[3])}" aria-pressed="${isFav(f[0],f[1])}">${svg('star')}${isFav(f[0],f[1])?'Uloženo':'Uložit'}</button>`;
-  if(f)ac+=`<button class="pact prt" data-a="print" data-id="p">${svg('prt')}Tisk / PDF</button>`;
+ if(f&&PDFOK)ac+=`<button class="pact prt" data-a="print" data-id="p">${svg('prt')}Tisk / PDF</button>`;
   if(ac)h.insertAdjacentHTML('beforeend',`<div class="pacts">${ac}</div>`);
   if(host===sc){const pg=document.createElement('div');pg.className='page';pg.append(...sc.childNodes);sc.append(pg)}}
  if(['ex','mk'].includes(st.v))document.querySelectorAll('#scr .rmain .doc').forEach(facts);
@@ -1451,7 +1482,8 @@ $('app').addEventListener('click',ev=>{
  else if(a==='ex')go('ex',{id});
  else if(a==='mk')go('mk',{id});
  else if(a==='aintro')go('aintro',{id});
- else if(a==='print')window.print();
+ else if(a==='print'){if(PDFOK)window.print()}
+ else if(a==='pview')pView(id,b.dataset.t||'');
  else if(a==='mkx'){st.id=id;draw();$('scr').scrollTop=0}
  else if(a==='chap')go('chap',{id});
  else if(a==='dil')go('dil',{id});

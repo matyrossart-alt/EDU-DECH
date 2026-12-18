@@ -77,6 +77,7 @@ export default {
       if (p === '/api/me') return await me(req, env);
       if (p === '/api/data') return await data(req, env);
       if (p === '/api/pruvodce') return await guide(req, env);
+      if (/^\/materialy\/.+\.(pdf|zip)$/i.test(p) && !(await pdfOk(req, env))) return pdfZamceno();
     } catch (e) {
       console.error(e);
       if (p.startsWith('/auth/')) return page('Přihlášení se nepovedlo', 'Něco se pokazilo. Zkuste to prosím znovu.', url);
@@ -89,6 +90,19 @@ export default {
     return r;
   },
 };
+
+/* ---------- PDF jen pro přihlášené učitele, dokud běží demo verze ---------- */
+// Hosté demo verze vidí pracovní listy a teorie jen jako obrázky stránek (materialy/nahled/…, tools/nahledy.py).
+// Soubory PDF a ZIP jim Worker nevydá. Po zrušení NAHLED_HESLO (ostrý provoz) platí dosavadní stav: PDF pro všechny.
+async function pdfOk(req, env) {
+  if (!env.NAHLED_HESLO) return true;
+  const u = await session(req, env);
+  return !!u && !String(u.id).startsWith('demo:');
+}
+function pdfZamceno() {
+  return new Response('V demo verzi si materiály můžete prohlédnout přímo v aplikaci. Stažení PDF je jen pro přihlášené učitele.', {
+    status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+}
 
 /* ---------- zámek pro náhled (NAHLED_HESLO) ---------- */
 // Dokud je heslo vyplněné, každá stránka i soubor vyžaduje cookie ed_nahled. Bez ní se ukáže jen přihlašovací stránka.
@@ -250,8 +264,9 @@ function logout(req, url) {
 
 async function me(req, env) {
   const u = await session(req, env);
-  if (!u) return json({ user: null, providers: enabled(env) }, 401);
-  return json({ providers: enabled(env), user: { id: u.id, name: u.n, email: u.e, picture: u.p } });
+  const pdf = await pdfOk(req, env);
+  if (!u) return json({ user: null, providers: enabled(env), pdf }, 401);
+  return json({ providers: enabled(env), pdf, user: { id: u.id, name: u.n, email: u.e, picture: u.p } });
 }
 
 async function data(req, env) {
