@@ -108,7 +108,14 @@ async function nahled(req, env, url) {
     const f = await req.formData().catch(() => null);
     const pw = String((f && f.get('heslo')) || '').trim();
     if (pw && pw === env.NAHLED_HESLO.trim()) {
-      return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': cookie('ed_nahled', tok, NAHLED_DAYS * 86400, '/'), 'Cache-Control': 'no-store' } });
+      const h = new Headers({ Location: '/', 'Cache-Control': 'no-store' });
+      h.append('Set-Cookie', cookie('ed_nahled', tok, NAHLED_DAYS * 86400, '/'));
+      // Host demo verze dostane vlastní účet „Demo verze“, aby měl i Průvodce a ukládání. Přihlášenému učiteli účet nepřepisujeme.
+      if (!(await session(req, env))) {
+        const demo = { id: 'demo:' + rnd(12), n: 'Demo verze', e: 'Demo verze', p: '', x: Math.floor(Date.now() / 1000) + NAHLED_DAYS * 86400 };
+        h.append('Set-Cookie', cookie('ed_sess', await sign(env, demo), NAHLED_DAYS * 86400, '/'));
+      }
+      return new Response(null, { status: 303, headers: h });
     }
     await new Promise(r => setTimeout(r, 800));
     return nahledPage(true);
@@ -120,7 +127,7 @@ async function nahled(req, env, url) {
 }
 function nahledPage(chyba) {
   return new Response(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>EDU DECH – náhled</title>
+<meta name="robots" content="noindex,nofollow"><title>EDU DECH – demo verze</title>
 <link rel="icon" href="/icons/v2/favicon-48.png" sizes="48x48" type="image/png"><meta name="theme-color" content="#1D5C5A">
 <style>
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format('woff2')}
@@ -144,12 +151,12 @@ small{display:block;margin-top:20px;color:#5f6f6d;font-size:13px}
 </style></head><body><main>
 <img src="/icons/v2/icon-192.png" alt="">
 <div class="logo">EDU <b>DECH</b></div>
-<h1>Náhled metodiky</h1>
-<p>Metodika je zatím v přípravě. Pro náhled zadejte heslo, které jste dostali.</p>
+<h1>Demo verze metodiky</h1>
+<p>Metodika je zatím v přípravě. Pro vstup do demo verze zadejte heslo, které jste dostali. Uvnitř máte celou metodiku i Průvodce.</p>
 ${chyba ? '<div class="err" role="alert">Heslo nesedí. Zkuste to prosím znovu.</div>' : ''}
 <form method="post" action="/nahled"><label for="h">Heslo</label>
 <input id="h" name="heslo" type="password" autocomplete="current-password" required autofocus>
-<button type="submit">Otevřít metodiku</button></form>
+<button type="submit">Vstoupit do demo verze</button></form>
 <small>Prosíme, heslo ani obsah dál nesdílejte.</small>
 </main></body></html>`, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 }
@@ -308,6 +315,7 @@ async function session(req, env) {
   if (!ok) return null;
   const u = JSON.parse(b64dec(body));
   if (!u.x || u.x < Date.now() / 1000) return null;
+  if (String(u.id).startsWith('demo:') && !env.NAHLED_HESLO) return null; // po spuštění ostrého provozu demo účty končí
   if (!domainOk(env, u.e)) return null;
   return u;
 }
