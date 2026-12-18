@@ -1260,6 +1260,10 @@ const ucSum=()=>MAT?MAT.grades.map(g=>`<div class="usg" id="usg-${g.g}"><small c
 const smHas=(sid,g,m)=>{const gr=MAT&&MAT.grades.find(x=>x.g===g),t=gr&&gr.topics.find(x=>x.m===m);return !!(t&&(t.s||[]).includes(sid))};
 const smRow=(g,t,lab)=>`<details class="smt"><summary><i>${lab}</i><span><b>${esc(t.t)}</b><small>${g.g}. ročník · ${[t.th?'teorie':'',t.pl.length?t.pl.length+' '+(t.pl.length<5?'pracovní listy':'pracovních listů'):''].filter(Boolean).join(' + ')||'zatím bez materiálů'}</small></span></summary>${t.th?matA(t.th.u,'T','Teorie pro učitele: '+t.th.n,`Teorie · ${t.th.p} ${strN(t.th.p)} · ${esc(t.th.s)}`):''}${t.pl.map(p=>matA(p.u,String(p.c).padStart(2,'0'),p.n,`Pracovní list ${String(p.c).padStart(2,'0')} · ${p.p} ${strN(p.p)} · ${esc(p.s)}`,p.f)).join('')}</details>`;
 const subjTopics=(sid,gs)=>{const r=[];MAT.grades.forEach(g=>{if(gs&&!gs.includes(g.g))return;g.topics.forEach(t=>{if(smHas(sid,g.g,t.m))r.push([g,t])})});return r};
+const mkMat=m=>{if(!m.mat||!m.mat.length)return '';if(!MAT)return '';
+ const ts=m.mat.map(x=>{const [g,n]=x.split('-').map(Number),gr=MAT.grades.find(q=>q.g===g),t=gr&&gr.topics.find(q=>q.m===n);return t?{g,t}:null}).filter(Boolean);if(!ts.length)return '';
+ const nL=ts.reduce((a,x)=>a+x.t.pl.length,0),nT=ts.filter(x=>x.t.th).length;
+ return `<details class="smbox" id="mkmat"><summary><i class="ti">${svg('n_tsh')}</i><span><b>Pracovní listy k této kartě</b><small>${nL} ${nL===1?'list':nL<5?'listy':'listů'}${nT?' a '+nT+' '+(nT===1?'teorie':nT<5?'teorie':'teorií'):''} z ${ts.length} ${ts.length===1?'tématu':'témat'} · klikněte pro zobrazení</small></span><em>${ARW}</em></summary><div class="smin"><p class="mnote">${PDFOK?'Hotové listy z části Teorie a pracovní listy, které se k tématu karty hodí. Kliknutím se list otevře.':DEMO_NOTE}</p><div class="mtgrid">${ts.map(({g,t})=>`<div class="mtc"><h4><i title="${g}. ročník">${g}. r.</i>${esc(t.t)}</h4><div class="mchips">${t.th?chip(t.th.u,'T','Teorie pro učitele','Teorie pro učitele: '+t.th.n+' · '+t.th.p+' '+strN(t.th.p)+' · '+t.th.s,1):''}${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Pracovní list '+pad(p.c)+' · '+p.p+' '+strN(p.p)+' · '+p.s)).join('')}</div></div>`).join('')}</div></div></details>`};
 const subjMat=()=>{if(!MAT)return '';const sid=st.id,lb=`<div class="lbl">Teorie a pracovní listy${st.gr?' · '+st.gr+'. ročník':''}</div>`;
  const mine=subjTopics(sid,st.gr?[st.gr]:null),g=st.gr&&MAT.grades.find(x=>x.g===st.gr);
  const rest=g?g.topics.filter(t=>!smHas(sid,g.g,t.m)):[];
@@ -1340,7 +1344,7 @@ const views={
   return [top((m.c||st.id)+' '+m.n,'Díl V · '+m.area)+fsCtl()+star('mk',st.id,(m.c||st.id)+' '+m.n,'Metodická karta · '+m.area),
    `<div class="read"><div class="rmain">
     <div class="chips subjc"><span class="sl">Předměty</span>${m.subj.map(id=>subj(id)?`<button class="chip sjc" data-a="subj" data-id="${id}">${SICO[id]?`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SICO[id]}</svg>`:''}${esc(subj(id).n)}</button>`:'').join('')}</div>
-    <article class="doc">${m.h}</article><div class="pn">${pv?`<button data-a="mkx" data-id="${pv}"><small><i>‹</i> Předchozí</small>${MK[pv].c||pv} ${esc(MK[pv].n)}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="mkx" data-id="${nx}"><small>Další <i>›</i></small>${MK[nx].c||nx} ${esc(MK[nx].n)}</button>`:''}</div></div><aside class="rside"><div class="otp"></div><div class="toc"><small class="ey">${esc(m.area)}</small>${(AV[m.area]?AV[m.area].cards:[]).map(q=>`<button data-a="mkx" data-id="${q}" class="${q===st.id?'cur':''}"><i>${esc((MK[q].c||q).replace(/^K/,''))}</i><span>${esc(MK[q].n)}</span></button>`).join('')}</div></aside></div>`]
+    ${mkMat(m)}<article class="doc">${m.h}</article><div class="pn">${pv?`<button data-a="mkx" data-id="${pv}"><small><i>‹</i> Předchozí</small>${MK[pv].c||pv} ${esc(MK[pv].n)}</button>`:'<span></span>'}${nx?`<button class="nx" data-a="mkx" data-id="${nx}"><small>Další <i>›</i></small>${MK[nx].c||nx} ${esc(MK[nx].n)}</button>`:''}</div></div><aside class="rside"><div class="otp"></div><div class="toc"><small class="ey">${esc(m.area)}</small>${(AV[m.area]?AV[m.area].cards:[]).map(q=>`<button data-a="mkx" data-id="${q}" class="${q===st.id?'cur':''}"><i>${esc((MK[q].c||q).replace(/^K/,''))}</i><span>${esc(MK[q].n)}</span></button>`).join('')}</div></aside></div>`]
  },
  teach(){
   const q=st.q.trim().toLowerCase();
@@ -1620,13 +1624,14 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigato
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
-window.fetch&&fetch('content/materialy-cz.json').then(r=>r.ok?r.json():null).then(j=>{if(j){MAT=j;if(['files','ucl','subj'].includes(st.v))draw()}}).catch(()=>{});
+window.fetch&&fetch('content/materialy-cz.json').then(r=>r.ok?r.json():null).then(j=>{if(j){MAT=j;if(['files','ucl','subj','mk'].includes(st.v))draw()}}).catch(()=>{});
 window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
 $('app').style.setProperty('--fs',FS);applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:9,d:'2026-12-18',k:'n',t:'Člověk a jeho svět: úvod a karty K76–K81',x:'Nová vzdělávací oblast pro 1. stupeň se šesti metodickými kartami. U karet jsou i pracovní listy, které se k tématu hodí.',a:'area',id:'3'},
  {n:7,d:'2026-12-18',k:'n',t:'Zvoneček s novinkami',x:'Aplikace se stále vyvíjí. Tady se vždy dozvíte, co přibylo, co se změnilo a co jsme odebrali.'},
  {n:6,d:'2026-12-18',k:'u',t:'Teorie a pracovní listy',x:'V demo verzi si listy můžete prohlédnout přímo v aplikaci.',a:'tab',id:'ucl'},
  {n:5,d:'2026-12-18',k:'u',t:'Cvičení s odborným vedením',x:'Mají červený štítek, ať je hned vidět, kde je potřeba opatrnost.',a:'tab',id:'db'},
@@ -1651,7 +1656,7 @@ function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove())
  p.innerHTML=`<div class="zh"><div class="zhr"><h2>${ZIC}Novinky</h2><button class="zx" type="button" aria-label="Zavřít">×</button></div><p>Aplikace se stále vyvíjí. Tady vždy uvidíte, co přibylo, co se změnilo a co jsme odebrali.</p></div><div class="zlist">${h}</div>${NEWS.some(x=>x.n>ZWAS)?'<div class="zfoot">Zlatě podbarvené = nové od vaší poslední návštěvy.</div>':''}`;
  p.querySelector('.zx').onclick=()=>zOpen(false);
  p.addEventListener('click',e=>{const i=e.target.closest('[data-za]');if(!i)return;const a=i.dataset.za,id=i.dataset.zid;zOpen(false);
-  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
+  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
  document.body.append(dm,p);p.querySelector('.zx').focus()}
 function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
 document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
