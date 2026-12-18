@@ -259,6 +259,15 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .doc p.ph strong{color:inherit}
 .doc strong.kt{font-weight:700}
 .web .scr>.doc{max-width:70ch}
+/* video ke cvičení */
+.exvid{margin:0 auto 22px;max-width:70ch;background:var(--soft);border-radius:16px;padding:10px}
+.exvid video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1D5C5A}
+.exvid figcaption{display:flex;align-items:center;gap:8px;padding:8px 4px 2px;font-size:14px;color:var(--mut);font-weight:600}
+.exvid figcaption svg{flex:none;color:#C99A3B}
+.vtabs{display:flex;gap:6px;margin:0 0 10px}
+.vtabs button{flex:1;border:1.5px solid #BFE0DA;background:transparent;color:var(--head);border-radius:999px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.vtabs button[aria-selected="true"]{background:#1D5C5A;border-color:#1D5C5A;color:#fff}
+@media print{.exvid{display:none}}
 
 .scr .row{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:16px;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid color-mix(in srgb,var(--c,var(--deep)) 22%,var(--line));border-radius:18px;padding:16px 16px 16px 18px;margin:0 0 12px;box-shadow:0 1px 2px #0000000d,0 6px 18px -12px color-mix(in srgb,var(--c,var(--deep)) 60%,transparent);transition:transform .18s,box-shadow .18s,border-color .18s}
 .scr .row:hover,.scr .row:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c,var(--deep)) 60%,var(--line));box-shadow:0 2px 4px #0000000f,0 14px 28px -14px color-mix(in srgb,var(--c,var(--deep)) 80%,transparent)}
@@ -1397,7 +1406,7 @@ const views={
   if(!READ.includes('ex:'+st.id)){READ.push('ex:'+st.id);lss('ed-read',READ)}
   {const gr=G.find(g=>g.id===e.g)||{};PX.lead=e.sub?esc(e.sub.split(' · Kategorie')[0]):'';PX.chips=`<span class="pchip g">${esc(e.g)} · ${esc(gr.n||'')}</span>${e.b==='c'?`<span class="pchip warn">${OVI}Odborné vedení</span>`:'<span class="pchip">Bez odborného vedení</span>'}`;if(e.b!=='c'&&typeof openClass==='function'&&e.p.length)PX.cls=st.id}
   return [top(st.id+' '+e.n,'Díl III · Databáze cvičení · '+(G.find(g=>g.id===e.g)||{}).n)+star('ex',st.id,e.n,'Cvičení '+st.id),
-   `${e.b==='c'?`<div class="ovban" role="note">${OVI}<div><b>Vyžaduje odborné vedení</b><p>Aktivitu vede jen pedagog s příslušným odborným vzděláním v metodice <strong class="brand">EDU DECH</strong> nebo s odpovídající odbornou kvalifikací či instruktorskou certifikací v oblasti funkčního dýchání. Samotné přečtení karty nestačí.</p><button class="ovgo" type="button">Podmínky v této kartě ↓</button></div></div>`:''}<div class="doc">${e.h}</div>
+   `${e.b==='c'?`<div class="ovban" role="note">${OVI}<div><b>Vyžaduje odborné vedení</b><p>Aktivitu vede jen pedagog s příslušným odborným vzděláním v metodice <strong class="brand">EDU DECH</strong> nebo s odpovídající odbornou kvalifikací či instruktorskou certifikací v oblasti funkčního dýchání. Samotné přečtení karty nestačí.</p><button class="ovgo" type="button">Podmínky v této kartě ↓</button></div></div>`:''}${exVid(st.id)}<div class="doc">${e.h}</div>
     <div class="lbl">Použito v tématech</div>${T.filter(t=>t.stav==='HOTOVO'&&(t.e||[]).includes(st.id)).map(t=>row('topic',t.id,t.n,subj(t.pr).n)).join('')||'<p class="note">Zatím v žádném tématu.</p>'}`]
  },
 
@@ -1541,6 +1550,7 @@ $('app').addEventListener('click',ev=>{
  else if(a==='toc'){$('app').classList.toggle('tocopen')}
  else if(a==='th'||a==='thm'){theme=a==='th'?id:(dark()?'light':'dark');try{localStorage.setItem('ed-theme',theme)}catch(e){}applyTheme();draw()}
  else if(a==='ttab'){st.tab=id;draw()}
+ else if(a==='vtab')vTab(b);
  
  else if(a==='mg'){st.mg=+id;st.ut=0;draw();const r=document.querySelector('#scr .uread .rside'),x=r&&r.querySelector('#usg-'+id);if(x&&r.offsetParent)r.scrollTop=x.offsetTop-8}
  else if(a==='um'){st.um=id;draw()}
@@ -1623,6 +1633,14 @@ mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode
 if('serviceWorker' in navigator&&location.protocol!=='file:'){let had=!!navigator.serviceWorker.controller,re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!re){re=true;location.reload()}})}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
+// Videa ke cvičením (soubory ve složce video/). Více verzí = přepínač nad videem.
+const VID={
+ R5:[{t:'1. stupeň',src:'video/R5-dechove-schudky-1-stupen.mp4',poster:'video/R5-dechove-schudky-1-stupen.jpg',len:'2:45'},
+     {t:'2. stupeň',src:'video/R5-dechove-schudky-2-stupen.mp4',poster:'video/R5-dechove-schudky-2-stupen.jpg',len:'2:47'}]};
+function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage===2?1:0,v=L[k];
+ const tabs=L.length>1?`<div class="vtabs" role="tablist" aria-label="Verze videa">${L.map((x,i)=>`<button role="tab" data-a="vtab" data-id="${i}" aria-selected="${i===k}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ return `<figure class="exvid" data-ex="${esc(id)}">${tabs}<video controls playsinline preload="none" poster="${v.poster}" src="${v.src}" aria-label="Video ke cvičení ${esc(id)}"></video><figcaption><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>Video ke cvičení${L.length>1?' · '+esc(v.t):''} · ${v.len} min</span></figcaption></figure>`}
+function vTab(b){const f=b.closest('.exvid'),L=VID[f.dataset.ex],v=L[+b.dataset.id],m=f.querySelector('video');m.pause();m.poster=v.poster;m.src=v.src;f.querySelectorAll('.vtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('figcaption span').textContent=`Video ke cvičení · ${v.t} · ${v.len} min`}
 const loadIII=j=>{G=j.groups||[];REG=j.reg||'';for(const[c,x]of Object.entries(j.cards||{}))E[c]={n:x.n,sub:x.sub,v:x.age,b:x.ov?'c':'a',bl:x.ov?'ODBORNÉ VEDENÍ':'bez odborného vedení',d:x.focus,p:x.steps,h:x.h,g:x.g}};
 window.fetch&&fetch('content/materialy-cz.json').then(r=>r.ok?r.json():null).then(j=>{if(j){MAT=j;if(['files','ucl','subj','mk'].includes(st.v))draw()}}).catch(()=>{});
 window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
@@ -1631,6 +1649,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:10,d:'2026-12-18',k:'n',t:'Video ke cvičení R5 Dechové schůdky',x:'U cvičení je první video, ve dvou verzích: pro 1. a pro 2. stupeň. Přepnete je tlačítkem nad videem.',a:'ex',id:'R5'},
  {n:9,d:'2026-12-18',k:'n',t:'Člověk a jeho svět: úvod a karty K76–K81',x:'Nová vzdělávací oblast pro 1. stupeň se šesti metodickými kartami. U karet jsou i pracovní listy, které se k tématu hodí.',a:'area',id:'3'},
  {n:7,d:'2026-12-18',k:'n',t:'Zvoneček s novinkami',x:'Aplikace se stále vyvíjí. Tady se vždy dozvíte, co přibylo, co se změnilo a co jsme odebrali.'},
  {n:6,d:'2026-12-18',k:'u',t:'Teorie a pracovní listy',x:'V demo verzi si listy můžete prohlédnout přímo v aplikaci.',a:'tab',id:'ucl'},
@@ -1656,7 +1675,7 @@ function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove())
  p.innerHTML=`<div class="zh"><div class="zhr"><h2>${ZIC}Novinky</h2><button class="zx" type="button" aria-label="Zavřít">×</button></div><p>Aplikace se stále vyvíjí. Tady vždy uvidíte, co přibylo, co se změnilo a co jsme odebrali.</p></div><div class="zlist">${h}</div>${NEWS.some(x=>x.n>ZWAS)?'<div class="zfoot">Zlatě podbarvené = nové od vaší poslední návštěvy.</div>':''}`;
  p.querySelector('.zx').onclick=()=>zOpen(false);
  p.addEventListener('click',e=>{const i=e.target.closest('[data-za]');if(!i)return;const a=i.dataset.za,id=i.dataset.zid;zOpen(false);
-  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
+  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='ex')go('ex',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
  document.body.append(dm,p);p.querySelector('.zx').focus()}
 function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
 document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
