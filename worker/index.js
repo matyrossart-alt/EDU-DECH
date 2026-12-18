@@ -73,6 +73,9 @@ export default {
     // Přihlášení autorky Googlem z aplikace pro instruktorů (?zpet=instruktori) projde i bez hesla demo verze a vrátí se zpět.
     const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || ['1', '2'].includes(cookies(req).ed_back) || p === '/auth/predani');
     if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
+    // Stará adresa aplikace pro instruktory přesměruje stránky na vlastní adresu (INSTR_HOST); data (/api/prirucka) jdou dál.
+    if (env.INSTR_HOST && p.startsWith('/instruktori/') && !viaInstr(req, env) && req.method === 'GET' && (req.headers.get('Accept') || '').includes('text/html'))
+      return Response.redirect('https://' + env.INSTR_HOST + p + url.search, 302);
     if (env.NAHLED_HESLO && !instr && !zpet) {
       const g = await nahled(req, env, url);
       if (g) return g;
