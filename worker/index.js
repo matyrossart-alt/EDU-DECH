@@ -1,5 +1,5 @@
 // EDU DECH – přihlášení učitelů a ukládání jejich dat.
-// Statické soubory aplikace obsluhuje Cloudflare (assets); sem chodí jen /auth/* a /api/*.
+// Všechny požadavky jdou nejdřív sem (run_worker_first), kvůli zámku pro náhled; statické soubory pak vrací ASSETS.
 //
 // Nastavení (wrangler.jsonc › vars):
 //   GOOGLE_CLIENT_ID     – veřejné ID OAuth klienta z Google Cloud
@@ -7,6 +7,8 @@
 //   Obě ID nejsou tajná, žádný client secret se nepoužívá. Prázdné ID = ten způsob přihlášení je vypnutý.
 //   ALLOWED_DOMAINS      – např. "skola1.cz,skola2.cz"; prázdné = kdokoli
 // Průvodce metodikou: viz worker/pruvodce.js (tajný ANTHROPIC_API_KEY, CLAUDE_MODEL, PRUVODCE_LIMIT).
+//   NAHLED_HESLO         – heslo pro náhled. Vyplněné = celý web je zamčený, otevře se až po zadání hesla.
+//                          Prázdné = web je volně přístupný (ostrý provoz). Změna hesla odhlásí všechny.
 // Klíč k podpisu přihlášení si Worker vytvoří sám a uloží (nebo ho lze zadat jako secret SESSION_SECRET).
 import { DurableObject } from 'cloudflare:workers';
 import { pruvodce, quota } from './pruvodce.js';
@@ -62,6 +64,10 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
+    if (env.NAHLED_HESLO) {
+      const g = await nahled(req, env, url);
+      if (g) return g;
+    }
     try {
       const m = p.match(/^\/auth\/(google|microsoft)(\/callback|\/finish)?$/);
       if (m && !m[2]) return start(m[1], env, url);
@@ -76,9 +82,84 @@ export default {
       if (p.startsWith('/auth/')) return page('Přihlášení se nepovedlo', 'Něco se pokazilo. Zkuste to prosím znovu.', url);
       return json({ error: 'server' }, 500);
     }
-    return env.ASSETS ? env.ASSETS.fetch(req) : new Response('Not found', { status: 404 });
+    const res = env.ASSETS ? await env.ASSETS.fetch(req) : new Response('Not found', { status: 404 });
+    if (!env.NAHLED_HESLO) return res;
+    const r = new Response(res.body, res);
+    r.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return r;
   },
 };
+
+/* ---------- zámek pro náhled (NAHLED_HESLO) ---------- */
+// Dokud je heslo vyplněné, každá stránka i soubor vyžaduje cookie ed_nahled. Bez ní se ukáže jen přihlašovací stránka.
+// Volně jsou jen písma, ikony a robots.txt, aby přihlašovací stránka vypadala jako aplikace a vyhledávače web nezaindexovaly.
+
+const NAHLED_DAYS = 30;
+async function nahledToken(env) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.NAHLED_HESLO), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64enc(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('edu-dech-nahled'))));
+}
+async function nahled(req, env, url) {
+  const p = url.pathname;
+  if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
+  if (/^\/(fonts|icons)\//.test(p)) return null;
+  const tok = await nahledToken(env);
+  if (p === '/nahled' && req.method === 'POST') {
+    const f = await req.formData().catch(() => null);
+    const pw = String((f && f.get('heslo')) || '').trim();
+    if (pw && pw === env.NAHLED_HESLO.trim()) {
+      const h = new Headers({ Location: '/', 'Cache-Control': 'no-store' });
+      h.append('Set-Cookie', cookie('ed_nahled', tok, NAHLED_DAYS * 86400, '/'));
+      // Host demo verze dostane vlastní účet „Demo verze“, aby měl i Průvodce a ukládání. Přihlášenému učiteli účet nepřepisujeme.
+      if (!(await session(req, env))) {
+        const demo = { id: 'demo:' + rnd(12), n: 'Demo verze', e: 'Demo verze', p: '', x: Math.floor(Date.now() / 1000) + NAHLED_DAYS * 86400 };
+        h.append('Set-Cookie', cookie('ed_sess', await sign(env, demo), NAHLED_DAYS * 86400, '/'));
+      }
+      return new Response(null, { status: 303, headers: h });
+    }
+    await new Promise(r => setTimeout(r, 800));
+    return nahledPage(true);
+  }
+  if (cookies(req).ed_nahled === tok) return null;
+  if (p.startsWith('/api/')) return json({ error: 'nahled' }, 401);
+  if (req.method === 'GET' && (req.headers.get('Accept') || '').includes('text/html')) return nahledPage(false);
+  return new Response('Přístup jen s heslem pro náhled.', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+}
+function nahledPage(chyba) {
+  return new Response(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>EDU DECH – demo verze</title>
+<link rel="icon" href="/icons/v2/favicon-48.png" sizes="48x48" type="image/png"><meta name="theme-color" content="#1D5C5A">
+<style>
+@font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:FigtreeX;font-weight:700;src:url(/fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:FigtreeE;font-weight:400;src:url(/fonts/figtree-latin-ext-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font:17px/1.5 Figtree,FigtreeE,system-ui,sans-serif;color:#2B2B2B;
+background:#F4F9F7 radial-gradient(circle at 15% 10%,#E8F3F0 0,transparent 45%),radial-gradient(circle at 90% 95%,#FBF6EC 0,transparent 45%)}
+main{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:36px 30px 30px;box-shadow:0 10px 40px #1d5c5a1f;text-align:center;border-top:6px solid #2E7D78}
+img{width:72px;height:72px;border-radius:18px;margin-bottom:12px}
+.logo{font-family:FigtreeX,Figtree,sans-serif;font-weight:800;font-size:26px;letter-spacing:.02em;color:#1D5C5A}.logo b{color:#C99A3B}
+h1{font-size:18px;font-weight:600;color:#2E7D78;margin:4px 0 6px}
+p{margin:0 0 22px;color:#4a5a58}
+label{display:block;text-align:left;font-weight:600;font-size:15px;margin-bottom:6px;color:#1D5C5A}
+input{width:100%;font:inherit;padding:13px 15px;border:2px solid #BFE0DA;border-radius:12px;background:#F4F9F7;color:#2B2B2B}
+input:focus{outline:none;border-color:#2E7D78;background:#fff}
+button{margin-top:16px;width:100%;font:inherit;font-weight:700;color:#fff;background:#1D5C5A;border:0;border-radius:999px;padding:13px;cursor:pointer}
+button:hover{background:#2E7D78}
+.err{background:#FBF6EC;border-left:4px solid #C99A3B;color:#6b4e12;text-align:left;padding:10px 12px;border-radius:8px;margin:0 0 16px;font-size:15px}
+small{display:block;margin-top:20px;color:#5f6f6d;font-size:13px}
+</style></head><body><main>
+<img src="/icons/v2/icon-192.png" alt="">
+<div class="logo">EDU <b>DECH</b></div>
+<h1>Demo verze metodiky</h1>
+<p>Metodika je zatím v přípravě. Pro vstup do demo verze zadejte heslo, které jste dostali. Uvnitř máte celou metodiku i Průvodce.</p>
+${chyba ? '<div class="err" role="alert">Heslo nesedí. Zkuste to prosím znovu.</div>' : ''}
+<form method="post" action="/nahled"><label for="h">Heslo</label>
+<input id="h" name="heslo" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">Vstoupit do demo verze</button></form>
+<small>Prosíme, heslo ani obsah dál nesdílejte.</small>
+</main></body></html>`, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+}
 
 /* ---------- přihlášení (OpenID Connect, id_token s nonce) ---------- */
 // Poskytovatel vrátí podepsaný id_token v adrese (#id_token=...). Stránka /auth/<p>/callback ho pošle na /auth/<p>/finish,
@@ -234,6 +315,7 @@ async function session(req, env) {
   if (!ok) return null;
   const u = JSON.parse(b64dec(body));
   if (!u.x || u.x < Date.now() / 1000) return null;
+  if (String(u.id).startsWith('demo:') && !env.NAHLED_HESLO) return null; // po spuštění ostrého provozu demo účty končí
   if (!domainOk(env, u.e)) return null;
   return u;
 }

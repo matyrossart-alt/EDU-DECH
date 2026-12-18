@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v89';
+const V = 'edudech-v90';
 const PRECACHE = [
   './',
   'index.html',
@@ -49,9 +49,9 @@ self.addEventListener('fetch', e => {
   if (p.startsWith('/api/') || p.startsWith('/auth/')) return; // přihlášení a data účtu nikdy z mezipaměti
   const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest|json)$/.test(p) || p.endsWith('sw.js');
   if (fresh) {
-    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { if (!res.ok) return res; const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('./'))));
   } else {
-    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
+    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (!res.ok) return res; const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
   }
 });
