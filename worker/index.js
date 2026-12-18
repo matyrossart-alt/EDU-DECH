@@ -68,7 +68,10 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
-    if (env.NAHLED_HESLO) {
+    // Aplikace pro instruktory (/instruktori/) je samostatná: má vlastní heslo, zámek demo verze se na ni nevztahuje.
+    const instr = p === '/instruktori' || p.startsWith('/instruktori/') || p === '/api/prirucka' || p.startsWith('/api/prirucka/') || p.startsWith('/fonts/');
+    if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
+    if (env.NAHLED_HESLO && !instr) {
       const g = await nahled(req, env, url);
       if (g) return g;
     }
@@ -89,7 +92,7 @@ export default {
       return json({ error: 'server' }, 500);
     }
     const res = env.ASSETS ? await env.ASSETS.fetch(req) : new Response('Not found', { status: 404 });
-    if (!env.NAHLED_HESLO) return res;
+    if (!env.NAHLED_HESLO && !p.startsWith('/instruktori')) return res;
     const r = new Response(res.body, res);
     r.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return r;
