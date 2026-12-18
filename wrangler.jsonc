@@ -2,12 +2,13 @@
   "name": "edu-dech",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": ".", "binding": "ASSETS" },
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true },
   // Data přihlášených učitelů: jeden Durable Object (SQLite) na účet. Vytvoří se sám při nasazení.
   "durable_objects": { "bindings": [{ "name": "USERS", "class_name": "UserData" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserData"] }],
   // Veřejná ID klientů z Google Cloud a Microsoft Entra (nejsou tajná). Prázdné = přihlášení vypnuté, aplikace funguje dál bez něj.
-  "vars": { "GOOGLE_CLIENT_ID": "1006682289699-r05h843673ntbom752u0532sibj038ft.apps.googleusercontent.com", "MICROSOFT_CLIENT_ID": "", "ALLOWED_DOMAINS": "", "CLAUDE_MODEL": "claude-opus-5-5", "PRUVODCE_LIMIT": "30" },
+  // NAHLED_HESLO: heslo pro náhled celé aplikace. Při spuštění do ostrého provozu nastavte "" a web se odemkne pro všechny.
+  "vars": { "NAHLED_HESLO": "Nadech2026", "GOOGLE_CLIENT_ID": "1006682289699-r05h843673ntbom752u0532sibj038ft.apps.googleusercontent.com", "MICROSOFT_CLIENT_ID": "", "ALLOWED_DOMAINS": "", "CLAUDE_MODEL": "claude-opus-5-5", "PRUVODCE_LIMIT": "30", "PRUVODCE_LIMIT_DEMO": "15" },
   // Průvodce metodikou potřebuje tajný údaj ANTHROPIC_API_KEY (Cloudflare › edu-dech › Settings › Variables and Secrets). Bez něj je vypnutý.
   "observability": { "enabled": true }
 }
