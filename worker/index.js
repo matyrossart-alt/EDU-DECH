@@ -71,7 +71,7 @@ export default {
     // Aplikace pro instruktory (/instruktori/) je samostatná: má vlastní heslo, zámek demo verze se na ni nevztahuje.
     const instr = p === '/instruktori' || p.startsWith('/instruktori/') || p === '/api/prirucka' || p.startsWith('/api/prirucka/') || p.startsWith('/fonts/');
     // Přihlášení autorky Googlem z aplikace pro instruktorů (?zpet=instruktori) projde i bez hesla demo verze a vrátí se zpět.
-    const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || cookies(req).ed_back === '1');
+    const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || ['1', '2'].includes(cookies(req).ed_back) || p === '/auth/predani');
     if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
     if (env.NAHLED_HESLO && !instr && !zpet) {
       const g = await nahled(req, env, url);
@@ -79,7 +79,10 @@ export default {
     }
     try {
       const m = p.match(/^\/auth\/(google|microsoft)(\/callback|\/finish)?$/);
-      if (m && !m[2]) return start(m[1], env, url, url.searchParams.get('zpet') === 'instruktori');
+      // Aplikace pro instruktory na vlastní adrese (INSTR_HOST, proxy worker): přihlášení proběhne na hlavní adrese a výsledek se předá zpět.
+      if (m && !m[2] && viaInstr(req, env)) return Response.redirect(url.origin + '/auth/' + m[1] + '?zpet=instruktori&na=1', 302);
+      if (m && !m[2]) return start(m[1], env, url, url.searchParams.get('zpet') === 'instruktori', url.searchParams.get('na') === '1' && !!env.INSTR_HOST);
+      if (p === '/auth/predani') return await predani(req, env, url);
       if (m && m[2] === '/callback') return returnPage(m[1]);
       if (m && m[2] === '/finish' && req.method === 'POST') return await finish(m[1], req, env, url);
       if (p === '/auth/logout') return logout(req, url);
@@ -214,7 +217,7 @@ b.onclick=function(){if(ev){ev.prompt();ev=null;b.style.display='none'}};})();
 // Poskytovatel vrátí podepsaný id_token v adrese (#id_token=...). Stránka /auth/<p>/callback ho pošle na /auth/<p>/finish,
 // kde se ověří podpis podle veřejných klíčů poskytovatele, publikum (client ID), vydavatel, platnost a jednorázový nonce.
 
-function start(pid, env, url, zpet) {
+function start(pid, env, url, zpet, na) {
   const P = PROVIDERS[pid], cid = env[P.idVar];
   if (!cid) return page('Přihlášení zatím není zapnuté', `Přihlášení přes ${P.name} ještě není nastavené.`, url);
   const nonce = rnd(24);
@@ -228,7 +231,7 @@ function start(pid, env, url, zpet) {
   });
   return new Response(null, {
     status: 302,
-    headers: [['Location', P.auth + '?' + q], ['Set-Cookie', cookie('ed_oauth', pid + '.' + nonce, 600, '/auth/')], ['Set-Cookie', cookie('ed_back', zpet ? '1' : '', zpet ? 600 : 0, '/auth/')], ['Cache-Control', 'no-store']],
+    headers: [['Location', P.auth + '?' + q], ['Set-Cookie', cookie('ed_oauth', pid + '.' + nonce, 600, '/auth/')], ['Set-Cookie', cookie('ed_back', na ? '2' : zpet ? '1' : '', zpet || na ? 600 : 0, '/auth/')], ['Cache-Control', 'no-store']],
   });
 }
 
@@ -255,7 +258,10 @@ async function finish(pid, req, env, url) {
   const now = Math.floor(Date.now() / 1000);
   const user = { id: P.prefix + u.id, n: u.n || u.e, e: u.e, p: u.p || '', x: now + SESSION_DAYS * 86400 };
   const sess = await sign(env, user);
-  const h = new Headers({ Location: cookies(req).ed_back === '1' ? '/instruktori/' : '/?prihlaseni=ok', 'Cache-Control': 'no-store' });
+  const back = cookies(req).ed_back;
+  let loc = back === '1' ? '/instruktori/' : '/?prihlaseni=ok';
+  if (back === '2' && env.INSTR_HOST) loc = 'https://' + env.INSTR_HOST + '/auth/predani?t=' + encodeURIComponent(await sign(env, { s: sess, x: now + 120 }));
+  const h = new Headers({ Location: loc, 'Cache-Control': 'no-store' });
   h.append('Set-Cookie', cookie('ed_back', '', 0, '/auth/'));
   h.append('Set-Cookie', cookie('ed_sess', sess, SESSION_DAYS * 86400, '/'));
   h.append('Set-Cookie', cookie('ed_oauth', '', 0, '/auth/'));
@@ -336,6 +342,22 @@ async function guide(req, env) {
   const u = await session(req, env);
   if (!u) return json({ error: 'login' }, 401);
   return pruvodce(req, env, u);
+}
+
+// Požadavek přišel přes proxy na vlastní adrese aplikace pro instruktory?
+function viaInstr(req, env) {
+  return !!env.INSTR_HOST && req.headers.get('X-Instr-Host') === env.INSTR_HOST;
+}
+// Předání přihlášení z hlavní adresy na adresu aplikace pro instruktory (krátce platný podepsaný lístek).
+async function predani(req, env, url) {
+  const t = url.searchParams.get('t') || '';
+  const [body, sig] = t.split('.');
+  let ok = false;
+  try { ok = !!body && !!sig && await crypto.subtle.verify('HMAC', await key(env), b64bytes(sig), new TextEncoder().encode(body)); } catch { ok = false; }
+  const d = ok ? JSON.parse(b64dec(body)) : null;
+  const h = new Headers({ Location: '/instruktori/', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+  if (d && d.s && d.x > Date.now() / 1000) h.append('Set-Cookie', cookie('ed_sess', d.s, SESSION_DAYS * 86400, '/'));
+  return new Response(null, { status: 303, headers: h });
 }
 
 function sameOrigin(req) {
