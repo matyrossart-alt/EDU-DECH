@@ -212,6 +212,10 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 .dbhub .dbt.sk .bd{background:#143F3E}.dbhub .dbt.sk .ey{color:#3b2a08}.dbhub .dbt.sk b{color:#1f1a10;font-size:24px}.dbhub .dbt.sk>span{color:#2f2410}
 .dbhub .dbt.sk .dbc{color:#143F3E;font-weight:700}.dbhub .dbt.sk em{background:#143F3E;color:#fff}.dbhub .dbt.sk .prnew{background:#143F3E;color:#fff}
 .dbhub .dbt.sk .prbell{background:#143F3E;color:#fff}
+.dbhub .dbt.sk{overflow:hidden;min-height:230px}.dbhub .dbt.sk>*:not(.skart):not(em):not(.prbell){position:relative;z-index:1}
+.dbhub .dbt.sk .skart{position:absolute;right:0;bottom:0;width:min(560px,78%);height:auto;z-index:0;pointer-events:none}
+.dbhub .dbt.sk em{z-index:2}
+@media(max-width:700px){.dbhub .dbt.sk{min-height:300px;padding-bottom:150px}.dbhub .dbt.sk .skart{width:100%;opacity:.95}.dbhub .dbt.sk em{bottom:auto;top:14px;right:14px}}
 /* školy podle krajů */
 .prtop{margin:0 0 14px}
 .prkraj{margin-top:14px}
@@ -256,6 +260,29 @@ const ARW='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 const WAVES='<svg class="waves" viewBox="0 0 230 130" fill="none" stroke-linecap="round" stroke-width="13" aria-hidden="true"><path d="M20 40c40-30 70 30 110 0s70 30 90 0" stroke="#BFE0DA"/><path d="M20 70c40-30 70 30 110 0s70 30 90 0" stroke="#C99A3B"/><path d="M20 100c40-30 70 30 110 0s70 30 90 0" stroke="#BFE0DA"/></svg>';
 const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#C99A3B"/><g fill="none" stroke-linecap="round" stroke-width="3.4"><path d="M8 14c5-4 9 4 14 0s7-3 10-1" stroke="#143F3E"/><path d="M8 20.5c5-4 9 4 14 0s7-3 10-1" stroke="#fff"/><path d="M8 27c5-4 9 4 14 0s7-3 10-1" stroke="#143F3E"/></g></svg>';
 
+const SKOLA_ART=`<svg class="skart" viewBox="0 0 600 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<g fill="none" stroke-linecap="round">
+<path d="M0 205h600" stroke="#143F3E" stroke-width="3" opacity=".35"/>
+<circle cx="560" cy="150" r="34" fill="#143F3E" opacity=".18"/><path d="M560 205v-40" stroke="#143F3E" stroke-width="5" opacity=".3"/>
+<circle cx="135" cy="160" r="26" fill="#143F3E" opacity=".14"/><path d="M135 205v-30" stroke="#143F3E" stroke-width="4" opacity=".25"/>
+</g>
+<g opacity=".92">
+<rect x="200" y="95" width="320" height="110" rx="4" fill="#FBF6EC"/>
+<rect x="200" y="95" width="320" height="12" fill="#E8D9B5"/>
+<path d="M190 98 360 40 530 98Z" fill="#143F3E"/>
+<rect x="310" y="60" width="100" height="145" fill="#F4EBD5"/>
+<path d="M300 64 360 22 420 64Z" fill="#1D5C5A"/>
+<path d="M360 22V4" stroke="#143F3E" stroke-width="3"/><path d="M360 5l16 5-16 5Z" fill="#C99A3B"/>
+<circle cx="360" cy="88" r="15" fill="#fff" stroke="#143F3E" stroke-width="3"/><path d="M360 80v8l6 4" stroke="#143F3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="338" y="150" width="44" height="55" rx="22" fill="#1D5C5A"/><path d="M360 150v55" stroke="#143F3E" stroke-width="2"/>
+<g fill="#2E7D78"><rect x="222" y="122" width="26" height="30" rx="3"/><rect x="262" y="122" width="26" height="30" rx="3"/><rect x="432" y="122" width="26" height="30" rx="3"/><rect x="472" y="122" width="26" height="30" rx="3"/>
+<rect x="222" y="165" width="26" height="28" rx="3"/><rect x="262" y="165" width="26" height="28" rx="3"/><rect x="432" y="165" width="26" height="28" rx="3"/><rect x="472" y="165" width="26" height="28" rx="3"/>
+<rect x="326" y="110" width="22" height="26" rx="3"/><rect x="372" y="110" width="22" height="26" rx="3"/></g>
+<g stroke="#BFE0DA" stroke-width="2"><path d="M235 122v30M275 122v30M445 122v30M485 122v30M235 165v28M275 165v28M445 165v28M485 165v28"/></g>
+<path d="M328 205h64" stroke="#C99A3B" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M40 60c14-10 26 10 40 0s26 10 40 0"/><path d="M60 82c14-10 26 10 40 0s26 10 40 0"/></g>
+</svg>`;
 const PRG={skoly:'#2E7D78',prodej:'#1D5C5A',pitch:'#B8892E',prinosy:'#2E7D78',dukazy:'#1D5C5A',slib:'#8E6114',schuzka:'#2E7D78',namitky:'#B8892E',kviz:'#8E6114'};
 let PR={st:ls('ed-pr',null)?'ok':'?',d:ls('ed-pr',null),busy:false,q:'',sq:'',sf:'vse',k:ls('ed-prk',[]),qi:0,qa:false};
 const st={v:'home',id:''};
@@ -303,8 +330,8 @@ function vHome(){
    const cnt=s.typ==='skoly'?prN((s.skoly||[]).length,'škola','školy','škol'):s.typ==='kviz'?prN(s.items.length,'otázka','otázky','otázek'):s.typ==='kroky'?prN(s.items.length,'krok','kroky','kroků'):s.typ==='slib'?prN(s.items.length,'dvojice','dvojice','dvojic'):prN(s.items.length,'karta','karty','karet');
    const dbc=sn?`<span class="prnew">${prN(sn,'nová škola','nové školy','nových škol')}</span>`:n?`<span class="prnew">${prN(n,'novinka','novinky','novinek')}</span>`:s.typ==='skoly'?((s.skoly||[]).filter(x=>!x.ins).length+' volných'):s.typ==='kviz'?(PR.k.length?PR.k.filter(k=>s.items.some(i=>i.id===k)).length+' z '+s.items.length+' umíš':'Projdi si otázky'):'Otevřít';
    return `<button class="dbt${s.typ==='skoly'?' sk':''}" data-a="sec" data-id="${s.id}" style="--g:${PRG[s.id]||'#2E7D78'}">${sn?`<span class="prbell">${sn}</span>`:''}<i class="bd">${svg('pr_'+s.ic)}</i><small class="ey">${cnt}</small><b>${esc(s.n)}</b><span>${esc(s.s)}</span><span class="dbc">${dbc}</span><em>${ARW}</em></button>`}).join('')}</div>`;
- const skT=sk&&!(q.length>1)?`<div class="dbhub prhub prtop"><button class="dbt sk" data-a="sec" data-id="skoly" style="--g:#C99A3B">${skn?`<span class="prbell">${skn}</span>`:''}<i class="bd">${svg('pr_pin')}</i><small class="ey">${prN((sk.skoly||[]).length,'škola','školy','škol')}</small><b>${esc(sk.n)}</b><span>${esc(sk.s)}</span><span class="dbc">${skn?`<span class="prnew">${prN(skn,'nová škola','nové školy','nových škol')}</span>`:((sk.skoly||[]).filter(x=>!x.ins).length+' volných')}</span><em>${ARW}</em></button></div>`:'';
- return `${skT}<div class="home-hero prhero">${WAVES}<small class="ey">Pro instruktory EDU DECH</small><h4>Prodejní příručka</h4><p>Všechno, co potřebuješ na schůzku se školou: co říct, co nikdy neslibovat a jak odpovědět na námitky.</p><div class="stats"><span><b>${S.length}</b> oddílů</span><span><b>${nam?nam.items.length:0}</b> námitek</span>${sk?`<span><b>${(sk.skoly||[]).length}</b> škol</span>`:''}${nn+skn?`<span class="prst"><b>${nn+skn}</b> ${prN(nn+skn,'novinka','novinky','novinek').replace(/^\d+ /,'')}</span>`:''}</div></div>
+ const skT=sk&&!(q.length>1)?`<div class="dbhub prhub prtop"><button class="dbt sk" data-a="sec" data-id="skoly" style="--g:#C99A3B">${SKOLA_ART}${skn?`<span class="prbell">${skn}</span>`:''}<i class="bd">${svg('pr_pin')}</i><small class="ey">${prN((sk.skoly||[]).length,'škola','školy','škol')}</small><b>${esc(sk.n)}</b><span>${esc(sk.s)}</span><span class="dbc">${skn?`<span class="prnew">${prN(skn,'nová škola','nové školy','nových škol')}</span>`:prN((sk.skoly||[]).filter(x=>!x.ins).length,'volná','volné','volných')}</span><em>${ARW}</em></button></div>`:'';
+ return `${skT}<div class="home-hero prhero">${WAVES}<small class="ey">Pro instruktory EDU DECH</small><h4>Prodejní příručka</h4><p>Všechno, co potřebuješ na schůzku se školou: co říct a co neříct a jak odpovědět na námitky.</p><div class="stats"><span><b>${S.length}</b> oddílů</span><span><b>${nam?nam.items.length:0}</b> námitek</span>${sk?`<span><b>${(sk.skoly||[]).length}</b> škol</span>`:''}${nn+skn?`<span class="prst"><b>${nn+skn}</b> ${prN(nn+skn,'novinka','novinky','novinek').replace(/^\d+ /,'')}</span>`:''}</div></div>
   <input class="search" id="prq" type="search" placeholder="Hledat v příručce i ve školách, např. „rodiče“" value="${esc(PR.q)}" aria-label="Hledat v příručce">${body}
   <p class="prmut prfoot">${PR.d.admin?'Jsi přihlášená jako autorka metodiky: můžeš upravovat a mazat vše. · ':''}<button class="prlink" data-a="prx" data-op="jmeno">Změnit jméno</button> · <button class="prlink" data-a="prx" data-op="instal">Jak si aplikaci dát do mobilu</button></p>`}
 const prAct=(i,s)=>{const own=i.a&&i.a===prJm();return (PR.d.admin||(!i.z&&own))?`<span class="pract"><button data-a="prx" data-op="edit" data-s="${s.id}" data-id="${esc(i.id)}">${svg('pr_edit')}Upravit</button><button data-a="prx" data-op="del" data-s="${s.id}" data-id="${esc(i.id)}">${svg('pr_del')}Smazat</button></span>`:''};

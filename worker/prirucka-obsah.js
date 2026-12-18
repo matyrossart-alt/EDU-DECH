@@ -17,19 +17,10 @@ export const SEKCE = [
     lead: 'Škola od nás nedostane jen „nějakou metodiku“. Dostane tři věci najednou a jedna z nich jsi ty.',
     pole: ['Co', 'Jak to vysvětlit', 'Opora'],
     items: [
-      { id: 'p1', t: 'Licence', x: 'Učitelé dostanou aplikaci **EDU DECH**, kde mají všechno pohromadě: celou metodiku, kapitoly pro 17 předmětů, metodické karty, databázi cvičení, pracovní listy a Průvodce, kterého se můžou na cokoli zeptat. Jede to v mobilu i na počítači.\n\nŘediteli to klidně řekni takhle: „Vaši učitelé nemusí nic vymýšlet, otevřou aplikaci a mají hotovou aktivitu do své hodiny.“\n\nCena: doplní autorka.', o: 'kap. 4.6' },
-      { id: 'p2', t: 'Školení učitelů', x: 'Na úvodním školení učitelům ukážeš, o co v metodice jde, jak na to bezpečně, jak si vybrat cvičení a kde končí jejich role. Potom je v tom nenecháš a jsi tu pro ně dál.\n\n**Pomůcky na školení:** vezmi s sebou oximetr, ať učitelé vidí, co se při dýchání děje. Hodí se i interaktivní soubor desek od Rosti nebo tvoje vlastní materiály.\n\nCena: doplní autorka.', o: 'kap. 4.8' },
-      { id: 'p3', t: 'Ty jako instruktor a garant', x: 'Tohle je naše největší výhoda. Jsi certifikovaný instruktor Buteyko a Oxygen Advantage, takže můžeš vést i cvičení označená **ODBORNÉ VEDENÍ**, na která učitel sám nesmí. Škole pomáháš to rozjet a jsi u toho tak dlouho, jak potřebuje.\n\nCena: doplní autorka.', o: 'kap. 8.10' },
+      { id: 'p1', t: 'Licence', x: 'Učitelé dostanou aplikaci **EDU DECH**, kde mají všechno pohromadě: celou metodiku, kapitoly pro 17 předmětů, metodické karty, databázi cvičení, pracovní listy a Průvodce, kterého se můžou na cokoli zeptat. Jede to v mobilu i na počítači.\n\nŘediteli to klidně řekni takhle: „Vaši učitelé nemusí nic vymýšlet, otevřou aplikaci a mají hotovou aktivitu do své hodiny.“', o: 'kap. 4.6' },
+      { id: 'p2', t: 'Školení učitelů', x: 'Na úvodním školení učitelům ukážeš, o co v metodice jde, jak na to bezpečně, jak si vybrat cvičení a kde končí jejich role. Potom je v tom nenecháš a jsi tu pro ně dál.\n\n**Pomůcky na školení:** vezmi s sebou oximetr, ať učitelé vidí, co se při dýchání děje. Hodí se i interaktivní soubor desek od Rosti nebo tvoje vlastní materiály.\n\n**Cena:** 2 000 Kč za hodinu.', o: 'kap. 4.8' },
+      { id: 'p3', t: 'Ty jako instruktor a garant', x: 'Tohle je naše největší výhoda. Jsi certifikovaný instruktor Buteyko a Oxygen Advantage, takže můžeš vést i cvičení označená **ODBORNÉ VEDENÍ**, na která učitel sám nesmí. Škole pomáháš to rozjet a jsi u toho tak dlouho, jak potřebuje.\n\n**Cena:** 2 000 Kč za hodinu.', o: 'kap. 8.10' },
       { id: 'p4', t: 'Proč to dává smysl dohromady', x: 'Učitel má jednoduché a bezpečné aktivity na každý den a to náročnější zůstává v rukou odborníka, tedy u tebe. Škola tak nic neriskuje a může využít celou metodiku.\n\nV metodice se tomu říká „společný jazyk“ mezi instruktorem a učitelem. Pěkná věta, klidně ji použij.', o: 'Úvod, Komu je metodika určena' },
-    ],
-  },
-  {
-    id: 'pitch', typ: 'karty', ic: 'clock', n: 'EDU DECH za 30 vteřin', s: 'Jak začít každou schůzku', otevrene: true,
-    lead: 'Tohle se nauč tak, abys to řekl(a) i ve výtahu. Ne slovo od slova, ale po svém.',
-    pole: ['Nadpis', 'Text', 'Opora'],
-    items: [
-      { id: 'q1', t: 'Co říct', x: 'Třeba takhle: „Učíme děti dýchat. Zní to zvláštně, ale většina dětí dýchá pusou, rychle a povrchně. **EDU DECH** je učí dýchat nosem, v klidu a bránicí, a hlavně si dechem pomoct, když se potřebují soustředit nebo uklidnit.\n\nJsou to krátké aktivity na dvě až pět minut, dělají se většinou přímo v lavici a nic si nemusíte připravovat. Učitelé mají hotové karty ke svému předmětu a já jsem tu jako instruktor, který ručí za to, že je to bezpečné.“', o: '' },
-      { id: 'q2', t: 'Tři věci, které musí zaznít', x: '- Dýchání se ve školách zatím nikdo pořádně neučí. My na to máme hotový systém.\n- Nic se nemusí měnit. Navazuje to na RVP (Rámcový vzdělávací program, podle kterého učí všechny školy) a na ŠVP (školní vzdělávací program, který si podle něj píše každá škola). Žádný nový předmět.\n- Stojí to na třech věcech: odbornost, pedagogika a praktičnost.', o: 'kap. 3.2, 10, 1.5' },
     ],
   },
   {
@@ -37,6 +28,7 @@ export const SEKCE = [
     lead: 'Každého zajímá něco jiného. Ředitel chce klid a systém, učitel jednoduchost, rodič bezpečí. Mluv vždycky o tom, co zajímá toho, kdo sedí naproti.',
     pole: ['Komu', 'Co z toho má', 'Opora'],
     items: [
+      { id: 'q1', t: 'Úvod na každou schůzku (30 vteřin)', x: 'Třeba takhle: „Učíme děti dýchat. Zní to zvláštně, ale většina dětí dýchá pusou, rychle a povrchně. **EDU DECH** je učí dýchat nosem, v klidu a bránicí, a hlavně si dechem pomoct, když se potřebují soustředit nebo uklidnit.\n\nJsou to krátké aktivity na dvě až pět minut, dělají se většinou přímo v lavici a nic si nemusíte připravovat. Učitelé mají hotové karty ke svému předmětu a já jsem tu jako instruktor, který ručí za to, že je to bezpečné.“', o: '' },
       { id: 'b1', t: 'Škole a řediteli', x: '- **Sedí to s RVP (Rámcový vzdělávací program) a ŠVP (školní vzdělávací program).** Hlavně s oblastí Člověk, zdraví a bezpečí, na prvním stupni s Člověkem a jeho světem, a s průřezovým tématem Péče o sebe a druhé.\n- **Nic si nemusí připravovat ani přestavovat.** Vejde se to do běžné hodiny, ranního kruhu, družiny nebo prevence.\n- **Je to systém pro celou školu**, ne koníček jednoho učitele. Víme, co dělá vedení, koordinátor, učitelé i rodiče.\n- **Učitelé se dál vzdělávají**: školení a podpora jsou v ceně.\n- **Bezpečnost je vyřešená**: dobrovolnost, ohled na zdraví, jasné hranice, ochrana údajů.\n- **Mají garanta.** Tebe.\n- **Je to vyzkoušené** ve školách, hlavně na Slovensku na ZŠ Skýcov s univerzitou v Nitře.\n- **Můžou se zapojit do výzkumu**, kde budeme sledovat nemocnost, kontrolní pauzu, kapacitu plic, alergie a spánek. Dobrovolně, je to nabídka navíc.', o: 'kap. 10, 4.10, 4.8, 8, 6.10' },
       { id: 'b2', t: 'Učitelům', x: '- Mají hotové karty ke svému předmětu a ročníku, i s pracovními listy.\n- Aktivity na dvě až pět minut se hodí na začátek hodiny, mezi dvě činnosti, po přestávce nebo před písemkou.\n- Aplikace je v mobilu a Průvodce jim odpoví, když něco neví.\n- Vědí přesně, co smí dělat sami a co nechat na tobě.\n- Můžou sledovat, jak se děti zlepšují. Nejde o žádné zdravotní měření.', o: 'kap. 10, 6' },
       { id: 'b3', t: 'Dětem', x: '- Pochopí, jak vlastně dýchají, a naučí se dýchat nosem, v klidu a bránicí.\n- Umí si dechem pomoct, když se učí, sportují, odpočívají nebo jsou nervózní.\n- Učí se hrou, dobrovolně a bez soutěžení.\n- Samy si zapisují, jak jim to jde.\n- A hlavně si to nesou domů a do života.\n- Ve škole na Slovensku, kde to děláme nejdéle, jsme viděli, že děti míň stonaly a v hodinách byly trpělivější. Je to naše zkušenost, ne slib.', o: 'kap. 3, 5, 6.7, 6.8, 2.8' },
@@ -56,8 +48,8 @@ export const SEKCE = [
     ],
   },
   {
-    id: 'slib', typ: 'slib', ic: 'shield', n: 'Co nikdy neslibovat', s: 'Kde je hranice',
-    lead: 'Učíme dýchat, neléčíme. Jeden přehnaný slib a škola nám přestane věřit. Když nevíš, klidně řekni „to zjistím“ a zeptej se autorky.',
+    id: 'slib', typ: 'slib', ic: 'shield', n: 'Co říct a co neříct', s: 'Jak mluvit a kde je hranice',
+    lead: 'Vlevo je, co klidně říkej, vpravo, co nikdy. Učíme dýchat, neléčíme. Jeden přehnaný slib a škola nám přestane věřit. Když nevíš, klidně řekni „to zjistím“ a zeptej se autorky.',
     pole: ['Říkej', 'Nikdy neříkej', 'Opora'],
     items: [
       { id: 's1', t: 'Děti se naučí rozumět svému dechu a pracovat s ním.', x: 'Děti budou zdravější, míň nemocné nebo se zbaví astmatu či alergie.', o: 'kap. 4.12' },
@@ -74,13 +66,12 @@ export const SEKCE = [
     pole: ['Krok', 'Co udělat', 'Opora'],
     items: [
       { id: 'k1', t: 'Nejdřív se ptej', x: 'Co je teď ve škole nejtěžší? Neklid ve třídách, stres před písemkami, málo pohybu, pohoda dětí, prevence? Podle odpovědi poznáš, o čem mluvit.', o: '' },
-      { id: 'k2', t: 'Řekni EDU DECH za 30 vteřin', x: 'A navaž na to, co ti ředitel právě řekl.', o: '' },
+      { id: 'k2', t: 'Řekni krátký úvod', x: 'Najdeš ho na začátku oddílu Co to přinese. Navaž na to, co ti ředitel právě řekl.', o: '' },
       { id: 'k3', t: 'Ať si to zkusí', x: 'Udělej s ním jednu krátkou aktivitu, kterou smí vést i učitel, třeba B2 Dýchání nosem. Dvě minuty zážitku řeknou víc než deset minut povídání.', o: 'Databáze, B2' },
       { id: 'k4', t: 'Ukaž aplikaci', x: 'Otevři předmět, který učí jeho učitelé, a ukaž jednu kartu.', o: '' },
       { id: 'k5', t: 'Řekni, co škola dostane', x: 'Licenci, školení a tebe jako garanta. Zmiň bezpečnost a to, co smí učitel a co ty.', o: '' },
-      { id: 'k6', t: 'Nech ho mluvit', x: 'Na námitky máš oddíl Námitky. Nespěchej, kdo se ptá, ten má zájem.', o: '' },
       { id: 'k7', t: 'Domluvte další krok', x: 'Ukázka na poradě, setkání s rodiči, zkouška v jedné třídě nebo nabídka s cenou. A rovnou si napiš datum.', o: '' },
-      { id: 'k8', t: 'Druhý den pošli e-mail', x: 'Krátce shrň, co jste si řekli a co bude dál.', o: '' },
+      { id: 'k8', t: 'Druhý den pošli shrnutí', x: 'Doporučujeme poslat řediteli krátký e-mail: jak setkání proběhlo, na čem jste se domluvili, kdo co slíbil a kdo má co doplnit nebo připravit. (Z obchodního hlediska to funguje jako závazek na obou stranách a zároveň jako připomínka.)', o: '' },
     ],
   },
   {
@@ -117,7 +108,7 @@ export const SEKCE = [
       { id: 'n6', g: 'Škola a vedení', t: 'Už máme program prevence nebo wellbeingu.', x: '„Skvělé, EDU DECH ho doplní, nebude mu konkurovat. Hodí se do prevence, třídnických hodin i ranních kruhů.“', o: 'Úvod' },
       { id: 'n25', g: 'Škola a vedení', t: 'Můžeme to nejdřív zkusit jen v jedné třídě?', x: '„Určitě. Klidně začněme v jedné třídě nebo s jedním učitelem. Až uvidíte, jak to funguje, můžete to rozšířit.“', o: '' },
       { id: 'n26', g: 'Škola a vedení', t: 'Kolik práce to dá vedení školy?', x: '„Minimum. Stačí určit, kdo bude koordinátor, a dát prostor pro školení. Zbytek je na mně a na metodice.“', o: 'kap. 4.10' },
-      { id: 'n12', g: 'Škola a vedení', t: 'Je to drahé.', x: 'Doplní autorka: kolik to stojí a co všechno v tom je.', o: '' },
+      { id: 'n12', g: 'Škola a vedení', t: 'Je to drahé.', x: 'Řekni, co všechno v tom je: licence, školení učitelů a instruktor, který je tu pro školu tak dlouho, jak potřebuje. Školení učitelů stojí 2 000 Kč za hodinu, práce instruktora také 2 000 Kč za hodinu.', o: '' },
       { id: 'n27', g: 'Škola a vedení', t: 'Teď na to nemáme prostor, ozvěte se příští rok.', x: '„Rozumím. Čím dřív se ale začne, tím dřív si to děti osvojí. Co kdybychom zatím udělali jen krátkou ukázku na poradě, ať víte, o co jde?“', o: '' },
     ],
   },
@@ -126,7 +117,7 @@ export const SEKCE = [
     lead: 'Přečti si otázku a odpověz nahlas vlastními slovy. Nemusí to být doslova, hlavně ať tomu rozumíš. Pak se podívej na odpověď a tipy. Až zvládneš všechny, můžeš za ředitelem.',
     pole: ['Otázka', 'Odpověď', 'Opora'],
     items: [
-      { id: 'o1', t: 'Co škola kupuje?', x: 'Licenci k aplikaci s metodikou, školení učitelů a tebe jako instruktora a garanta, na tak dlouho, jak škola potřebuje.', o: '' },
+      { id: 'o1', t: 'Co škola kupuje?', x: 'Licenci k aplikaci s metodikou, školení učitelů (2 000 Kč za hodinu) a tebe jako instruktora a garanta (2 000 Kč za hodinu), na tak dlouho, jak škola potřebuje.', o: '' },
       { id: 'o2', t: 'Nahrazuje EDU DECH nějaký předmět nebo kus Rámcového vzdělávacího programu?', x: 'Ne. Je to doplněk, který navazuje na Rámcový vzdělávací program (RVP) a školní vzdělávací program (ŠVP). Kam ho zařadí, si škola rozhodne sama.', o: 'kap. 10' },
       { id: 'o3', t: 'Jak dlouho trvá aktivita a co k ní učitel potřebuje?', x: 'Dvě až pět minut. Nic si připravovat nemusí: většinu materiálů má v metodice a většina aktivit se dělá v lavici nebo ve třídě. Časem sám přijde na to, jaké pomůcky mu pomůžou, třeba v tělocviku, nebo si s instruktorem vymyslí vlastní zábavné pomůcky a hry. Pomůžou mu v tom pracovní listy a materiálové karty.', o: 'kap. 10' },
       { id: 'o4', t: 'Co učitel sám vést nesmí?', x: 'Aktivity označené ODBORNÉ VEDENÍ, náročnější a opakované zádrže dechu a maximální testy. To vede někdo s odbornou přípravou, tedy ty.', o: 'kap. 8.10' },
@@ -146,7 +137,7 @@ export const SEKCE = [
       { id: 'o19', t: 'Proč to dává smysl v 9. třídě?', x: 'Starší děti dech využijí hned: pomůže jim zvládnout stres před přijímačkami a později před maturitou.', o: 'Námitky' },
       { id: 'o20', t: 'Co dostane škola navíc, když se zapojí?', x: 'Tebe jako instruktora a garanta, jednou měsíčně online workshop se všemi zapojenými školami a možnost dobrovolně se přidat k našemu výzkumu.', o: '' },
       { id: 'o21', t: 'Řekni jednou větou, co EDU DECH je.', x: 'Třeba: „Učíme děti dýchat tak, aby si dechem uměly pomoct při učení, pohybu i ve stresu, krátkými aktivitami přímo v hodině.“\n\n**Tip:** Nauč se svou vlastní větu a říkej ji pořád stejně.', o: '' },
-      { id: 'o22', t: 'Co nikdy neslibuješ?', x: 'Že se děti uzdraví, že budou mít lepší známky nebo že to funguje u každého. Mluvíš o naší zkušenosti, ne o záruce.', o: 'Co nikdy neslibovat' },
+      { id: 'o22', t: 'Co nikdy neslibuješ?', x: 'Že se děti uzdraví, že budou mít lepší známky nebo že to funguje u každého. Mluvíš o naší zkušenosti, ne o záruce.', o: 'Co říct a co neříct' },
       { id: 'o23', t: 'Čím schůzka s ředitelem musí skončit?', x: 'Domluveným dalším krokem s datem, třeba ukázkou na poradě, setkáním s rodiči, zkouškou v jedné třídě nebo nabídkou s cenou.', o: 'Schůzka s ředitelem' },
     ],
   },
