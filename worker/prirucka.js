@@ -2,7 +2,7 @@
 // doplňky instruktorů a úpravy autorky (ADMIN_EMAILS) v jednom Durable Objectu „__prirucka__“.
 // Školy: Worker čte sdílenou Google tabulku SKOLY_TABULKA (ID tabulky, přístup „kdokoli s odkazem“) nejvýš jednou za 5 minut.
 // Z tabulky bere jen kraj, název, město a instruktora; kontakty do aplikace nejdou. Zabrání školy a výsledek jednání ukládá aplikace.
-import { SEKCE, STAVY } from './prirucka-obsah.js';
+import { SEKCE, STAVY, NOVINKY } from './prirucka-obsah.js';
 
 const DNY = 180;
 const NOVE_DNY = 14;
@@ -39,15 +39,24 @@ export async function prirucka(req, env, p, h) {
   if (p === '/api/prirucka' && req.method === 'GET') {
     let st = await (await stub.fetch('https://do/prirucka')).json();
     st = await sync(env, stub, st);
-    return h.json({ sekce: slouc(st), stavy: STAVY, admin });
+    const vapid = admin ? await (await stub.fetch('https://do/prirucka?vapid=1')).text() : '';
+    return h.json({ sekce: slouc(st), stavy: STAVY, novinky: NOVINKY, admin, vapid, push: admin ? (st.subs || []).length : 0 });
+  }
+  if (p === '/api/prirucka/foto' && req.method === 'GET') {
+    const id = new URL(req.url).searchParams.get('id') || '';
+    if (!/^[a-z0-9]{4,24}$/.test(id)) return h.json({ error: 'id' }, 400);
+    const r = await stub.fetch('https://do/prirucka?foto=' + id);
+    if (!r.ok) return h.json({ error: 'not found' }, 404);
+    return new Response(r.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=31536000, immutable' } });
   }
   if (p === '/api/prirucka/zmena' && req.method === 'POST') {
     if (!h.sameOrigin(req)) return h.json({ error: 'origin' }, 403);
     const d = await req.json().catch(() => null);
     if (!d || typeof d.op !== 'string' || d.op === 'sync') return h.json({ error: 'json' }, 400);
-    const r = await stub.fetch('https://do/prirucka', { method: 'POST', body: JSON.stringify({ ...d, admin }) });
+    const r = await stub.fetch('https://do/prirucka', { method: 'POST', body: JSON.stringify({ ...d, admin, origin: new URL(req.url).origin, notify: env.NOTIFY_URL || '' }) });
     if (!r.ok) return h.json(await r.json().catch(() => ({ error: 'chyba' })), r.status);
-    return h.json({ sekce: slouc(await r.json()), stavy: STAVY, admin });
+    const st2 = await r.json();
+    return h.json({ sekce: slouc(st2), stavy: STAVY, novinky: NOVINKY, admin, push: admin ? (st2.subs || []).length : 0 });
   }
   return h.json({ error: 'not found' }, 404);
 }
@@ -92,10 +101,11 @@ function slouc(st) {
   const ted = Date.now(), cl = st.claims || {}, seen = st.seen || {};
   const skoly = (st.rows || []).map(r => {
     const c = cl[r.k] || {};
-    return { k: r.k, n: r.n, m: r.m, kraj: r.kraj, tab: r.ins, ins: r.ins || c.ins || '', stav: STAVY.includes(c.stav) ? c.stav : STAVY[0], p: c.p || '', ka: c.ka || '', d: seen[r.k] || 0 };
+    return { k: r.k, n: r.n, m: r.m, kraj: r.kraj, tab: r.ins, app: c.ins || '', ins: [r.ins, c.ins].filter(Boolean).join(', '), zad: c.zad ? { a: c.zad.a, d: c.zad.d } : null, stav: STAVY.includes(c.stav) ? c.stav : STAVY[0], p: c.p || '', ka: c.ka || '', d: seen[r.k] || 0 };
   });
   return SEKCE.map(s => {
     if (s.typ === 'skoly') return { ...s, skoly };
+    if (s.typ === 'lide') return { ...s, lide: (st.lide || []).slice().sort((a, b) => a.jm.localeCompare(b.jm, 'cs')) };
     const base = s.items.filter(i => !(st.over[i.id] && st.over[i.id].del)).map(i => ({ ...i, ...(st.over[i.id] || {}), z: true }));
     const add = st.add.filter(i => i.sek === s.id).map(i => ({ ...i, nove: ted - i.d < NOVE_DNY * 86400000 }));
     return { ...s, items: [...base, ...add] };
@@ -105,9 +115,18 @@ function slouc(st) {
 // Uložení v Durable Objectu (volá UserData.fetch pro cestu /prirucka). Jedna instance = změny jdou postupně.
 export async function priruckaDO(storage, req) {
   const st = (await storage.get('p')) || { add: [], over: {} };
-  if (req.method === 'GET') return Response.json(st);
+  if (req.method === 'GET') {
+    if (new URL(req.url).searchParams.get('vapid')) return new Response((await vapid(storage)).pub);
+    const f = new URL(req.url).searchParams.get('foto');
+    if (f) {
+      const b = await storage.get('f:' + f);
+      return b ? new Response(b, { headers: { 'Content-Type': 'image/jpeg' } }) : new Response('', { status: 404 });
+    }
+    return Response.json(st);
+  }
   const d = await req.json();
   const err = (e, s = 400) => Response.json({ error: e }, { status: s });
+  let push = '';
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const sek = SEKCE.find(s => s.id === d.sek);
   if (d.op === 'pridat') {
@@ -141,18 +160,106 @@ export async function priruckaDO(storage, req) {
     st.claims = st.claims || {};
     const c = st.claims[d.k] || {}, a = cut(d.a, L.a);
     const moje = !!c.ins && c.ins === a;
-    if ('beru' in d) {
-      if (r.ins) return err('obsazeno', 409);
-      if (d.beru) { if (c.ins && !moje && !d.admin) return err('obsazeno', 409); if (!a) return err('jmeno'); c.ins = a; if (!c.stav || c.stav === STAVY[0]) c.stav = STAVY[1]; }
-      else { if (!moje && !d.admin) return err('admin', 403); c.ins = ''; c.stav = STAVY[0]; }
+    if ('zamluvit' in d) {
+      // Instruktor si školu zamluví, autorka žádost schválí nebo zamítne.
+      if (d.zamluvit) {
+        if (!a) return err('jmeno');
+        if (moje) return err('uz', 409);
+        if (c.zad && c.zad.a !== a) return err('zadost', 409);
+        if (!c.zad) push = `${a} si chce zamluvit školu ${r.n}.`;
+        c.zad = { a, d: Date.now() };
+      } else {
+        if (!c.zad || (c.zad.a !== a && !d.admin)) return err('admin', 403);
+        c.zad = null;
+      }
     }
+    if ('schvalit' in d) {
+      if (!d.admin) return err('admin', 403);
+      if (!c.zad) return err('nenalezeno', 404);
+      if (d.schvalit) { c.ins = c.zad.a; if (!c.stav || c.stav === STAVY[0]) c.stav = STAVY[1]; }
+      c.zad = null;
+    }
+    if ('beru' in d && !d.beru) { if (!moje && !d.admin) return err('admin', 403); c.ins = ''; c.stav = STAVY[0]; }
     // Výsledek a poznámku mění ten, kdo školu má, autorka, nebo kdokoli u školy přidělené už v tabulce.
-    const smi = moje || d.admin || !!r.ins || (c.ins && c.ins === a);
+    const smi = moje || d.admin || !!r.ins;
     if ('stav' in d) { if (!smi) return err('admin', 403); if (STAVY.includes(d.stav)) { c.stav = d.stav; c.ka = a; } }
     if ('p' in d) { if (!smi) return err('admin', 403); c.p = cut(d.p, L.p); c.ka = a; }
     c.z = Date.now();
     st.claims[d.k] = c;
+  } else if (d.op === 'push' || d.op === 'push_off') {
+    // Upozornění do mobilu autorky (Web Push bez obsahu; text si dotáhne service worker).
+    if (!d.admin) return err('admin', 403);
+    const ep = cut(d.sub && d.sub.endpoint, 1000);
+    if (!/^https:\/\//.test(ep)) return err('sub');
+    st.subs = (st.subs || []).filter(x => x.endpoint !== ep);
+    if (d.op === 'push') st.subs = [...st.subs, { endpoint: ep, d: Date.now() }].slice(-10);
+  } else if (d.op === 'profil' || d.op === 'profil_smazat') {
+    // Profil instruktora: vlastní profil (podle jména) mění jeho majitel, autorka kterýkoli a může přidat i cizí.
+    st.lide = st.lide || [];
+    const a = cut(d.a, L.a);
+    if (d.nov && !d.admin) return err('admin', 403);
+    let i = d.nov ? -1 : d.id ? st.lide.findIndex(x => x.id === d.id) : st.lide.findIndex(x => x.jm === a);
+    if (d.id && i < 0) return err('nenalezeno', 404);
+    if (i >= 0 && !d.admin && st.lide[i].jm !== a) return err('admin', 403);
+    if (d.op === 'profil_smazat') {
+      if (i < 0) return err('nenalezeno', 404);
+      await storage.delete('f:' + st.lide[i].id);
+      st.lide.splice(i, 1);
+    } else {
+      const jm = d.admin ? cut(d.jm, L.a) || a : a;
+      if (!jm) return err('jmeno');
+      if (i < 0 && st.lide.length >= 300) return err('plno');
+      const o = i >= 0 ? st.lide[i] : { id: id(), d: Date.now() };
+      Object.assign(o, { jm, tel: cut(d.tel, 40), mail: cut(d.mail, 120), kraj: cut(d.kraj, 120), o: cut(d.o, 400), z: Date.now() });
+      if (typeof d.foto === 'string' && d.foto) {
+        const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(d.foto);
+        if (!m || m[1].length > 200000) return err('foto');
+        const bin = Uint8Array.from(atob(m[1]), c => c.charCodeAt(0));
+        await storage.put('f:' + o.id, bin);
+        o.f = Date.now();
+      } else if (d.foto === '') { await storage.delete('f:' + o.id); o.f = 0; }
+      if (i < 0) st.lide.push(o);
+    }
   } else return err('op');
+  if (push && /^https:\/\/script\.google\.com\//.test(d.notify || '')) {
+    // E-mail autorce a dalším adresám: posílá ho skript Google Apps Script u tabulky škol (adresy jsou v něm).
+    try { await fetch(d.notify, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ predmet: 'EDU DECH: žádost o školu', text: push + '\n\nSchválit nebo zamítnout: ' + (d.origin || '') + '/instruktori/#skoly' }), redirect: 'follow' }); }
+    catch (e) { console.error(e); }
+  }
+  if (push && (st.subs || []).length) {
+    const bad = await posli(storage, st.subs, d.origin);
+    if (bad.length) st.subs = st.subs.filter(x => !bad.includes(x.endpoint));
+  }
   await storage.put('p', st);
   return Response.json(st);
+}
+
+// ---------- Web Push (VAPID, RFC 8292) ----------
+const b64u = a => { let b = ''; new Uint8Array(a).forEach(c => (b += String.fromCharCode(c))); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function vapid(storage) {
+  let v = await storage.get('vapid');
+  if (!v) {
+    const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    v = { priv: await crypto.subtle.exportKey('jwk', k.privateKey), pub: b64u(await crypto.subtle.exportKey('raw', k.publicKey)) };
+    await storage.put('vapid', v);
+  }
+  return v;
+}
+export async function vapidJwt(v, aud, sub) {
+  const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const data = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub });
+  const key = await crypto.subtle.importKey('jwk', v.priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  return data + '.' + b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(data)));
+}
+// Pošle prázdné upozornění na všechna zařízení autorky; vrátí odběry, které už neplatí.
+async function posli(storage, subs, origin) {
+  const v = await vapid(storage), bad = [];
+  await Promise.all(subs.map(async s => {
+    try {
+      const t = await vapidJwt(v, new URL(s.endpoint).origin, /^https:\/\//.test(origin || '') ? origin : 'https://edu-dech.matyrossart.workers.dev');
+      const r = await fetch(s.endpoint, { method: 'POST', headers: { TTL: '86400', Urgency: 'high', Authorization: `vapid t=${t}, k=${v.pub}` } });
+      if (r.status === 404 || r.status === 410) bad.push(s.endpoint);
+    } catch (e) { console.error(e); }
+  }));
+  return bad;
 }
