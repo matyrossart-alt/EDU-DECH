@@ -1057,6 +1057,12 @@ button.zit{cursor:pointer}button.zit:hover{background:var(--sky)}
 .zit.rem .t{text-decoration:line-through;text-decoration-color:#9fbab5aa;color:var(--mut)}
 .zfoot{padding:10px 18px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:light-dark(#F4F9F7,var(--card))}
 @media print{.zbell,.zpop,.zdim{display:none!important}}
+/* ===== dlaždice přes celou šířku (Maty 2026-12-18): seznamové stránky bez prázdného pruhu vpravo, poslední řada mřížek se dorovná funkcí fillRows() ===== */
+.web .scr>*{max-width:none}
+body.web .scr>.page,body.web .scr:has(.sgrid)>*,body.web .scr:has(.hrows)>*{max-width:none!important}
+.fillrow>*{min-width:0}
+.lcards{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.rows:not(.hrows){grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
 </style>
 </head>
 <body>
@@ -1702,6 +1708,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:12,d:'2026-12-18',k:'u',t:'Dlaždice vždy přes celou šířku',x:'Mřížky dlaždic (Pro učitele, Ke stažení, Cvičení, Uložené) se na každé obrazovce dorovnají, aby v poslední řadě nezůstávalo prázdné místo.'},
  {n:11,d:'2026-12-18',k:'n',t:'Videoprůvodce pro učitele',x:'Krátký film o tom, jak s metodikou a aplikací pracovat. Spustíte ho zlatým tlačítkem na úvodní stránce nebo v menu.',a:'vp'},
  {n:10,d:'2026-12-18',k:'n',t:'Video ke cvičení R5 Dechové schůdky',x:'U cvičení je první video, ve dvou verzích: pro 1. a pro 2. stupeň. Přepnete je tlačítkem nad videem.',a:'ex',id:'R5'},
  {n:9,d:'2026-12-18',k:'n',t:'Člověk a jeho svět: úvod a karty K76–K81',x:'Nová vzdělávací oblast pro 1. stupeň se šesti metodickými kartami. U karet jsou i pracovní listy, které se k tématu hodí.',a:'area',id:'3'},
@@ -1734,6 +1741,23 @@ function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove())
 function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
 document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ZOPEN)zOpen(false)});
+/* dlaždice přes celou šířku (Maty 2026-12-18): poslední neúplná řada se roztáhne, aby mřížka vždy vyplnila šířku.
+   Vybere počet sloupců (o jeden víc nebo míň), u kterého se poslední řada nejméně roztahuje. */
+const FILLSEL='.sgrid,.favs.favlist,.mgrades,.mtgrid,.facts,.lcards,.rows:not(.hrows),.hrows,.mstrip';
+function fillRows(){document.querySelectorAll('#scr :is('+FILLSEL+')').forEach(g=>{
+ g.style.removeProperty('grid-template-columns');g.classList.remove('fillrow');[...g.children].forEach(k=>k.style.removeProperty('grid-column'));
+ if(!g.offsetParent)return;const cs=getComputedStyle(g);if(cs.display!=='grid')return;
+ const kids=[...g.children].filter(k=>k.offsetParent&&getComputedStyle(k).position!=='absolute');
+ const items=kids.filter(k=>{const e=getComputedStyle(k).gridColumnEnd;return e!=='-1'&&!/span/.test(e)});if(!items.length||items.length!==kids.length-kids.filter(k=>getComputedStyle(k).gridColumnEnd==='-1').length)return;
+ if(items.length===1){items[0].style.setProperty('grid-column','1/-1','important');return}
+ const tr=cs.gridTemplateColumns.split(' ').filter(Boolean).map(parseFloat),c=tr.length;if(c<2)return;
+ const gap=parseFloat(cs.columnGap)||0,W=g.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),tw=(W-gap*(c-1))/c,n=items.length;
+ const st=k=>{const r=n%k;return r?k/r:1};let best=Math.min(c,n);
+ if(n>c){for(const k of [c+1,c-1]){if(k<2||k>n)continue;const w=(W-gap*(k-1))/k;if(k>c&&(w<tw*.8||w<150))continue;if(st(k)<st(best)-.01)best=k}}
+ const r=n%best;if(best===c&&!r)return;
+ const u=r?best*r:best;g.classList.add('fillrow');g.style.setProperty('grid-template-columns',`repeat(${u},minmax(0,1fr))`,'important');
+ if(r)items.forEach((k,i)=>k.style.setProperty('grid-column',`span ${i>=n-r?best:r}`,'important'))})}
+{let fr=0;const qf=()=>{if(!fr)fr=requestAnimationFrame(()=>{fr=0;fillRows()})};new MutationObserver(qf).observe($('scr'),{childList:true,subtree:true});new ResizeObserver(qf).observe($('scr'));addEventListener('resize',qf)}
 draw();
 }
 </script>
