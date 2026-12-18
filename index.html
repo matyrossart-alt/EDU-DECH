@@ -1737,11 +1737,12 @@ const VID={
      {t:'2. stupeň',src:'video/R4-vanek-2-stupen.mp4',poster:'video/R4-vanek-2-stupen.jpg',len:'2:53'}],
  OA1:[{t:'1. stupeň',src:'video/OA1-klidny-rytmus-1-stupen.mp4',poster:'video/OA1-klidny-rytmus-1-stupen.jpg',len:'3:10'},
      {t:'2. stupeň',src:'video/OA1-klidny-rytmus-2-stupen.mp4',poster:'video/OA1-klidny-rytmus-2-stupen.jpg',len:'3:10'}],
+ B9:[{t:'1. stupeň',src:'video/B9-volny-nosik-1-stupen.mp4',poster:'video/B9-volny-nosik-1-stupen.jpg',len:'2:37'}],
  R5:[{t:'1. stupeň',src:'video/R5-dechove-schudky-1-stupen.mp4',poster:'video/R5-dechove-schudky-1-stupen.jpg',len:'2:45'},
      {t:'2. stupeň',src:'video/R5-dechove-schudky-2-stupen.mp4',poster:'video/R5-dechove-schudky-2-stupen.jpg',len:'2:47'}]};
 function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage===2?1:0,v=L[k];
  const tabs=L.length>1?`<div class="vtabs" role="tablist" aria-label="Verze videa">${L.map((x,i)=>`<button role="tab" data-a="vtab" data-id="${i}" aria-selected="${i===k}">${esc(x.t)}</button>`).join('')}</div>`:'';
- return `<figure class="exvid" data-ex="${esc(id)}">${tabs}<video controls playsinline preload="none" poster="${v.poster}" src="${v.src}" aria-label="Video ke cvičení ${esc(id)}"></video><figcaption><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>Video ke cvičení${L.length>1?' · '+esc(v.t):''} · ${v.len} min</span></figcaption></figure>`}
+ return `<figure class="exvid" data-ex="${esc(id)}">${tabs}<video controls playsinline preload="none" poster="${v.poster}" src="${v.src}" aria-label="Video ke cvičení ${esc(id)}"></video><figcaption><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>Video ke cvičení${v.t?' · '+esc(v.t):''} · ${v.len} min</span></figcaption></figure>`}
 function vTab(b){const f=b.closest('.exvid'),L=VID[f.dataset.ex],v=L[+b.dataset.id],m=f.querySelector('video');m.pause();m.poster=v.poster;m.src=v.src;f.querySelectorAll('.vtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('figcaption span').textContent=`Video ke cvičení · ${v.t} · ${v.len} min`}
 // Videoprůvodce pro učitele (soubor ve složce video/, okno s přehrávačem).
 function vpOpen(o){document.querySelectorAll('.vpop,.vpdim').forEach(e=>{const v=e.querySelector('video');v&&v.pause();e.remove()});document.body.classList.toggle('vpopen',o);
@@ -1760,6 +1761,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Jen změny obsahu, struktury a přidané věci, NE vzhled ani velikost (Maty). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:18,d:'2026-12-18',k:'n',t:'Video ke cvičení B9 Volný nosík',x:'Video pro 1. stupeň.',a:'ex',id:'B9'},
  {n:17,d:'2026-12-18',k:'n',t:'Video ke cvičení OA1 Klidný rytmus',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'OA1'},
  {n:16,d:'2026-12-18',k:'n',t:'Video ke cvičení R4 Vánek',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R4'},
  {n:15,d:'2026-12-18',k:'n',t:'Video ke cvičení R3 Klidný čtverec',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R3'},
