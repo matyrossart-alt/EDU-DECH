@@ -968,6 +968,43 @@ html.pvon,html.pvon body{overflow:hidden}
 @media(max-width:700px){.web .nav .nucl,body:not(.web) .nav .nucl{display:none}}
 body:not(.web) .nav .nucl{display:none}
 .web .nav .nucl{text-align:left;line-height:1.2}
+
+/* ===== Novinky (zvoneček) ===== */
+.zbell{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:light-dark(#fff,var(--card));display:grid;place-items:center;cursor:pointer;flex:none;margin-left:8px;padding:0;color:inherit}
+.zbell svg{width:23px;height:23px}
+.zbell b{position:absolute;top:-5px;right:-6px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#C99A3B;color:#1d1a12;font:800 12px/17px Figtree,system-ui,sans-serif;border:2px solid light-dark(#fff,#0e1a19);text-align:center}
+.zbell:hover,.zbell[aria-expanded=true]{background:var(--sky);border-color:#2E7D78}
+.zbell.ring svg{animation:zring 2.6s ease-in-out infinite;transform-origin:50% 12%}
+.zbell.ring b{animation:zpulse 2.6s ease-in-out infinite}
+@keyframes zring{0%,48%,100%{transform:rotate(0)}6%{transform:rotate(16deg)}12%{transform:rotate(-14deg)}18%{transform:rotate(11deg)}24%{transform:rotate(-8deg)}30%{transform:rotate(5deg)}36%{transform:rotate(-2deg)}}
+@keyframes zpulse{0%,48%,100%{transform:scale(1)}12%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.zbell.ring svg,.zbell.ring b{animation:none}}
+.web .top .zbell{order:10}
+.zdim{position:fixed;inset:0;background:#0e1a1966;z-index:80}
+.zpop{position:fixed;z-index:81;background:var(--card);border-radius:18px;box-shadow:0 18px 50px #1d5c5a40,0 2px 8px #0002;border:1px solid var(--line);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;top:72px;right:18px;width:min(430px,calc(100vw - 36px));max-height:calc(100vh - 100px)}
+@media(max-width:700px){.zpop{top:auto;left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0;max-height:85vh}.zpop::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}}
+@media(min-width:701px){.zdim{background:transparent}}
+.zpop .zh{padding:14px 18px 12px;border-bottom:1px solid var(--line);background:light-dark(linear-gradient(#F4F9F7,#fff),var(--card))}
+.zpop .zhr{display:flex;align-items:center;gap:8px}
+.zpop h2{margin:0;font:700 20px Lora,serif;color:var(--head);display:flex;align-items:center;gap:8px;flex:1}
+.zpop h2 svg{width:22px;height:22px}
+.zpop .zx{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.zpop .zh p{margin:6px 0 0;font-size:13.5px;color:var(--mut);line-height:1.4}
+.zlist{overflow:auto;padding:2px 0 8px;overscroll-behavior:contain}
+.zday{font:800 11.5px Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#8E6114,#E2C07A);padding:14px 18px 6px}
+.zit{display:grid;grid-template-columns:86px 1fr auto;gap:3px 12px;align-items:start;padding:10px 18px;border-left:4px solid transparent;width:100%;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+button.zit{cursor:pointer}button.zit:hover{background:var(--sky)}
+.zit.new{border-left-color:#C99A3B;background:light-dark(#FBF6EC,#2a2416)}
+.zit .t{grid-column:2;font:700 15px Figtree,system-ui,sans-serif;color:var(--head);line-height:1.3}
+.zit .d{grid-column:2;font-size:13.5px;color:var(--mut);line-height:1.4}
+.zit .go{grid-row:1/3;grid-column:3;align-self:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--head);font-weight:700}
+.ztag{grid-row:1/3;grid-column:1;justify-self:start;font:800 10.5px Figtree,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:7px;white-space:nowrap;margin-top:2px}
+.ztag.n{background:#1D5C5A;color:#fff}
+.ztag.u{background:light-dark(#F3E4C2,#3a2f17);color:light-dark(#7a5410,#E2C07A);border:1px solid light-dark(#e0c483,#6b5525)}
+.ztag.o{background:none;color:var(--mut);border:1px dashed light-dark(#9fbab5,#4f6e6a)}
+.zit.rem .t{text-decoration:line-through;text-decoration-color:#9fbab5aa;color:var(--mut)}
+.zfoot{padding:10px 18px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:light-dark(#F4F9F7,var(--card))}
+@media print{.zbell,.zpop,.zdim{display:none!important}}
 </style>
 </head>
 <body>
@@ -1448,7 +1485,7 @@ function draw(){
  else if(v==='area'||v==='aintro')c=AC[st.id];else if(v==='mk'&&MK[st.id])c=AC[A.indexOf(MK[st.id].area)]||c;else if(v==='subj')c=sc(subj(st.id));else if(v==='topic')c=sc(subj(T.find(x=>x.id===st.id).pr));
  else if(v==='teach')c='#8E6114';else if(v==='ex'||v==='db'||v==='reg'||v==='grp')c=DC.III;else if(v==='files'||v==='allpdf')c=DC.VI;else if(v==='ucl')c='#2E7D78';
  const ap=$('app');if(c)ap.style.setProperty('--c',c);else ap.style.removeProperty('--c');
- PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+(st.v==='home'?'':`<input class="search tsearch tsg" id="q2" type="search" placeholder="Hledat v celé metodice…" aria-label="Hledat v celé metodice">`)+acct();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
+ PX={};const[a,b]=views[st.v]();$('top').innerHTML=a+(st.v==='home'?'':`<input class="search tsearch tsg" id="q2" type="search" placeholder="Hledat v celé metodice…" aria-label="Hledat v celé metodice">`)+acct()+zBell();$('scr').innerHTML=b;if(['reg','grp','ex','aintro','chap'].includes(st.v)&&!document.querySelector('#scr .read')&&document.querySelector('#scr .doc')){const sc=$('scr'),rd=document.createElement('div');rd.className='read';rd.innerHTML='<div class="rmain"></div><aside class="rside"><div class="otp"></div></aside>';rd.firstChild.append(...sc.childNodes);sc.append(rd);rd.querySelectorAll('.doc').forEach(d=>d.closest('.rmain')&&d.parentElement===rd.firstChild&&!rd.querySelector('.rmain>.doc.mainDoc')&&d.classList.add('mainDoc'))}
 if(PX.t&&!['home','teach','db','files'].includes(st.v)){const sc=$('scr'),host=sc.querySelector('.rmain')||sc;let h=host.querySelector('.phead');
   if(!h){h=document.createElement('header');h.className='phead';h.innerHTML=`<h1>${PX.t}</h1>`;host.prepend(h)}
   const hh=h.querySelector('h1');if(PX.lead)hh.insertAdjacentHTML('afterend',`<p class="plead">${PX.lead}</p>`);
@@ -1587,6 +1624,39 @@ window.fetch&&fetch('content/materialy-cz.json').then(r=>r.ok?r.json():null).the
 window.fetch&&['dil-I','dil-II','dil-III','dil-IV','dil-V','dil-VI'].forEach(n=>fetch('content/'+n+'.json').then(r=>r.ok?r.json():{}).then(j=>{if(n==='dil-III')loadIII(j);else if(n==='dil-V')loadV(j);else K=Object.assign(K,n==='dil-IV'?j.K||{}:j);draw()}).catch(()=>{}));
 $('app').style.setProperty('--fs',FS);applyTheme();mqd.addEventListener&&mqd.addEventListener('change',()=>{applyTheme();draw()});
 draw();authInit();
+
+/* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
+const NEWS=[
+ {n:7,d:'2026-12-18',k:'n',t:'Zvoneček s novinkami',x:'Aplikace se stále vyvíjí. Tady se vždy dozvíte, co přibylo, co se změnilo a co jsme odebrali.'},
+ {n:6,d:'2026-12-18',k:'u',t:'Teorie a pracovní listy',x:'V demo verzi si listy můžete prohlédnout přímo v aplikaci.',a:'tab',id:'ucl'},
+ {n:5,d:'2026-12-18',k:'u',t:'Cvičení s odborným vedením',x:'Mají červený štítek, ať je hned vidět, kde je potřeba opatrnost.',a:'tab',id:'db'},
+ {n:4,d:'2026-12-15',k:'n',t:'Matematika: Závěr hodiny (K66)',x:'Nová karta na konec hodiny matematiky.',a:'subj',id:'P.3'},
+ {n:3,d:'2026-12-15',k:'u',t:'Informatika: karty K67–K72',x:'Karty mají nová čísla podle dokumentů, texty zůstaly stejné.',a:'subj',id:'P.7'},
+ {n:2,d:'2026-12-15',k:'n',t:'Teorie a pracovní listy v menu',x:'Teorie pro učitele a pracovní listy z původního webu, u předmětů i ročníků.',a:'tab',id:'ucl'},
+ {n:1,d:'2026-12-14',k:'n',t:'Průvodce metodikou',x:'Zeptejte se na cokoli z metodiky. Odpovídá jen z jejího textu a odkáže na kartu.',a:'gd'}
+];
+const ZTAG={n:'Nové',u:'Upraveno',o:'Odebráno'};
+let ZSEEN=+ls('ed-news-seen',0)||0,ZOPEN=false,ZWAS=0;
+const zTop=()=>NEWS.reduce((m,x)=>Math.max(m,x.n),0);
+const zUnseen=()=>NEWS.filter(x=>x.n>ZSEEN).length;
+const ZIC='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="color:var(--head)"/><path d="M9.8 20.5a2.3 2.3 0 0 0 4.4 0" stroke="#C99A3B" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.6" r="1.3" fill="#C99A3B"/></svg>';
+function zBell(){let u;try{u=zUnseen()}catch(e){return ''}return `<button class="zbell${u?' ring':''}" type="button" data-z="1" aria-expanded="${ZOPEN}" aria-label="Novinky${u?', nových: '+u:''}" title="Novinky">${ZIC}${u?`<b>${u}</b>`:''}</button>`}
+const zDate=d=>{const t=new Date(d+'T12:00:00'),n=new Date();const s=t.getDate()+'. '+['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'][t.getMonth()];return (t.toDateString()===n.toDateString()?'Dnes · ':'')+s};
+function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove());const b=document.querySelector('.zbell');if(b)b.outerHTML=zBell();if(!ZOPEN)return;
+ let h='',last='';for(const x of NEWS){if(x.d!==last){h+=`<div class="zday">${zDate(x.d)}</div>`;last=x.d}
+  const tag=x.a?'button':'div',at=x.a?` type="button" data-za="${x.a}" data-zid="${x.id||''}"`:'';
+  h+=`<${tag} class="zit${x.n>ZWAS?' new':''}${x.k==='o'?' rem':''}"${at}><span class="ztag ${x.k}">${ZTAG[x.k]}</span><span class="t">${esc(x.t)}</span><span class="d">${esc(x.x)}</span>${x.a?'<span class="go" aria-hidden="true">›</span>':''}</${tag}>`}
+ const dm=document.createElement('div');dm.className='zdim';dm.onclick=()=>zOpen(false);
+ const p=document.createElement('section');p.className='zpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Novinky');
+ p.innerHTML=`<div class="zh"><div class="zhr"><h2>${ZIC}Novinky</h2><button class="zx" type="button" aria-label="Zavřít">×</button></div><p>Aplikace se stále vyvíjí. Tady vždy uvidíte, co přibylo, co se změnilo a co jsme odebrali.</p></div><div class="zlist">${h}</div>${NEWS.some(x=>x.n>ZWAS)?'<div class="zfoot">Zlatě podbarvené = nové od vaší poslední návštěvy.</div>':''}`;
+ p.querySelector('.zx').onclick=()=>zOpen(false);
+ p.addEventListener('click',e=>{const i=e.target.closest('[data-za]');if(!i)return;const a=i.dataset.za,id=i.dataset.zid;zOpen(false);
+  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
+ document.body.append(dm,p);p.querySelector('.zx').focus()}
+function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
+document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ZOPEN)zOpen(false)});
+draw();
 }
 </script>
 </body>
