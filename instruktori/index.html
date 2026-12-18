@@ -206,6 +206,21 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 
 .prlock{min-height:calc(100vh - 120px)}
 .prsec{padding-top:2px}
+
+/* dlaždice Školy: plná zlatá, první a jiná než ostatní */
+.dbhub .dbt.sk{grid-column:1/-1;min-height:0;background:linear-gradient(120deg,#C99A3B,#B8892E 60%,#A97B22);border-color:#A97B22;border-top-color:#8E6114;color:#1f1a10;box-shadow:0 14px 30px -18px #8E6114}
+.dbhub .dbt.sk .bd{background:#143F3E}.dbhub .dbt.sk .ey{color:#3b2a08}.dbhub .dbt.sk b{color:#1f1a10;font-size:24px}.dbhub .dbt.sk>span{color:#2f2410}
+.dbhub .dbt.sk .dbc{color:#143F3E;font-weight:700}.dbhub .dbt.sk em{background:#143F3E;color:#fff}.dbhub .dbt.sk .prnew{background:#143F3E;color:#fff}
+.dbhub .dbt.sk .prbell{background:#143F3E;color:#fff}
+/* školy podle krajů */
+.prkraj{margin-top:14px}
+.prkraj>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 4px;border-bottom:2px solid light-dark(#C99A3B,#8E6114);margin-bottom:4px}
+.prkraj>summary::-webkit-details-marker{display:none}
+.prkraj>summary b{font:700 20px/1.2 Lora,serif;color:light-dark(#143F3E,#E8F3F0)}
+.prkraj>summary b::before{content:'▾';display:inline-block;margin-right:8px;color:#C99A3B;transition:transform .15s}
+.prkraj:not([open])>summary b::before{transform:rotate(-90deg)}
+.prkraj>summary span{font:600 13.5px/1.3 Figtree,system-ui,sans-serif;color:var(--mut)}.prkraj>summary em{font-style:normal;color:light-dark(#8E6114,#E2C07A)}
+.prkraj .prsk{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -286,8 +301,8 @@ function vHome(){
  else body=`<div class="dbhub prhub">${S.map(s=>{const n=s.items.filter(i=>i.nove).length,sn=s.typ==='skoly'?skn:0;
    const cnt=s.typ==='skoly'?prN((s.skoly||[]).length,'škola','školy','škol'):s.typ==='kviz'?prN(s.items.length,'otázka','otázky','otázek'):s.typ==='kroky'?prN(s.items.length,'krok','kroky','kroků'):s.typ==='slib'?prN(s.items.length,'dvojice','dvojice','dvojic'):prN(s.items.length,'karta','karty','karet');
    const dbc=sn?`<span class="prnew">${prN(sn,'nová škola','nové školy','nových škol')}</span>`:n?`<span class="prnew">${prN(n,'novinka','novinky','novinek')}</span>`:s.typ==='skoly'?((s.skoly||[]).filter(x=>!x.ins).length+' volných'):s.typ==='kviz'?(PR.k.length?PR.k.filter(k=>s.items.some(i=>i.id===k)).length+' z '+s.items.length+' umíš':'Projdi si otázky'):'Otevřít';
-   return `<button class="dbt" data-a="sec" data-id="${s.id}" style="--g:${PRG[s.id]||'#2E7D78'}">${sn?`<span class="prbell">${sn}</span>`:''}<i class="bd">${svg('pr_'+s.ic)}</i><small class="ey">${cnt}</small><b>${esc(s.n)}</b><span>${esc(s.s)}</span><span class="dbc">${dbc}</span><em>${ARW}</em></button>`}).join('')}</div>`;
- return `<div class="home-hero prhero">${WAVES}<small class="ey">Pro instruktory EDU DECH</small><h4>Prodejní příručka</h4><p>Jak metodiku nabídnout škole, co říct řediteli a jak odpovědět na námitky. Všechno podle textu metodiky.</p><div class="stats"><span><b>${S.length}</b> oddílů</span><span><b>${nam?nam.items.length:0}</b> námitek</span>${sk?`<span><b>${(sk.skoly||[]).length}</b> škol</span>`:''}${nn+skn?`<span class="prst"><b>${nn+skn}</b> ${prN(nn+skn,'novinka','novinky','novinek').replace(/^\d+ /,'')}</span>`:''}</div></div>
+   return `<button class="dbt${s.typ==='skoly'?' sk':''}" data-a="sec" data-id="${s.id}" style="--g:${PRG[s.id]||'#2E7D78'}">${sn?`<span class="prbell">${sn}</span>`:''}<i class="bd">${svg('pr_'+s.ic)}</i><small class="ey">${cnt}</small><b>${esc(s.n)}</b><span>${esc(s.s)}</span><span class="dbc">${dbc}</span><em>${ARW}</em></button>`}).join('')}</div>`;
+ return `<div class="home-hero prhero">${WAVES}<small class="ey">Pro instruktory EDU DECH</small><h4>Prodejní příručka</h4><p>Všechno, co potřebuješ na schůzku se školou: co říct, co nikdy neslibovat a jak odpovědět na námitky.</p><div class="stats"><span><b>${S.length}</b> oddílů</span><span><b>${nam?nam.items.length:0}</b> námitek</span>${sk?`<span><b>${(sk.skoly||[]).length}</b> škol</span>`:''}${nn+skn?`<span class="prst"><b>${nn+skn}</b> ${prN(nn+skn,'novinka','novinky','novinek').replace(/^\d+ /,'')}</span>`:''}</div></div>
   <input class="search" id="prq" type="search" placeholder="Hledat v příručce i ve školách, např. „rodiče“" value="${esc(PR.q)}" aria-label="Hledat v příručce">${body}
   <p class="prmut prfoot">${PR.d.admin?'Jsi přihlášená jako autorka metodiky: můžeš upravovat a mazat vše. · ':''}<button class="prlink" data-a="prx" data-op="jmeno">Změnit jméno</button> · <button class="prlink" data-a="prx" data-op="instal">Jak si aplikaci dát do mobilu</button></p>`}
 const prAct=(i,s)=>{const own=i.a&&i.a===prJm();return (PR.d.admin||(!i.z&&own))?`<span class="pract"><button data-a="prx" data-op="edit" data-s="${s.id}" data-id="${esc(i.id)}">${svg('pr_edit')}Upravit</button><button data-a="prx" data-op="del" data-s="${s.id}" data-id="${esc(i.id)}">${svg('pr_del')}Smazat</button></span>`:''};
@@ -299,16 +314,17 @@ function prSkoly(s){
  const F=[['vse','Všechny',all.length],['volne','Volné',all.filter(x=>!x.ins).length],['moje','Moje',all.filter(mine).length],['nove','Nové',all.filter(isNew).length]];
  let L=all.filter(x=>PR.sf==='vse'||(PR.sf==='volne'&&!x.ins)||(PR.sf==='moje'&&mine(x))||(PR.sf==='nove'&&isNew(x)));
  if(q)L=L.filter(x=>(x.n+' '+x.m+' '+x.kraj+' '+(x.ins||'')).toLowerCase().includes(q));
- L=L.slice().sort((a,b)=>(isNew(b)-isNew(a))||(a.kraj||'').localeCompare(b.kraj||'','cs')||a.n.localeCompare(b.n,'cs'));
+ L=L.slice().sort((a,b)=>(a.kraj||'~').localeCompare(b.kraj||'~','cs')||(isNew(b)-isNew(a))||a.n.localeCompare(b.n,'cs'));
+ const K=[];L.forEach(x=>{const k=x.kraj||'Kraj neuveden';let g=K.find(g=>g.k===k);if(!g)K.push(g={k,L:[]});g.L.push(x)});
  const stv=PR.d.stavy||[];
  return `<div class="prskt"><div class="seg prseg">${F.map(([k,l,n])=>`<button data-a="prx" data-op="sf" data-id="${k}" aria-pressed="${PR.sf===k}">${l} <small>${n}</small></button>`).join('')}</div>
   <input class="search" id="prsq" type="search" placeholder="Hledat školu, město nebo instruktora" value="${esc(PR.sq)}" aria-label="Hledat školu"></div>
-  <div class="prsk">${L.map(x=>{const my=mine(x),si=Math.max(0,stv.indexOf(x.stav)),can=my||x.tab||PR.d.admin;return `<div class="prskc${my?' mine':''}${x.ins&&!my?' taken':''}${isNew(x)?' new':''}">
-   <div class="prskh"><i class="bd">${svg('pr_school')}</i><div><small>${esc(x.kraj||'')}</small><b>${esc(x.n)}${isNew(x)?'<span class="prnb">Nová</span>':''}</b><span>${esc(x.m||'')}</span></div></div>
+  ${K.map(g=>`<details class="prkraj" open><summary><b>${esc(g.k)}</b><span>${prN(g.L.length,'škola','školy','škol')}${g.L.filter(x=>!x.ins).length?' · '+g.L.filter(x=>!x.ins).length+' volné':''}${g.L.filter(isNew).length?' · <em>'+prN(g.L.filter(isNew).length,'nová','nové','nových')+'</em>':''}</span></summary><div class="prsk">${g.L.map(x=>{const my=mine(x),si=Math.max(0,stv.indexOf(x.stav)),can=my||x.tab||PR.d.admin;return `<div class="prskc${my?' mine':''}${x.ins&&!my?' taken':''}${isNew(x)?' new':''}">
+   <div class="prskh"><i class="bd">${svg('pr_school')}</i><div><b>${esc(x.n)}${isNew(x)?'<span class="prnb">Nová</span>':''}</b><span>${esc(x.m||'')}</span></div></div>
    <div class="prskf">${x.ins?`<span class="prwho">${svg('f_user')}${my?'Moje škola':esc(x.ins)}</span>`:'<span class="prwho free">Volná, zatím bez instruktora</span>'}<span class="prstav s${si}">${esc(x.stav)}</span></div>
    ${x.p?`<p class="prskp">${esc(x.p)}</p>`:''}
    ${!x.ins?`<button class="prbtn sm" data-a="prx" data-op="beru" data-id="${esc(x.k)}">Beru si ji</button>`:''}
-   ${can?`<details class="prskd"><summary>Zapsat výsledek jednání</summary><div class="prstavy">${stv.slice(1).map(t=>`<button data-a="prx" data-op="stav" data-id="${esc(x.k)}" data-t="${esc(t)}" aria-pressed="${x.stav===t}">${esc(t)}</button>`).join('')}</div><div class="prskb"><button data-a="prx" data-op="pozn" data-id="${esc(x.k)}">${svg('pr_edit')}Poznámka</button>${my||(PR.d.admin&&!x.tab&&x.ins)?`<button data-a="prx" data-op="pustit" data-id="${esc(x.k)}">Uvolnit školu</button>`:''}</div></details>`:''}</div>`}).join('')||`<div class="empty"><b>${all.length?'Žádná škola neodpovídá':'Seznam je zatím prázdný'}</b>${all.length?'Zkus jiný filtr.':'Školy se načtou ze sdílené tabulky.'}</div>`}</div>`}
+   ${can?`<details class="prskd"><summary>Zapsat výsledek jednání</summary><div class="prstavy">${stv.slice(1).map(t=>`<button data-a="prx" data-op="stav" data-id="${esc(x.k)}" data-t="${esc(t)}" aria-pressed="${x.stav===t}">${esc(t)}</button>`).join('')}</div><div class="prskb"><button data-a="prx" data-op="pozn" data-id="${esc(x.k)}">${svg('pr_edit')}Poznámka</button>${my||(PR.d.admin&&!x.tab&&x.ins)?`<button data-a="prx" data-op="pustit" data-id="${esc(x.k)}">Uvolnit školu</button>`:''}</div></details>`:''}</div>`}).join('')}</div></details>`).join('')||`<div class="empty"><b>${all.length?'Žádná škola neodpovídá':'Seznam je zatím prázdný'}</b>${all.length?'Zkus jiný filtr.':'Školy se načtou ze sdílené tabulky.'}</div>`}</div>`}
 function prKviz(s){
  const it=s.items;if(!it.length)return '<p class="empty">Zatím tu nejsou otázky.</p>';
  const todo=it.filter(i=>!PR.k.includes(i.id)),done=it.length-todo.length;
