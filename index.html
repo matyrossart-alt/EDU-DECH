@@ -1627,6 +1627,7 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:9,d:'2026-12-18',k:'n',t:'Člověk a jeho svět: úvod a karty K76–K81',x:'Nová vzdělávací oblast pro 1. stupeň se šesti metodickými kartami (místo, lidé, minulost, příroda, zdraví, peníze).',a:'area',id:'3'},
  {n:7,d:'2026-12-18',k:'n',t:'Zvoneček s novinkami',x:'Aplikace se stále vyvíjí. Tady se vždy dozvíte, co přibylo, co se změnilo a co jsme odebrali.'},
  {n:6,d:'2026-12-18',k:'u',t:'Teorie a pracovní listy',x:'V demo verzi si listy můžete prohlédnout přímo v aplikaci.',a:'tab',id:'ucl'},
  {n:5,d:'2026-12-18',k:'u',t:'Cvičení s odborným vedením',x:'Mají červený štítek, ať je hned vidět, kde je potřeba opatrnost.',a:'tab',id:'db'},
@@ -1651,7 +1652,7 @@ function zDraw(){document.querySelectorAll('.zpop,.zdim').forEach(e=>e.remove())
  p.innerHTML=`<div class="zh"><div class="zhr"><h2>${ZIC}Novinky</h2><button class="zx" type="button" aria-label="Zavřít">×</button></div><p>Aplikace se stále vyvíjí. Tady vždy uvidíte, co přibylo, co se změnilo a co jsme odebrali.</p></div><div class="zlist">${h}</div>${NEWS.some(x=>x.n>ZWAS)?'<div class="zfoot">Zlatě podbarvené = nové od vaší poslední návštěvy.</div>':''}`;
  p.querySelector('.zx').onclick=()=>zOpen(false);
  p.addEventListener('click',e=>{const i=e.target.closest('[data-za]');if(!i)return;const a=i.dataset.za,id=i.dataset.zid;zOpen(false);
-  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
+  if(a==='gd')gOpen(true);else if(a==='tab'){hist.length=0;Object.assign(st,{v:id,q:''});draw();$('scr').scrollTop=0}else if(a==='area')go('area',{id});else if(a==='subj'){const s=subj(id);go('subj',{id,gr:0,stage:s.st.includes(st.stage)?st.stage:s.st[0]})}});
  document.body.append(dm,p);p.querySelector('.zx').focus()}
 function zOpen(o){ZOPEN=o;if(o){ZWAS=ZSEEN;ZSEEN=zTop();lss('ed-news-seen',ZSEEN)}zDraw();if(!o){const b=document.querySelector('.zbell');b&&b.focus()}}
 document.addEventListener('click',e=>{if(e.target.closest('.zbell')){e.stopPropagation();zOpen(!ZOPEN)}},true);
