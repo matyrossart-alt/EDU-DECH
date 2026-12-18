@@ -7,11 +7,14 @@
 //   Obě ID nejsou tajná, žádný client secret se nepoužívá. Prázdné ID = ten způsob přihlášení je vypnutý.
 //   ALLOWED_DOMAINS      – např. "skola1.cz,skola2.cz"; prázdné = kdokoli
 // Průvodce metodikou: viz worker/pruvodce.js (tajný ANTHROPIC_API_KEY, CLAUDE_MODEL, PRUVODCE_LIMIT).
+//   INSTRUKTOR_HESLO     – heslo k prodejní příručce pro instruktory (worker/prirucka.js). Prázdné = příručka vypnutá.
+//   ADMIN_EMAILS         – e-maily přihlášených účtů, které smí v příručce upravovat a mazat cokoli.
 //   NAHLED_HESLO         – heslo pro náhled. Vyplněné = celý web je zamčený, otevře se až po zadání hesla.
 //                          Prázdné = web je volně přístupný (ostrý provoz). Změna hesla odhlásí všechny.
 // Klíč k podpisu přihlášení si Worker vytvoří sám a uloží (nebo ho lze zadat jako secret SESSION_SECRET).
 import { DurableObject } from 'cloudflare:workers';
 import { pruvodce, quota } from './pruvodce.js';
+import { prirucka, priruckaDO } from './prirucka.js';
 
 const SESSION_DAYS = 60;
 const MAX_BODY = 256 * 1024;
@@ -19,6 +22,7 @@ const MAX_BODY = 256 * 1024;
 // Data jednoho učitele: jeden Durable Object (SQLite) na účet.
 export class UserData extends DurableObject {
   async fetch(req) {
+    if (new URL(req.url).pathname === '/prirucka') return priruckaDO(this.ctx.storage, req);
     if (new URL(req.url).pathname === '/quota') return json(await quota(this.ctx.storage, req));
     if (new URL(req.url).pathname === '/key') {
       let k = await this.ctx.storage.get('k');
@@ -77,6 +81,7 @@ export default {
       if (p === '/api/me') return await me(req, env);
       if (p === '/api/data') return await data(req, env);
       if (p === '/api/pruvodce') return await guide(req, env);
+      if (p === '/api/prirucka' || p.startsWith('/api/prirucka/')) return await prirucka(req, env, p, { json, cookies, cookie, session, sameOrigin });
       if (/^\/materialy\/.+\.(pdf|zip)$/i.test(p) && !(await pdfOk(req, env))) return pdfZamceno();
     } catch (e) {
       console.error(e);
