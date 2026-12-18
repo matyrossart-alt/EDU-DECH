@@ -70,14 +70,16 @@ export default {
     const p = url.pathname;
     // Aplikace pro instruktory (/instruktori/) je samostatná: má vlastní heslo, zámek demo verze se na ni nevztahuje.
     const instr = p === '/instruktori' || p.startsWith('/instruktori/') || p === '/api/prirucka' || p.startsWith('/api/prirucka/') || p.startsWith('/fonts/');
+    // Přihlášení autorky Googlem z aplikace pro instruktorů (?zpet=instruktori) projde i bez hesla demo verze a vrátí se zpět.
+    const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || cookies(req).ed_back === '1');
     if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
-    if (env.NAHLED_HESLO && !instr) {
+    if (env.NAHLED_HESLO && !instr && !zpet) {
       const g = await nahled(req, env, url);
       if (g) return g;
     }
     try {
       const m = p.match(/^\/auth\/(google|microsoft)(\/callback|\/finish)?$/);
-      if (m && !m[2]) return start(m[1], env, url);
+      if (m && !m[2]) return start(m[1], env, url, url.searchParams.get('zpet') === 'instruktori');
       if (m && m[2] === '/callback') return returnPage(m[1]);
       if (m && m[2] === '/finish' && req.method === 'POST') return await finish(m[1], req, env, url);
       if (p === '/auth/logout') return logout(req, url);
@@ -187,7 +189,7 @@ ${chyba ? '<div class="err" role="alert">Heslo nesedí. Zkuste to prosím znovu.
 // Poskytovatel vrátí podepsaný id_token v adrese (#id_token=...). Stránka /auth/<p>/callback ho pošle na /auth/<p>/finish,
 // kde se ověří podpis podle veřejných klíčů poskytovatele, publikum (client ID), vydavatel, platnost a jednorázový nonce.
 
-function start(pid, env, url) {
+function start(pid, env, url, zpet) {
   const P = PROVIDERS[pid], cid = env[P.idVar];
   if (!cid) return page('Přihlášení zatím není zapnuté', `Přihlášení přes ${P.name} ještě není nastavené.`, url);
   const nonce = rnd(24);
@@ -201,7 +203,7 @@ function start(pid, env, url) {
   });
   return new Response(null, {
     status: 302,
-    headers: { Location: P.auth + '?' + q, 'Set-Cookie': cookie('ed_oauth', pid + '.' + nonce, 600, '/auth/'), 'Cache-Control': 'no-store' },
+    headers: [['Location', P.auth + '?' + q], ['Set-Cookie', cookie('ed_oauth', pid + '.' + nonce, 600, '/auth/')], ['Set-Cookie', cookie('ed_back', zpet ? '1' : '', zpet ? 600 : 0, '/auth/')], ['Cache-Control', 'no-store']],
   });
 }
 
@@ -228,7 +230,8 @@ async function finish(pid, req, env, url) {
   const now = Math.floor(Date.now() / 1000);
   const user = { id: P.prefix + u.id, n: u.n || u.e, e: u.e, p: u.p || '', x: now + SESSION_DAYS * 86400 };
   const sess = await sign(env, user);
-  const h = new Headers({ Location: '/?prihlaseni=ok', 'Cache-Control': 'no-store' });
+  const h = new Headers({ Location: cookies(req).ed_back === '1' ? '/instruktori/' : '/?prihlaseni=ok', 'Cache-Control': 'no-store' });
+  h.append('Set-Cookie', cookie('ed_back', '', 0, '/auth/'));
   h.append('Set-Cookie', cookie('ed_sess', sess, SESSION_DAYS * 86400, '/'));
   h.append('Set-Cookie', cookie('ed_oauth', '', 0, '/auth/'));
   return new Response(null, { status: 303, headers: h });

@@ -9,7 +9,7 @@
 export const SEKCE = [
   {
     id: 'skoly', typ: 'skoly', ic: 'pin', n: 'Školy', s: 'Kdo kterou školu má a jak to dopadlo',
-    lead: 'Tady jsou všechny přihlášené školy podle krajů. Když tě nějaká volná láká, klikni na Beru si ji, ať nejedeme za stejným ředitelem dva. A po každém jednání zaklikni, jak to dopadlo.',
+    lead: 'Tady jsou všechny přihlášené školy podle krajů. Když tě nějaká láká, klikni na Zamluvit si školu. Autorka metodiky žádost schválí, ať nejedeme za stejným ředitelem dva. A po každém jednání zaklikni, jak to dopadlo.',
     items: [],
   },
   {
@@ -113,6 +113,11 @@ export const SEKCE = [
     ],
   },
   {
+    id: 'tym', typ: 'lide', ic: 'team', n: 'Instruktoři', s: 'Kontakty na kolegy',
+    lead: 'Tady najdeš ostatní instruktory. Doplň si svůj profil: fotku, telefon, e-mail a kde působíš. Uvidí ho jen instruktoři s heslem.',
+    items: [],
+  },
+  {
     id: 'kviz', typ: 'kviz', ic: 'check', n: 'Trénink před schůzkou', s: 'Zkus si, jestli umíš odpovědět',
     lead: 'Přečti si otázku a odpověz nahlas vlastními slovy. Nemusí to být doslova, hlavně ať tomu rozumíš. Pak se podívej na odpověď a tipy. Až zvládneš všechny, můžeš za ředitelem.',
     pole: ['Otázka', 'Odpověď', 'Opora'],
@@ -145,3 +150,9 @@ export const SEKCE = [
 
 // Výsledek jednání se školou (zaklikává instruktor v aplikaci).
 export const STAVY = ['Zatím neoslovena', 'Oslovena', 'Schůzka domluvena', 'Jednáme', 'Spolupracuje', 'Nemá zájem'];
+
+// Novinky ve zvonečku aplikace (jen obsah a funkce, nikdy vzhled). Nové přidávej nahoru; d = čas v ms.
+export const NOVINKY = [
+  { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Školy si můžeš zamluvit', x: 'U každé školy je tlačítko Zamluvit si školu. Autorka metodiky žádost schválí.', go: 'skoly' },
+  { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Nový oddíl Instruktoři', x: 'Kontakty na kolegy. Doplň si svůj profil s fotkou.', go: 'tym' },
+];
