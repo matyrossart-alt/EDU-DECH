@@ -8,7 +8,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserData"] }],
   // Veřejná ID klientů z Google Cloud a Microsoft Entra (nejsou tajná). Prázdné = přihlášení vypnuté, aplikace funguje dál bez něj.
   // NAHLED_HESLO: heslo pro náhled celé aplikace. Při spuštění do ostrého provozu nastavte "" a web se odemkne pro všechny.
-  "vars": { "NAHLED_HESLO": "Nadech2026", "GOOGLE_CLIENT_ID": "1006682289699-r05h843673ntbom752u0532sibj038ft.apps.googleusercontent.com", "MICROSOFT_CLIENT_ID": "", "ALLOWED_DOMAINS": "", "CLAUDE_MODEL": "claude-opus-5-5", "PRUVODCE_LIMIT": "30", "PRUVODCE_LIMIT_DEMO": "15" },
+  // INSTRUKTOR_HESLO: heslo k prodejní příručce pro instruktory (změna hesla odhlásí všechny instruktory). ADMIN_EMAILS: kdo v příručce smí upravovat a mazat. SKOLY_TABULKA: ID sdílené Google tabulky škol (stačí „kdokoli s odkazem může zobrazit“).
+  "vars": { "NAHLED_HESLO": "Nadech2026", "INSTRUKTOR_HESLO": "Instruktor2026", "ADMIN_EMAILS": "matyrossart@gmail.com", "SKOLY_TABULKA": "1BkEUMHPHGgh6FYHEndHoAhVby6DLlzSeAPfMF_7YaUk", "GOOGLE_CLIENT_ID": "1006682289699-r05h843673ntbom752u0532sibj038ft.apps.googleusercontent.com", "MICROSOFT_CLIENT_ID": "", "ALLOWED_DOMAINS": "", "CLAUDE_MODEL": "claude-opus-5-5", "PRUVODCE_LIMIT": "30", "PRUVODCE_LIMIT_DEMO": "15" },
   // Průvodce metodikou potřebuje tajný údaj ANTHROPIC_API_KEY (Cloudflare › edu-dech › Settings › Variables and Secrets). Bez něj je vypnutý.
   "observability": { "enabled": true }
 }

@@ -1,0 +1,17 @@
+{
+  "id": "/instruktori/",
+  "name": "EDU DECH Instruktoři",
+  "short_name": "Instruktoři",
+  "description": "Prodejní příručka a přehled škol pro instruktory EDU DECH.",
+  "lang": "cs",
+  "start_url": "/instruktori/",
+  "scope": "/instruktori/",
+  "display": "standalone",
+  "background_color": "#143F3E",
+  "theme_color": "#143F3E",
+  "icons": [
+    {"src": "/instruktori/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/instruktori/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/instruktori/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

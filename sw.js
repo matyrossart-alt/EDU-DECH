@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v103';
+const V = 'edudech-v104';
 const PRECACHE = [
   './',
   'index.html',
@@ -40,12 +40,13 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && !k.startsWith('instruktori-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname;
+  if (p.startsWith('/instruktori')) return; // samostatná aplikace pro instruktory má vlastní sw
   if (p.startsWith('/video/')) return; // videa jdou rovnou ze sítě (přehrávání po částech)
   if (p.startsWith('/api/') || p.startsWith('/auth/')) return; // přihlášení a data účtu nikdy z mezipaměti
   const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest|json)$/.test(p) || p.endsWith('sw.js');
