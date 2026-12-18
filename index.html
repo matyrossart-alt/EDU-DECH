@@ -990,11 +990,11 @@ button.mopen{background:none;border:0;font:inherit;text-align:left;cursor:pointe
 .dl.mat .mview{color:var(--mute,#5f6f6d)}
 .pvnote{margin-top:-4px}
 .pact svg{vertical-align:-4px}
-.pv{position:fixed;inset:0;z-index:200;background:rgba(12,34,32,.94);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.pvh{width:min(900px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff;font-family:Figtree,system-ui,sans-serif}
+.pv{position:fixed;inset:0;z-index:200;padding-top:env(safe-area-inset-top);background:rgba(12,34,32,.94);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pvh{width:min(900px,100%);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;color:#fff;font-family:Figtree,system-ui,sans-serif}
 .pvh b{display:block;font-size:17px}.pvh small{opacity:.8;font-size:13px}
 .pvd{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:99px;border:0;background:#C99A3B;color:#1f1606;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}.pvd svg{width:18px;height:18px}
-.pvx{flex:none;width:44px;height:44px;border-radius:99px;border:0;background:#fff;color:#1D5C5A;font-size:28px;line-height:1;cursor:pointer}
+.pvx{flex:none;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 16px 0 12px;border-radius:99px;border:0;background:#fff;color:#1D5C5A;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}.pvx span{font-size:26px;line-height:1;margin-top:-2px}
 .pvb{flex:1;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 12px 24px;-webkit-overflow-scrolling:touch}
 .pvb img{width:min(860px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
 html.pvon,html.pvon body{overflow:hidden}
@@ -1257,7 +1257,7 @@ async function pView(u,t){
  const n=NAHL[u];if(!n){toast('Náhled se nepodařilo načíst. Zkontrolujte připojení.');return}
  const base='materialy/nahled/'+u.replace(/^materialy\//,'').replace(/\.pdf$/i,'')+'/';
  const o=document.createElement('div');o.className='pv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t);
- o.innerHTML=`<div class="pvh"><div><b>${esc(t)}</b><small>${n} ${strN(n)}${PDFOK?'':' · jen k prohlédnutí v demo verzi'}</small></div>${PDFOK?`<button class="pvd">${svg('dl')}Stáhnout PDF</button>`:''}<button class="pvx" aria-label="Zavřít">×</button></div><div class="pvb">${Array.from({length:n},(_,i)=>`<img src="${base}${i+1}.webp" alt="Strana ${i+1} z ${n}" loading="${i<2?'eager':'lazy'}" draggable="false" width="1100" height="1556">`).join('')}</div>`;
+ o.innerHTML=`<div class="pvh"><div><b>${esc(t)}</b><small>${n} ${strN(n)}${PDFOK?'':' · jen k prohlédnutí v demo verzi'}</small></div>${PDFOK?`<button class="pvd">${svg('dl')}Uložit / Tisk</button>`:''}<button class="pvx"><span aria-hidden="true">×</span> Zavřít</button></div><div class="pvb">${Array.from({length:n},(_,i)=>`<img src="${base}${i+1}.webp" alt="Strana ${i+1} z ${n}" loading="${i<2?'eager':'lazy'}" draggable="false" width="1100" height="1556">`).join('')}</div>`;
  const close=()=>{o.remove();document.removeEventListener('keydown',k);document.documentElement.classList.remove('pvon')};
  const k=e=>{if(e.key==='Escape')close()};
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.pvx'))close();else if(e.target.closest('.pvd'))pSave(u,t)});
