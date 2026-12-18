@@ -41,7 +41,8 @@ export async function pruvodce(req, env, u) {
 
   // Denní limit otázek na učitele (Durable Object účtu).
   const stub = env.USERS.get(env.USERS.idFromName(u.id));
-  const lim = Math.max(1, parseInt(env.PRUVODCE_LIMIT || '30', 10) || 30);
+  const demo = String(u.id).startsWith('demo:'); // host demo verze (heslo pro náhled) má nižší limit
+  const lim = Math.max(1, parseInt((demo ? env.PRUVODCE_LIMIT_DEMO : env.PRUVODCE_LIMIT) || (demo ? '15' : '30'), 10) || 30);
   const qt = await (await stub.fetch('https://do/quota', { method: 'POST', body: JSON.stringify({ lim }) })).json();
   if (!qt.ok) return json({ error: 'limit', left: 0 }, 429);
 
