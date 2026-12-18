@@ -73,6 +73,7 @@ export default {
     // Přihlášení autorky Googlem z aplikace pro instruktorů (?zpet=instruktori) projde i bez hesla demo verze a vrátí se zpět.
     const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || ['1', '2'].includes(cookies(req).ed_back) || p === '/auth/predani');
     if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
+    if (p === '/tisk') return await tiskVstup(req, env, url);
     // Stará adresa aplikace pro instruktory přesměruje stránky na vlastní adresu (INSTR_HOST); data (/api/prirucka) jdou dál.
     if (env.INSTR_HOST && p.startsWith('/instruktori/') && !viaInstr(req, env) && req.method === 'GET' && (req.headers.get('Accept') || '').includes('text/html'))
       return Response.redirect('https://' + env.INSTR_HOST + p + url.search, 302);
@@ -90,6 +91,7 @@ export default {
       if (m && m[2] === '/finish' && req.method === 'POST') return await finish(m[1], req, env, url);
       if (p === '/auth/logout') return logout(req, url);
       if (p === '/api/me') return await me(req, env);
+      if (p === '/api/tisk') return await tiskKlic(req, env);
       if (p === '/api/data') return await data(req, env);
       if (p === '/api/pruvodce') return await guide(req, env);
       if (p === '/api/prirucka' || p.startsWith('/api/prirucka/')) return await prirucka(req, env, p, { json, cookies, cookie, session, sameOrigin });
@@ -118,6 +120,29 @@ async function pdfOk(req, env) {
 function pdfZamceno() {
   return new Response('V demo verzi si materiály můžete prohlédnout přímo v aplikaci. Stažení PDF je jen pro přihlášené učitele.', {
     status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+}
+
+/* ---------- tisk z aplikace na ploše iPhonu ---------- */
+// V aplikaci z plochy iOS nefunguje window.print(). Aplikace si proto vyžádá krátký klíč (/api/tisk, platí 10 min)
+// a otevře /tisk?k=… v Safari. Safari nemá cookies aplikace, Worker mu je podle klíče nastaví a přesměruje na stránku k tisku.
+async function tiskKlic(req, env) {
+  if (req.method !== 'POST' || !sameOrigin(req)) return json({ error: 'method' }, 405);
+  const u = await session(req, env);
+  if (!u || String(u.id).startsWith('demo:')) return json({ error: 'login' }, 401);
+  return json({ k: await sign(env, { t: 'tisk', u, x: Math.floor(Date.now() / 1000) + 600 }) });
+}
+async function tiskVstup(req, env, url) {
+  const k = url.searchParams.get('k') || '', s = url.searchParams.get('s') || '';
+  const [body, sig] = k.split('.');
+  let d = null;
+  try {
+    if (body && sig && await crypto.subtle.verify('HMAC', await key(env), b64bytes(sig), new TextEncoder().encode(body))) d = JSON.parse(b64dec(body));
+  } catch { d = null; }
+  if (!d || d.t !== 'tisk' || !d.u || d.x < Date.now() / 1000) return page('Odkaz pro tisk vypršel', 'Vraťte se prosím do aplikace a klepněte na Tisk znovu.', url);
+  const h = new Headers({ Location: '/?tisk=' + encodeURIComponent(s), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+  if (env.NAHLED_HESLO) h.append('Set-Cookie', cookie('ed_nahled', await nahledToken(env), NAHLED_DAYS * 86400, '/'));
+  h.append('Set-Cookie', cookie('ed_sess', await sign(env, d.u), Math.max(60, d.u.x - Math.floor(Date.now() / 1000)), '/'));
+  return new Response(null, { status: 303, headers: h });
 }
 
 /* ---------- zámek pro náhled (NAHLED_HESLO) ---------- */
