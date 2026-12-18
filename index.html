@@ -1729,6 +1729,12 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('l
 const loadV=j=>{MK=j.cards||{};AV=j.areas||{}};
 // Videa ke cvičením (soubory ve složce video/). Více verzí = přepínač nad videem.
 const VID={
+ B4:[{t:'1. stupeň',src:'video/B4-dlane-sleduji-dech-1-stupen.mp4',poster:'video/B4-dlane-sleduji-dech-1-stupen.jpg',len:'1:52'},
+     {t:'2. stupeň',src:'video/B4-dlane-sleduji-dech-2-stupen.mp4',poster:'video/B4-dlane-sleduji-dech-2-stupen.jpg',len:'1:58'}],
+ R3:[{t:'1. stupeň',src:'video/R3-klidny-ctverec-1-stupen.mp4',poster:'video/R3-klidny-ctverec-1-stupen.jpg',len:'1:57'},
+     {t:'2. stupeň',src:'video/R3-klidny-ctverec-2-stupen.mp4',poster:'video/R3-klidny-ctverec-2-stupen.jpg',len:'2:00'}],
+ R4:[{t:'1. stupeň',src:'video/R4-vanek-1-stupen.mp4',poster:'video/R4-vanek-1-stupen.jpg',len:'2:45'},
+     {t:'2. stupeň',src:'video/R4-vanek-2-stupen.mp4',poster:'video/R4-vanek-2-stupen.jpg',len:'2:53'}],
  R5:[{t:'1. stupeň',src:'video/R5-dechove-schudky-1-stupen.mp4',poster:'video/R5-dechove-schudky-1-stupen.jpg',len:'2:45'},
      {t:'2. stupeň',src:'video/R5-dechove-schudky-2-stupen.mp4',poster:'video/R5-dechove-schudky-2-stupen.jpg',len:'2:47'}]};
 function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage===2?1:0,v=L[k];
@@ -1752,6 +1758,9 @@ draw();authInit();
 
 /* ===== Novinky (zvoneček). Jen změny obsahu, struktury a přidané věci, NE vzhled ani velikost (Maty). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:16,d:'2026-12-18',k:'n',t:'Video ke cvičení R4 Vánek',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R4'},
+ {n:15,d:'2026-12-18',k:'n',t:'Video ke cvičení R3 Klidný čtverec',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R3'},
+ {n:14,d:'2026-12-18',k:'n',t:'Video ke cvičení B4 Dlaně sledují dech',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'B4'},
  {n:13,d:'2026-12-18',k:'u',t:'Cvičení jako rozcestník',x:'Stránka Cvičení má dlaždice: Registr databáze, Buteyko, Relaxace a seberegulace, Oxygen Advantage a Měření. Dlaždice otevře cvičení dané skupiny.',a:'tab',id:'db'},
  {n:11,d:'2026-12-18',k:'n',t:'Videoprůvodce pro učitele',x:'Krátký film o tom, jak s metodikou a aplikací pracovat. Spustíte ho zlatým tlačítkem na úvodní stránce nebo v menu.',a:'vp'},
  {n:10,d:'2026-12-18',k:'n',t:'Video ke cvičení R5 Dechové schůdky',x:'U cvičení je první video, ve dvou verzích: pro 1. a pro 2. stupeň. Přepnete je tlačítkem nad videem.',a:'ex',id:'R5'},
