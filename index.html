@@ -848,21 +848,21 @@ a.pact{text-decoration:none}
 .ovb{display:inline-flex!important;align-items:center;gap:5px;padding:2px 10px 2px 7px;border-radius:99px;background:#C0362C;color:#fff!important;font:700 12.5px/1.45 Figtree,system-ui,sans-serif!important;letter-spacing:.02em;white-space:nowrap;vertical-align:.08em;--ovx:#C0362C;box-shadow:inset 0 -2px 0 #0000001f}
 .ovb .ovi{color:#fff}
 .doc .ovb{font-size:.8em!important;margin:0 .15em}
-.scr .row.ov{background:light-dark(#FDF0EE,#2e1715);border:2px solid #C0362C;box-shadow:inset 6px 0 0 #C0362C}
-.scr .row.ov:hover{border-color:#A32A22}
+.scr .row.ov{}
+
 .scr .row.ov>div>.ovb{margin:5px 0 4px}
 .scr .row.ov>div>span:not(.ovb){display:block}
 .pchip.warn{gap:5px;background:#C0362C;color:#fff;border-color:#A32A22;font-weight:700;--ovx:#C0362C}
-.ovleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:light-dark(#FDF0EE,#2e1715);border:1px solid #C0362C;font-size:14px;color:light-dark(#5c1a14,#FAD9D4)}
-.ovban{display:flex;gap:14px;align-items:flex-start;margin:0 auto 22px;max-width:100%;padding:16px 18px;border-radius:14px;background:light-dark(#FCE9E6,#381a17);border:2px solid #C0362C;border-left-width:9px;color:light-dark(#4a1510,#FAD9D4);--ovx:light-dark(#FCE9E6,#381a17)}
-.ovban>.ovi{width:34px;height:34px;color:#A32A22;margin-top:2px}
+.ovleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mut)}
+.ovban{display:flex;gap:14px;align-items:flex-start;margin:0 auto 22px;max-width:100%;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid #C0362C;color:var(--ink);--ovx:var(--card)}
+.ovban>.ovi{width:30px;height:30px;color:#C0362C;margin-top:2px}
 .ovban b{display:block;font:800 16px/1.3 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:light-dark(#8E1F17,#FFB4AA)}
 .ovban p{margin:5px 0 10px;font-size:15px;line-height:1.5}
-.ovgo{border:1.5px solid #A32A22;background:light-dark(#fff,#1f1010);color:light-dark(#8E1F17,#FFB4AA);border-radius:99px;padding:6px 14px;font:700 13px/1.3 Figtree,system-ui,sans-serif;cursor:pointer}
-.doc .ovnote{background:light-dark(#FCE9E6,#381a17)!important;border:0;border-left:7px solid #C0362C!important;padding:12px 16px!important;border-radius:10px;margin:14px 0}
-.doc .ovnote,.doc .ovnote *{color:light-dark(#4a1510,#FAD9D4)}
-.doc tr.ovtr>td,.doc tr.ovtr>td[data-f].lf{background:light-dark(#FCE9E6,#381a17)!important;color:light-dark(#4a1510,#FAD9D4)!important}
-button.code.ov{background:#C0362C!important;color:#fff!important;border-color:#A32A22!important}
+.ovgo{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:700 13px/1.3 Figtree,system-ui,sans-serif;cursor:pointer}
+.doc .ovnote{border-left:4px solid #C0362C!important;padding-left:14px!important;margin:14px 0}
+
+
+
 @media print{.ovgo{display:none}.ovban,.ovnote,.ovb,tr.ovtr>td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="pruvodce-css">
