@@ -371,9 +371,17 @@ async function prSend(body){
   PR.d=j;lss('ed-pr',j);draw();return true}
  catch(e){toast('Uložení se nepovedlo. Zkus to prosím znovu.');return false}}
 
-const prLock=()=>`<div class="prlock"><div class="prlk"><i class="bd">${svg('pr_lock')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>Prodejní příručka</h2><p>Aplikace je jen pro proškolené instruktory. Heslo dostaneš na konci školení od autorky metodiky. Aplikace si tě zapamatuje.</p>
- <form id="prform"><label for="prjm">Tvoje jméno</label><input id="prjm" autocomplete="name" required value="${esc(prJm())}" placeholder="Jméno a příjmení"><label for="prpw">Heslo instruktora</label><input id="prpw" type="password" autocomplete="current-password" required><button class="prbtn">Otevřít příručku</button></form>
- <small class="prmut">Jméno uvidí ostatní instruktoři u tvých doplňků a u škol, které si vezmeš.</small></div></div>`;
+// Vstup: heslo + profil instruktora (jméno, telefon, e-mail, město povinné, fotka dobrovolně). Profil se rovnou uloží do seznamu Instruktoři.
+const prMuj=()=>{const L=(prSek('tym')||{}).lide||[];return L.find(x=>x.jm===prJm())};
+const prReg=pw=>`<div class="prlock"><div class="prlk"><i class="bd">${svg(pw?'pr_lock':'f_user')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>${pw?'Prodejní příručka':'Ještě tvůj profil'}</h2><p>${pw?'Aplikace je jen pro proškolené instruktory. Heslo dostaneš na konci školení od autorky metodiky. Vyplň i svůj kontakt, uloží se do seznamu instruktorů.':'Než budeš pokračovat, vyplň prosím svůj kontakt. Uloží se do seznamu instruktorů, ať se navzájem najdete.'}</p>
+ <form id="prform"><label for="prjm">Jméno a příjmení</label><input id="prjm" autocomplete="name" required value="${esc(prJm())}" placeholder="Jméno a příjmení">
+ <label for="prtel">Telefon</label><input id="prtel" type="tel" autocomplete="tel" required placeholder="+420 …">
+ <label for="prmail">E-mail</label><input id="prmail" type="email" autocomplete="email" required placeholder="jmeno@…">
+ <label for="prmesto">Město, kde působíš</label><input id="prmesto" autocomplete="address-level2" required placeholder="např. Zlín">
+ <div class="prfoto"><span class="prph ini" id="prfv">${svg('f_user')}</span><label class="prbtn ghost sm">Přidat fotku (nepovinné)<input type="file" id="prff" accept="image/*" hidden></label></div>
+ ${pw?'<label for="prpw">Heslo instruktora</label><input id="prpw" type="password" autocomplete="current-password" required>':''}<button class="prbtn">${pw?'Otevřít příručku':'Uložit a pokračovat'}</button></form>
+ <small class="prmut">Tvůj kontakt uvidí jen instruktoři s heslem.</small></div></div>`;
+const prLock=()=>prReg(true);
 
 function vHome(){
  const S=PR.d.sekce,nn=S.reduce((a,s)=>a+s.items.filter(i=>i.nove).length,0),nam=prSek('namitky'),sk=prSek('skoly'),skn=prSkNew();
@@ -486,6 +494,7 @@ function draw(){
  else if(PR.st==='off')m='<div class="empty"><b>Příručka zatím není zapnutá</b>Zkuste to prosím později.</div>';
  else if(PR.st==='net')m='<div class="empty"><b>Jsi offline</b>Příručku poprvé otevři s internetem.</div>';
  else if(PR.st==='lock')m=prLock();
+ else if(!PR.d.admin&&!prMuj())m=prReg(false);
  else if(st.v==='sec'&&!s)m='<div class="empty"><b>Oddíl nenalezen</b><button class="prlink" data-a="home">Zpět na příručku</button></div>';
  else m=s?vSec(s):vHome();
  $('main').innerHTML=m;
@@ -501,12 +510,14 @@ function prSheet(html,onsave){
 const prFld=(n,l,v,big,req=true,ph='')=>`<label class="prl">${l}${big?`<textarea name="${n}" rows="5"${req?' required':''} placeholder="${esc(ph)}">${esc(v||'')}</textarea>`:`<input name="${n}" value="${esc(v||'')}"${req?' required':''} placeholder="${esc(ph)}">`}</label>`;
 const prJmF=()=>prJm()?'':prFld('jm','Tvoje jméno','',false,true,'Jméno a příjmení');
 
-document.addEventListener('submit',async e=>{if(e.target.id!=='prform')return;e.preventDefault();const jm=$('prjm').value.trim(),pw=$('prpw').value;if(!jm)return;lss('ed-prjm',jm);
- const bt=e.target.querySelector('button');bt.disabled=true;bt.textContent='Ověřuji…';
- try{const r=await fetch('/api/prirucka/vstup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({heslo:pw})});
-  if(r.ok){PR.st='?';toast('Vítej v příručce, '+jm.split(' ')[0]+'.');await prLoad();scrollTo(0,0);return}
-  toast(r.status===404?'Příručka zatím není zapnutá.':'Heslo nesedí. Zkus to prosím znovu.')}catch(x){toast('Spojení se nepovedlo.')}
- bt.disabled=false;bt.textContent='Otevřít příručku'});
+document.addEventListener('submit',async e=>{if(e.target.id!=='prform')return;e.preventDefault();const jm=$('prjm').value.trim(),pw=$('prpw')&&$('prpw').value,v=id=>$(id).value.trim();if(!jm)return;lss('ed-prjm',jm);
+ const prof={op:'profil',tel:v('prtel'),mail:v('prmail'),kraj:v('prmesto'),foto:PR.foto||undefined};
+ const bt=e.target.querySelector('button.prbtn:not(.ghost)'),lbl=bt.textContent;bt.disabled=true;bt.textContent=pw!=null?'Ověřuji…':'Ukládám…';
+ try{if(pw!=null){const r=await fetch('/api/prirucka/vstup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({heslo:pw})});
+   if(!r.ok){toast(r.status===404?'Příručka zatím není zapnutá.':'Heslo nesedí. Zkus to prosím znovu.');bt.disabled=false;bt.textContent=lbl;return}}
+  const m=prMuj();if(m&&m.o)prof.o=m.o;
+  if(await prSend(prof)){PR.foto=null;PR.st='ok';toast('Vítej v příručce, '+jm.split(' ')[0]+'.');await prLoad();scrollTo(0,0);return}}catch(x){toast('Spojení se nepovedlo.')}
+ bt.disabled=false;bt.textContent=lbl});
 document.addEventListener('change',async e=>{if(e.target.id!=='prff'||!e.target.files[0])return;try{PR.foto=await prFoto(e.target.files[0]);$('prfv').className='prph';$('prfv').innerHTML='<img src="'+PR.foto+'" alt="">'}catch(x){toast('Tuhle fotku se nepodařilo načíst.')}});
 document.addEventListener('input',e=>{const id=e.target.id;if(id!=='prq'&&id!=='prsq')return;const p=e.target.selectionStart;if(id==='prq')PR.q=e.target.value;else PR.sq=e.target.value;draw();const n=$(id);if(n){n.focus();n.setSelectionRange(p,p)}});
 document.addEventListener('click',async ev=>{
