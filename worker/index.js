@@ -144,21 +144,25 @@ async function nahled(req, env, url) {
       return new Response(null, { status: 303, headers: h });
     }
     await new Promise(r => setTimeout(r, 800));
-    return nahledPage(true);
+    return nahledPage(true, url.origin);
   }
   if (cookies(req).ed_nahled === tok) return null;
   if (p.startsWith('/api/')) return json({ error: 'nahled' }, 401);
-  if (req.method === 'GET' && (req.headers.get('Accept') || '').includes('text/html')) return nahledPage(false);
+  // Stránku s heslem dostanou i roboti, kteří dělají náhled sdíleného odkazu (iMessage, WhatsApp, Messenger…): neposílají text/html.
+  if (req.method === 'GET' && ((req.headers.get('Accept') || '').includes('text/html') || !/\.[a-z0-9]{2,5}$/i.test(p))) return nahledPage(false, url.origin);
   return new Response('Přístup jen s heslem pro náhled.', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 }
-function nahledPage(chyba) {
+function nahledPage(chyba, origin) {
   return new Response(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>EDU DECH – demo verze</title>
 <link rel="icon" href="/icons/v2/favicon-48.png" sizes="48x48" type="image/png"><meta name="theme-color" content="#1D5C5A">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/icons/v2/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EDU DECH">
-<meta property="og:title" content="EDU DECH – metodika dechových aktivit"><meta property="og:description" content="Aplikace pro učitele základních škol. Otevřete odkaz a přidejte si ji na plochu telefonu.">
-<meta property="og:image" content="/icons/v2/icon-512.png"><meta property="og:type" content="website">
+<meta property="og:site_name" content="EDU DECH"><meta property="og:title" content="EDU DECH – metodika dechových aktivit">
+<meta property="og:description" content="Aplikace pro učitele základních škol. Otevřete odkaz a přidejte si ji na plochu telefonu.">
+<meta property="og:url" content="${origin}/"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="${origin}/icons/v2/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EDU DECH – metodika dechových aktivit pro učitele základních škol"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:FigtreeX;font-weight:700;src:url(/fonts/figtree-latin-700-normal.woff2) format('woff2')}
