@@ -17,6 +17,16 @@ async function token(env) {
   return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+// Každé přihlášení dostane vlastní id zařízení (sid), podepsané klíčem z hesla. Podle něj autorka může zablokovat konkrétního instruktora.
+async function podpis(env, sid) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.INSTRUKTOR_HESLO), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const s = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('sid:' + sid)));
+  let b = ''; s.forEach(c => (b += String.fromCharCode(c)));
+  return sid + '.' + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const novySid = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+const blokovan = (st, sid) => !!sid && (st.blokP || []).some(b => (b.s || []).includes(sid));
+
 // h = pomocné funkce z index.js: json, cookies, cookie, session, sameOrigin
 export async function prirucka(req, env, p, h) {
   if (!env.INSTRUKTOR_HESLO) return h.json({ error: 'vypnuto' }, 404);
@@ -29,18 +39,24 @@ export async function prirucka(req, env, p, h) {
       return h.json({ error: 'heslo' }, 401);
     }
     return new Response(JSON.stringify({ ok: true }), {
-      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': h.cookie('ed_instr', tok, DNY * 86400, '/') },
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': h.cookie('ed_instr', await podpis(env, novySid()), DNY * 86400, '/') },
     });
   }
-  if (h.cookies(req).ed_instr !== tok) return h.json({ error: 'heslo' }, 401);
+  // Platí nová cookie se sid, nebo stará společná (tu při načtení vyměníme za novou).
+  const ck = String(h.cookies(req).ed_instr || '');
+  let sid = '', nova = '';
+  if (ck === tok) { sid = novySid(); nova = await podpis(env, sid); }
+  else { const x = ck.split('.')[0]; if (!/^[0-9a-f]{24}$/.test(x) || (await podpis(env, x)) !== ck) return h.json({ error: 'heslo' }, 401); sid = x; }
+  const s2 = r => { if (nova) r.headers.append('Set-Cookie', h.cookie('ed_instr', nova, DNY * 86400, '/')); return r; };
   const u = await h.session(req, env);
   const admin = !!(u && u.e && String(env.ADMIN_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(String(u.e).toLowerCase()));
   const stub = env.USERS.get(env.USERS.idFromName('__prirucka__'));
   if (p === '/api/prirucka' && req.method === 'GET') {
     let st = await (await stub.fetch('https://do/prirucka')).json();
+    if (!admin && blokovan(st, sid)) return h.json({ error: 'blok' }, 403);
     st = await sync(env, stub, st);
     const vapid = admin ? await (await stub.fetch('https://do/prirucka?vapid=1')).text() : '';
-    return h.json({ sekce: slouc(st), stavy: STAVY, novinky: NOVINKY, admin, vapid, push: admin ? (st.subs || []).length : 0 });
+    return s2(h.json({ sekce: slouc(st, admin), stavy: STAVY, novinky: NOVINKY, admin, vapid, ja: ja(st, sid), push: admin ? (st.subs || []).length : 0 }));
   }
   if (p === '/api/prirucka/foto' && req.method === 'GET') {
     const id = new URL(req.url).searchParams.get('id') || '';
@@ -53,10 +69,10 @@ export async function prirucka(req, env, p, h) {
     if (!h.sameOrigin(req)) return h.json({ error: 'origin' }, 403);
     const d = await req.json().catch(() => null);
     if (!d || typeof d.op !== 'string' || d.op === 'sync') return h.json({ error: 'json' }, 400);
-    const r = await stub.fetch('https://do/prirucka', { method: 'POST', body: JSON.stringify({ ...d, admin, origin: new URL(req.url).origin, notify: env.NOTIFY_URL || '' }) });
+    const r = await stub.fetch('https://do/prirucka', { method: 'POST', body: JSON.stringify({ ...d, admin, sid, origin: new URL(req.url).origin, notify: env.NOTIFY_URL || '' }) });
     if (!r.ok) return h.json(await r.json().catch(() => ({ error: 'chyba' })), r.status);
     const st2 = await r.json();
-    return h.json({ sekce: slouc(st2), stavy: STAVY, novinky: NOVINKY, admin, push: admin ? (st2.subs || []).length : 0 });
+    return s2(h.json({ sekce: slouc(st2, admin), stavy: STAVY, novinky: NOVINKY, admin, ja: ja(st2, sid), push: admin ? (st2.subs || []).length : 0 }));
   }
   return h.json({ error: 'not found' }, 404);
 }
@@ -110,7 +126,9 @@ function radky(t) {
 }
 
 // Spojí výchozí obsah s úpravami a doplňky.
-function slouc(st) {
+const ja = (st, sid) => { const o = sid && (st.lide || []).find(x => (x.s || []).includes(sid)); return o ? o.id : ''; };
+function slouc(st, admin) {
+  const bl = new Set((st.blokP || []).map(b => b.id));
   const ted = Date.now(), cl = st.claims || {}, seen = st.seen || {};
   const skoly = (st.rows || []).map(r => {
     const c = cl[r.k] || {};
@@ -118,7 +136,7 @@ function slouc(st) {
   });
   return SEKCE.map(s => {
     if (s.typ === 'skoly') return { ...s, skoly };
-    if (s.typ === 'lide') return { ...s, lide: (st.lide || []).slice().sort((a, b) => a.jm.localeCompare(b.jm, 'cs')) };
+    if (s.typ === 'lide') return { ...s, lide: (st.lide || []).filter(x => admin || !bl.has(x.id)).map(({ s: _, ...x }) => ({ ...x, b: bl.has(x.id) })).sort((a, b) => a.jm.localeCompare(b.jm, 'cs')) };
     const base = s.items.filter(i => !(st.over[i.id] && st.over[i.id].del)).map(i => ({ ...i, ...(st.over[i.id] || {}), z: true }));
     const add = st.add.filter(i => i.sek === s.id).map(i => ({ ...i, nove: ted - i.d < NOVE_DNY * 86400000 }));
     return { ...s, items: [...base, ...add] };
@@ -128,6 +146,15 @@ function slouc(st) {
 // Uložení v Durable Objectu (volá UserData.fetch pro cestu /prirucka). Jedna instance = změny jdou postupně.
 export async function priruckaDO(storage, req) {
   const st = (await storage.get('p')) || { add: [], over: {} };
+  if (!st.seed1) {
+    // Jednorázově: profil autorky podle jejího zadání (2026-12-18).
+    st.lide = st.lide || [];
+    let o = st.lide.find(x => String(x.mail || '').toLowerCase() === 'matyrossart@gmail.com' || /^maty\b/i.test(x.jm || ''));
+    if (!o) { o = { id: Date.now().toString(36) + 'mr', d: Date.now(), jm: 'Maty Ross', tel: '', mail: 'matyrossart@gmail.com' }; st.lide.push(o); }
+    Object.assign(o, { kraj: 'Severočeský a Ústecký kraj', o: 'Certifikovaná instruktorka Buteyko i Oxygen Advantage, lektorka oční jógy a malířka.', z: Date.now() });
+    st.seed1 = 1;
+    await storage.put('p', st);
+  }
   if (req.method === 'GET') {
     if (new URL(req.url).searchParams.get('vapid')) return new Response((await vapid(storage)).pub);
     const f = new URL(req.url).searchParams.get('foto');
@@ -139,6 +166,7 @@ export async function priruckaDO(storage, req) {
   }
   const d = await req.json();
   const err = (e, s = 400) => Response.json({ error: e }, { status: s });
+  if (!d.admin && blokovan(st, d.sid)) return err('blok', 403);
   let push = '';
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const sek = SEKCE.find(s => s.id === d.sek);
@@ -219,9 +247,11 @@ export async function priruckaDO(storage, req) {
     st.lide = st.lide || [];
     const a = cut(d.a, L.a);
     if (d.nov && !d.admin) return err('admin', 403);
-    let i = d.nov ? -1 : d.id ? st.lide.findIndex(x => x.id === d.id) : st.lide.findIndex(x => x.jm === a);
+    const mujSid = x => !!d.sid && (x.s || []).includes(d.sid);
+    let i = d.nov ? -1 : d.id ? st.lide.findIndex(x => x.id === d.id) : st.lide.findIndex(mujSid);
+    if (!d.nov && !d.id && i < 0) i = st.lide.findIndex(x => x.jm === a);
     if (d.id && i < 0) return err('nenalezeno', 404);
-    if (i >= 0 && !d.admin && st.lide[i].jm !== a) return err('admin', 403);
+    if (i >= 0 && !d.admin && st.lide[i].jm !== a && !mujSid(st.lide[i])) return err('admin', 403);
     if (d.op === 'profil_smazat') {
       if (i < 0) return err('nenalezeno', 404);
       await storage.delete('f:' + st.lide[i].id);
@@ -229,6 +259,9 @@ export async function priruckaDO(storage, req) {
     } else {
       const jm = d.admin ? cut(d.jm, L.a) || a : a;
       if (!jm) return err('jmeno');
+      // Zablokovaný instruktor se nevrátí ani pod novým jménem se stejným telefonem nebo e-mailem.
+      const nt = v => String(v || '').replace(/[^0-9]/g, '').slice(-9), nm = v => String(v || '').trim().toLowerCase();
+      if (!d.admin && (st.blokP || []).some(b => (nt(d.tel) && nt(b.tel) === nt(d.tel)) || (nm(d.mail) && nm(b.mail) === nm(d.mail)))) return err('blok', 403);
       if (i < 0 && st.lide.length >= 300) return err('plno');
       const o = i >= 0 ? st.lide[i] : { id: id(), d: Date.now() };
       Object.assign(o, { jm, tel: cut(d.tel, 40), mail: cut(d.mail, 120), kraj: cut(d.kraj, 120), o: cut(d.o, 400), z: Date.now() });
@@ -239,8 +272,16 @@ export async function priruckaDO(storage, req) {
         await storage.put('f:' + o.id, bin);
         o.f = Date.now();
       } else if (d.foto === '') { await storage.delete('f:' + o.id); o.f = 0; }
+      if (!d.admin || !d.nov && !d.id) { if (d.sid && !(o.s || []).includes(d.sid)) o.s = [...(o.s || []), d.sid].slice(-10); }
       if (i < 0) st.lide.push(o);
     }
+  } else if (d.op === 'blok') {
+    // Autorka zablokuje nebo odblokuje instruktora: jeho zařízení, telefon a e-mail už aplikaci neotevřou.
+    if (!d.admin) return err('admin', 403);
+    const o = (st.lide || []).find(x => x.id === d.id);
+    if (!o) return err('nenalezeno', 404);
+    st.blokP = (st.blokP || []).filter(b => b.id !== o.id);
+    if (d.blok) st.blokP.push({ id: o.id, jm: o.jm, tel: o.tel, mail: o.mail, s: o.s || [], d: Date.now() });
   } else return err('op');
   if (push && /^https:\/\/script\.google\.com\//.test(d.notify || '')) {
     // E-mail autorce a dalším adresám: posílá ho skript Google Apps Script u tabulky škol (adresy jsou v něm).
