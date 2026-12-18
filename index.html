@@ -267,6 +267,11 @@ h1,.hero h2,.hero h4{font-family:"Lora",Georgia,serif}
 .vtabs{display:flex;gap:6px;margin:0 0 10px}
 .vtabs button{flex:1;border:1.5px solid #BFE0DA;background:transparent;color:var(--head);border-radius:999px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .vtabs button[aria-selected="true"]{background:#1D5C5A;border-color:#1D5C5A;color:#fff}
+/* tmavý vzhled: světlý rámeček, aby tmavé video nezapadlo */
+.exvid{border:1.5px solid light-dark(transparent,#5FA89F)}
+.exvid video{box-shadow:0 0 0 2px light-dark(transparent,#BFE0DA),0 6px 20px light-dark(transparent,rgba(0,0,0,.45))}
+.vtabs button{border-color:light-dark(#BFE0DA,#5FA89F)}
+.vtabs button[aria-selected="true"]{background:light-dark(#1D5C5A,#BFE0DA);border-color:light-dark(#1D5C5A,#BFE0DA);color:light-dark(#fff,#0E2B29)}
 @media print{.exvid{display:none}}
 
 .scr .row{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:16px;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid color-mix(in srgb,var(--c,var(--deep)) 22%,var(--line));border-radius:18px;padding:16px 16px 16px 18px;margin:0 0 12px;box-shadow:0 1px 2px #0000000d,0 6px 18px -12px color-mix(in srgb,var(--c,var(--deep)) 60%,transparent);transition:transform .18s,box-shadow .18s,border-color .18s}
