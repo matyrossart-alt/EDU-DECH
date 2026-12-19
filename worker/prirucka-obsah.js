@@ -18,8 +18,8 @@ export const SEKCE = [
     pole: ['Co', 'Jak to vysvětlit', 'Opora'],
     items: [
       { id: 'p1', t: 'Licence', x: 'Učitelé dostanou aplikaci **EDU DECH**, kde mají všechno pohromadě: celou metodiku, kapitoly pro 17 předmětů, metodické karty, databázi cvičení, pracovní listy a Průvodce, kterého se můžou na cokoli zeptat. Jede to v mobilu i na počítači.\n\nŘediteli to klidně řekni takhle: „Vaši učitelé nemusí nic vymýšlet, otevřou aplikaci a mají hotovou aktivitu do své hodiny.“', o: 'kap. 4.6' },
-      { id: 'p2', t: 'Školení učitelů', x: 'Na úvodním školení učitelům ukážeš, o co v metodice jde, jak na to bezpečně, jak si vybrat cvičení a kde končí jejich role. Potom je v tom nenecháš a jsi tu pro ně dál.\n\n**Pomůcky na školení:** vezmi s sebou oximetr, ať učitelé vidí, co se při dýchání děje. Hodí se i interaktivní soubor desek od Rosti nebo tvoje vlastní materiály.\n\n**Cena:** 2 000 Kč za hodinu.', o: 'kap. 4.8' },
-      { id: 'p3', t: 'Ty jako instruktor a garant', x: 'Tohle je naše největší výhoda. Jsi certifikovaný instruktor Buteyko a Oxygen Advantage, takže můžeš vést i cvičení označená **ODBORNÉ VEDENÍ**, na která učitel sám nesmí. Škole pomáháš to rozjet a jsi u toho tak dlouho, jak potřebuje.\n\n**Cena:** 2 000 Kč za hodinu.', o: 'kap. 8.10' },
+      { id: 'p2', t: 'Školení učitelů', x: 'Na úvodním školení učitelům ukážeš, o co v metodice jde, jak na to bezpečně, jak si vybrat cvičení a kde končí jejich role. Potom je v tom nenecháš a jsi tu pro ně dál.\n\n**Pomůcky na školení:** vezmi s sebou oximetr, ať učitelé vidí, co se při dýchání děje. Hodí se i interaktivní soubor desek od Rosti nebo tvoje vlastní materiály.', o: 'kap. 4.8' },
+      { id: 'p3', t: 'Ty jako instruktor a garant', x: 'Tohle je naše největší výhoda. Jsi certifikovaný instruktor Buteyko a Oxygen Advantage, takže můžeš vést i cvičení označená **ODBORNÉ VEDENÍ**, na která učitel sám nesmí. Škole pomáháš to rozjet a jsi u toho tak dlouho, jak potřebuje.', o: 'kap. 8.10' },
       { id: 'p4', t: 'Proč to dává smysl dohromady', x: 'Učitel má jednoduché a bezpečné aktivity na každý den a to náročnější zůstává v rukou odborníka, tedy u tebe. Škola tak nic neriskuje a může využít celou metodiku.\n\nV metodice se tomu říká „společný jazyk“ mezi instruktorem a učitelem. Pěkná věta, klidně ji použij.', o: 'Úvod, Komu je metodika určena' },
     ],
   },
@@ -108,7 +108,7 @@ export const SEKCE = [
       { id: 'n6', g: 'Škola a vedení', t: 'Už máme program prevence nebo wellbeingu.', x: '„Skvělé, EDU DECH ho doplní, nebude mu konkurovat. Hodí se do prevence, třídnických hodin i ranních kruhů.“', o: 'Úvod' },
       { id: 'n25', g: 'Škola a vedení', t: 'Můžeme to nejdřív zkusit jen v jedné třídě?', x: '„Určitě. Klidně začněme v jedné třídě nebo s jedním učitelem. Až uvidíte, jak to funguje, můžete to rozšířit.“', o: '' },
       { id: 'n26', g: 'Škola a vedení', t: 'Kolik práce to dá vedení školy?', x: '„Minimum. Stačí určit, kdo bude koordinátor, a dát prostor pro školení. Zbytek je na mně a na metodice.“', o: 'kap. 4.10' },
-      { id: 'n12', g: 'Škola a vedení', t: 'Je to drahé.', x: 'Řekni, co všechno v tom je: licence, školení učitelů a instruktor, který je tu pro školu tak dlouho, jak potřebuje. Školení učitelů stojí 2 000 Kč za hodinu, práce instruktora také 2 000 Kč za hodinu.', o: '' },
+      { id: 'n12', g: 'Škola a vedení', t: 'Je to drahé.', x: 'Řekni, co všechno v tom je: licence, školení učitelů a instruktor, který je tu pro školu tak dlouho, jak potřebuje.', o: '' },
       { id: 'n27', g: 'Škola a vedení', t: 'Teď na to nemáme prostor, ozvěte se příští rok.', x: '„Rozumím. Čím dřív se ale začne, tím dřív si to děti osvojí. Co kdybychom zatím udělali jen krátkou ukázku na poradě, ať víte, o co jde?“', o: '' },
     ],
   },
@@ -118,20 +118,11 @@ export const SEKCE = [
     items: [],
   },
   {
-    id: 'prednost', typ: 'karty', ic: 'star', n: 'Přednost při výběru škol', s: 'Kdo pomáhá teď, vybírá si první',
-    lead: 'Lektoři, kteří nám s projektem pomáhají teď na začátku, budou mít v budoucnu výhodu. Až přibudou další instruktoři a školy, vybírají si školy přednostně právě oni.',
-    items: [
-      { id: 'pr1', t: 'Co to znamená', x: 'Když se objeví nová škola, nejdřív ji dostanou nabídnout ti, kdo s projektem pomáhají od začátku. Teprve potom ostatní instruktoři.' },
-      { id: 'pr2', t: 'Proč to tak je', x: 'Teď na začátku se všechno rozjíždí a pomoc je nejcennější. Kdo do toho jde s námi už teď, má si to zasloužit i potom.' },
-      { id: 'pr3', t: 'Až budeš mluvit s novými instruktory', x: 'Řekni jim to na rovinu hned na začátku spolupráce: přednost při výběru škol mají lektoři, kteří pomáhali v začátcích projektu.' },
-    ],
-  },
-  {
     id: 'kviz', typ: 'kviz', ic: 'check', n: 'Trénink před schůzkou', s: 'Zkus si, jestli umíš odpovědět',
     lead: 'Přečti si otázku a odpověz nahlas vlastními slovy. Nemusí to být doslova, hlavně ať tomu rozumíš. Pak se podívej na odpověď a tipy. Až zvládneš všechny, můžeš za ředitelem.',
     pole: ['Otázka', 'Odpověď', 'Opora'],
     items: [
-      { id: 'o1', t: 'Co škola kupuje?', x: 'Licenci k aplikaci s metodikou, školení učitelů (2 000 Kč za hodinu) a tebe jako instruktora a garanta (2 000 Kč za hodinu), na tak dlouho, jak škola potřebuje.', o: '' },
+      { id: 'o1', t: 'Co škola kupuje?', x: 'Licenci k aplikaci s metodikou, školení učitelů a tebe jako instruktora a garanta, na tak dlouho, jak škola potřebuje.', o: '' },
       { id: 'o2', t: 'Nahrazuje EDU DECH nějaký předmět nebo kus Rámcového vzdělávacího programu?', x: 'Ne. Je to doplněk, který navazuje na Rámcový vzdělávací program (RVP) a školní vzdělávací program (ŠVP). Kam ho zařadí, si škola rozhodne sama.', o: 'kap. 10' },
       { id: 'o3', t: 'Jak dlouho trvá aktivita a co k ní učitel potřebuje?', x: 'Dvě až pět minut. Nic si připravovat nemusí: většinu materiálů má v metodice a většina aktivit se dělá v lavici nebo ve třídě. Časem sám přijde na to, jaké pomůcky mu pomůžou, třeba v tělocviku, nebo si s instruktorem vymyslí vlastní zábavné pomůcky a hry. Pomůžou mu v tom pracovní listy a materiálové karty.', o: 'kap. 10' },
       { id: 'o4', t: 'Co učitel sám vést nesmí?', x: 'Aktivity označené ODBORNÉ VEDENÍ, náročnější a opakované zádrže dechu a maximální testy. To vede někdo s odbornou přípravou, tedy ty.', o: 'kap. 8.10' },
@@ -162,7 +153,6 @@ export const STAVY = ['Zatím neoslovena', 'Oslovena', 'Schůzka domluvena', 'Je
 
 // Novinky ve zvonečku aplikace (jen obsah a funkce, nikdy vzhled). Nové přidávej nahoru; d = čas v ms.
 export const NOVINKY = [
-  { d: Date.UTC(2026, 11, 19, 12, 0), t: 'Přednost při výběru škol', x: 'Lektoři, kteří pomáhají s projektem teď, si budou školy vybírat přednostně.', go: 'prednost' },
   { d: Date.UTC(2026, 11, 18, 18, 0), t: 'Kontakty a přání škol', x: 'U každé školy rozklikni Kontakty a co škola chce: kontaktní osoba, telefon, e-mail, ročníky a co od projektu očekávají.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Školy si můžeš zamluvit', x: 'U každé školy je tlačítko Zamluvit si školu. Autorka metodiky žádost schválí.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Nový oddíl Instruktoři', x: 'Kontakty na kolegy. Doplň si svůj profil s fotkou.', go: 'tym' },
