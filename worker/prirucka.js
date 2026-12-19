@@ -281,10 +281,10 @@ export async function priruckaDO(storage, req) {
       if (i < 0) st.lide.push(o);
     }
   } else if (d.op === 'najit') {
-    // „Už mám profil“: instruktor zadá jen telefon nebo e-mail a toto zařízení se připojí k jeho profilu.
+    // „Kdo jsi?“: instruktor se vybere ze seznamu (pid), případně zadá telefon nebo e-mail; toto zařízení se připojí k jeho profilu.
     const k = String(d.kdo || '').trim().toLowerCase(), n = k.replace(/[^0-9]/g, '').slice(-9);
-    if (!k) return err('prazdne');
-    const o = (st.lide || []).find(x => (k.includes('@') && String(x.mail || '').trim().toLowerCase() === k) || (!k.includes('@') && n.length >= 9 && String(x.tel || '').replace(/[^0-9]/g, '').slice(-9) === n));
+    if (!k && !d.pid) return err('prazdne');
+    const o = (st.lide || []).find(x => (d.pid && x.id === d.pid) || (k.includes('@') && String(x.mail || '').trim().toLowerCase() === k) || (!k.includes('@') && n.length >= 9 && String(x.tel || '').replace(/[^0-9]/g, '').slice(-9) === n));
     if (!o) return err('nenalezeno', 404);
     if ((st.blokP || []).some(b => b.id === o.id)) return err('blok', 403);
     if (d.sid && !(o.s || []).includes(d.sid)) o.s = [...(o.s || []), d.sid].slice(-10);
