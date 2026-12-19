@@ -1103,6 +1103,16 @@ button.pchip.pgo{font-family:Figtree,system-ui,sans-serif;cursor:pointer;border:
 button.pchip.pgo:hover{filter:brightness(.95);text-decoration:underline}
 @media(max-width:700px){.dbhub{grid-template-columns:1fr 1fr;gap:10px}.dbt{min-height:0;padding:14px 14px 50px}.dbt>span:not(.dbc){display:none}.dbt b{font-size:17px}.dbt em{width:32px;height:32px;right:12px;bottom:12px}}
 @media print{.dbhub{display:none}}
+/* sekce na stránce předmětu, každá vlastní barvou (Maty 2026-12-19) */
+.ssec{background:light-dark(color-mix(in srgb,var(--c) 7%,var(--bg)),color-mix(in srgb,var(--c) 16%,var(--card)));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-left:6px solid var(--c);border-radius:20px;padding:14px 16px 4px;margin:18px 0}
+.ssec .shd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ssec .shd i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff}
+.ssec .shd i svg{width:19px;height:19px}
+.ssec .shd b{font:700 18px/1.25 Lora,Georgia,serif;color:light-dark(color-mix(in srgb,var(--c) 85%,#000),color-mix(in srgb,var(--c) 35%,#fff))}
+.ssec .shd span{margin-left:auto;font-size:13px;font-weight:700;color:light-dark(color-mix(in srgb,var(--c) 80%,#000),color-mix(in srgb,var(--c) 30%,#fff));background:light-dark(color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 30%,var(--card)));border-radius:99px;padding:3px 10px;white-space:nowrap}
+.ssec .smbox{margin:0 0 12px}.ssec .smbox>summary{border-top-color:var(--c)}
+.ssec>.mnote{margin-top:0}
+@media(max-width:600px){.ssec{padding:10px 8px 0 10px;border-left-width:5px;border-radius:16px;margin:14px 0}.ssec .shd b{font-size:16.5px}.ssec .shd i{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -1395,11 +1405,13 @@ const SEX={
  'P.16':[['R4','ztišení před modlitbou, čtením nebo reflexí'],['R1','klidný rytmus a soustředění'],['B12','jemný, tichý dech'],['B4','vnímání vlastního dechu'],['B13','zklidnění pro mladší žáky']],
  'P.17':[['R3','chvíle mezi impulzem a reakcí'],['R1','zklidnění emocí'],['B5','klidný výdech při napětí'],['B4','dech jako tělesný signál'],['R4','uvolnění po náročném rozhovoru']]
 };
+const SSC={mk:'#1D5C5A',ex:'#A47A34',mat:'#3F8A82',ch:'#8E6114'};
+const ssec=(k,ic,t,n,body)=>`<section class="ssec" style="--c:${SSC[k]}"><div class="shd"><i>${svg(ic)}</i><b>${t}</b>${n?`<span>${n}</span>`:''}</div>${body}</section>`;
 const exAge=k=>{const m=String((E[k]||{}).v||'').match(/\d+/);return m?+m[0]:6};
 const exGr=k=>Math.max(1,exAge(k)-5);
 const subjEx=(sid,grades)=>{const l=(SEX[sid]||[]).filter(([k])=>E[k]&&E[k].b!=='c');if(!l.length)return '';
  const lo=Math.min(...grades),ok=l.filter(([k])=>exGr(k)<=Math.max(...grades)),hid=l.length-ok.length;
- return `<div class="lbl">Cvičení vhodná k předmětu</div><p class="mnote">Návrh z Databáze cvičení. Metodika pevný seznam nestanovuje, cvičení vybíráte podle třídy a karty.</p>${ok.map(([k,w])=>row('ex',k,k+' '+E[k].n,esc(w)+' · '+(exGr(k)>lo?'od '+exGr(k)+'. ročníku':esc(E[k].v))+(VID[k]?' · video':''))).join('')}${hid?`<p class="mnote">${hid===1?'Další cvičení je':'Další '+hid+' cvičení jsou'} až pro starší žáky.</p>`:''}<button class="row exall" data-a="tab" data-id="db"><i class="bd">${svg('ex')}</i><div><b>Všechna cvičení v databázi</b><span>Buteyko, Relaxace a seberegulace, Oxygen Advantage, Měření</span></div><em>${ARW}</em></button>`};
+ return ssec('ex','n_ex','Cvičení vhodná k předmětu',ok.length+' cvičení',`<p class="mnote">Návrh z Databáze cvičení. Metodika pevný seznam nestanovuje, cvičení vybíráte podle třídy a karty.</p>${ok.map(([k,w])=>row('ex',k,k+' '+E[k].n,esc(w)+' · '+(exGr(k)>lo?'od '+exGr(k)+'. ročníku':esc(E[k].v))+(VID[k]?' · video':''))).join('')}${hid?`<p class="mnote">${hid===1?'Další cvičení je':'Další '+hid+' cvičení jsou'} až pro starší žáky.</p>`:''}<button class="row exall" data-a="tab" data-id="db"><i class="bd">${svg('ex')}</i><div><b>Všechna cvičení v databázi</b><span>Buteyko, Relaxace a seberegulace, Oxygen Advantage, Měření</span></div><em>${ARW}</em></button>`)};
 const exSubj=k=>S.filter(s=>(SEX[s.id]||[]).some(([c])=>c===k));
 const subjMat=()=>{if(!MAT)return '';const sid=st.id,lb=`<div class="lbl">Teorie a pracovní listy${st.gr?' · '+st.gr+'. ročník':''}</div>`;
  const mine=subjTopics(sid,st.gr?[st.gr]:null),g=st.gr&&MAT.grades.find(x=>x.g===st.gr);
@@ -1502,12 +1514,12 @@ const views={
   const segs=s.st.length>1?`<div class="seg">${[1,2].map(n=>`<button data-a="stage" data-id="${n}" aria-pressed="${st.stage===n}">${n}. stupeň</button>`).join('')}</div>`:'';
   const pc=pk(s.id),pks=pc?(K[pc]?K[pc].sec.map(x=>x.t):C[pc][1]):[];
   const key=pks.map((t,i)=>[t,i]).filter(([t])=>/^(Diferenciace|Kdy zařadit|Didaktické okénko|Bezpečnost)/.test(t));
-  const chapBox=pc?`<div class="lbl">K přečtení · předmětová kapitola ${pc}</div>${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`:'';
+  const chapBox=pc?ssec('ch','n_book','K přečtení · předmětová kapitola '+pc,'',`${row('chap',pc,'Celá kapitola '+pc+' · '+s.n,pks.length+' částí · k přečtení')}${key.map(([t,i])=>row('sub',pc+'|'+i,t,'Z kapitoly '+pc)).join('')}`):'';
   return [top(s.n,s.id.replace('.','')+' · '+s.o),
   `${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
-   ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.area+' · '+m.min)).join('')}`:''})()}
+   ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?ssec('mk','n_teach','Metodické karty',mk.length+(mk.length===1?' karta':mk.length<5?' karty':' karet'),mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.area+' · '+m.min)).join('')):''})()}
    ${subjEx(s.id,st.gr?[st.gr]:grades)}
-   ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${subjMat()}${chapBox}`]
+   ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${(()=>{const h=subjMat();return h?ssec('mat','n_tsh','Teorie a pracovní listy','',h):''})()}${chapBox}`]
  },
  topic(){
   const t=T.find(x=>x.id===st.id),s=subj(t.pr);
