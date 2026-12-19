@@ -118,15 +118,6 @@ export const SEKCE = [
     items: [],
   },
   {
-    id: 'prednost', typ: 'karty', ic: 'star', n: 'Přednost při výběru škol', s: 'Kdo pomáhá teď, vybírá si první',
-    lead: 'Lektoři, kteří nám s projektem pomáhají teď na začátku, budou mít v budoucnu výhodu. Až přibudou další instruktoři a školy, vybírají si školy přednostně právě oni.',
-    items: [
-      { id: 'pr1', t: 'Co to znamená', x: 'Když se objeví nová škola, nejdřív ji dostanou nabídnout ti, kdo s projektem pomáhají od začátku. Teprve potom ostatní instruktoři.' },
-      { id: 'pr2', t: 'Proč to tak je', x: 'Teď na začátku se všechno rozjíždí a pomoc je nejcennější. Kdo do toho jde s námi už teď, má si to zasloužit i potom.' },
-      { id: 'pr3', t: 'Až budeš mluvit s novými instruktory', x: 'Řekni jim to na rovinu hned na začátku spolupráce: přednost při výběru škol mají lektoři, kteří pomáhali v začátcích projektu.' },
-    ],
-  },
-  {
     id: 'kviz', typ: 'kviz', ic: 'check', n: 'Trénink před schůzkou', s: 'Zkus si, jestli umíš odpovědět',
     lead: 'Přečti si otázku a odpověz nahlas vlastními slovy. Nemusí to být doslova, hlavně ať tomu rozumíš. Pak se podívej na odpověď a tipy. Až zvládneš všechny, můžeš za ředitelem.',
     pole: ['Otázka', 'Odpověď', 'Opora'],
@@ -162,7 +153,6 @@ export const STAVY = ['Zatím neoslovena', 'Oslovena', 'Schůzka domluvena', 'Je
 
 // Novinky ve zvonečku aplikace (jen obsah a funkce, nikdy vzhled). Nové přidávej nahoru; d = čas v ms.
 export const NOVINKY = [
-  { d: Date.UTC(2026, 11, 19, 12, 0), t: 'Přednost při výběru škol', x: 'Lektoři, kteří pomáhají s projektem teď, si budou školy vybírat přednostně.', go: 'prednost' },
   { d: Date.UTC(2026, 11, 18, 18, 0), t: 'Kontakty a přání škol', x: 'U každé školy rozklikni Kontakty a co škola chce: kontaktní osoba, telefon, e-mail, ročníky a co od projektu očekávají.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Školy si můžeš zamluvit', x: 'U každé školy je tlačítko Zamluvit si školu. Autorka metodiky žádost schválí.', go: 'skoly' },
   { d: Date.UTC(2026, 11, 18, 16, 0), t: 'Nový oddíl Instruktoři', x: 'Kontakty na kolegy. Doplň si svůj profil s fotkou.', go: 'tym' },
