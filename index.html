@@ -1375,6 +1375,32 @@ const mkMat=m=>{if(!m.mat||!m.mat.length)return '';if(!MAT)return '';
  const ts=m.mat.map(x=>{const [g,n]=x.split('-').map(Number),gr=MAT.grades.find(q=>q.g===g),t=gr&&gr.topics.find(q=>q.m===n);return t?{g,t}:null}).filter(Boolean);if(!ts.length)return '';
  const nL=ts.reduce((a,x)=>a+x.t.pl.length,0),nT=ts.filter(x=>x.t.th).length;
  return `<details class="smbox" id="mkmat"><summary><i class="ti">${svg('n_tsh')}</i><span><b>Pracovní listy k této kartě</b><small>${nL} ${nL===1?'list':nL<5?'listy':'listů'}${nT?' a '+nT+' '+(nT===1?'teorie':nT<5?'teorie':'teorií'):''} z ${ts.length} ${ts.length===1?'tématu':'témat'} · klikněte pro zobrazení</small></span><em>${ARW}</em></summary><div class="smin"><p class="mnote">${PDFOK?'Hotové listy z části Teorie a pracovní listy, které se k tématu karty hodí. Kliknutím se list otevře.':DEMO_NOTE}</p><div class="mtgrid">${ts.map(({g,t})=>`<div class="mtc"><h4><i title="${g}. ročník">${g}. r.</i>${esc(t.t)}</h4><div class="mchips">${t.th?chip(t.th.u,'T','Teorie pro učitele','Teorie pro učitele: '+t.th.n+' · '+t.th.p+' '+strN(t.th.p)+' · '+t.th.s,1):''}${t.pl.map(p=>chip(p.u,pad(p.c),p.n,'Pracovní list '+pad(p.c)+' · '+p.p+' '+strN(p.p)+' · '+p.s)).join('')}</div></div>`).join('')}</div></div></details>`};
+/* ===== Cvičení vhodná k předmětům (můj návrh podle předmětových kapitol a zaměření karet; metodika pevný seznam nestanovuje). Jen karty bez odborného vedení. [kód, proč se hodí] ===== */
+const SEX={
+ 'P.1':[['B11','klidová poloha jazyka pro artikulaci'],['B5','plynulý výdech pro větu a frázi při čtení'],['R2','hlas a vibrace, péče o hlas'],['B2','dýchání nosem před čtením a diktátem'],['R3','zklidnění před recitací a ústním zkoušením']],
+ 'P.2':[['B2','krátké soustředění před prací s prameny'],['R1','zklidnění po přestávce'],['B4','vnímání dechu při přechodu mezi činnostmi'],['R3','před písemnou prací nebo prezentací']],
+ 'P.3':[['B1','kontrolní pauza jako zdroj dat pro tabulky a grafy'],['R5','počítání kroků a nádechů, práce s čísly'],['OA1','rytmus 4 : 6, poměr a počítání dob'],['R3','pravidelné počítání 4 – 4 – 4 – 4, soustředění před úlohou'],['R1','zklidnění před písemnou prací']],
+ 'P.4':[['B2','nos ohřívá, zvlhčuje a čistí vzduch'],['B9','průchodnost nosu, nosní dutina'],['B4','pohyb hrudníku a bránice při dýchání'],['B13','teplo a vlhkost vydechovaného vzduchu'],['B1','orientační měření, jak dýcháme'],['OA1','pohyb dolních žeber a bránice']],
+ 'P.5':[['B6','klidné mělčí dýchání, O₂ a CO₂ v těle'],['B2','vzduch jako směs plynů, cesta vzduchu nosem'],['B4','vnímání dechu před pokusem'],['R1','zklidnění po větrání a přestávce']],
+ 'P.6':[['B5','proudění vzduchu a řízený výdech'],['R2','zvuk, vibrace a rezonance'],['B10','odpor dýchacích cest, proudění jednou nosní dírkou'],['OA1','tlak a objem: pohyb dolních žeber']],
+ 'P.7':[['B1','kontrolní pauza jako údaj do tabulky'],['R3','dýchání jako algoritmus o čtyřech krocích'],['R1','přestávka od obrazovky'],['B2','soustředění před prací u počítače']],
+ 'P.8':[['B2','kvalita vzduchu, co a jak dýcháme'],['B6','klidné dýchání, souvislost s nadmořskou výškou'],['R1','krátké soustředění před prací s mapou'],['R4','zklidnění při přechodu mezi celky']],
+ 'P.9':[['R2','broukání, vibrace a rezonance hlasu'],['B5','dlouhý plynulý výdech pro hudební frázi'],['OA1','rytmus dechu a rytmus hudby'],['B11','poloha jazyka při zpěvu'],['B2','nádech nosem mezi frázemi'],['R1','zklidnění a ticho jako součást hudby']],
+ 'P.10':[['B7','dýchání nosem při pohybu'],['R5','koordinace dechu a chůze'],['B2','nosové dýchání v klidu a při zátěži'],['R4','zotavení po zátěži'],['OA1','dechový rytmus a dolní žebra'],['R1','zklidnění na konci hodiny'],['B1','orientační měření v tělesné výchově']],
+ 'P.11':[['R3','seberegulace před testem a prezentací'],['R1','zklidnění při stresu a běžné zátěži'],['B4','dech jako tělesný signál'],['R4','uvolnění po náročné činnosti'],['B5','klidný výdech při napětí a konfliktu']],
+ 'P.12':[['R1','vlna jako linie a rytmus'],['R3','čtverec jako tvar, rytmus a opakování'],['B12','jemný dech, vzduch kolem nás'],['B4','jak vypadá dech, vnímání pohybu těla'],['R4','zklidnění před tvorbou']],
+ 'P.13':[['B4','držení těla a dýchání při práci'],['OA1','vzpřímený sed a pohyb dolních žeber'],['B2','kvalita vzduchu a dýchání nosem'],['R4','uvolnění po soustředěné práci']],
+ 'P.14':[['B11','výslovnost a poloha jazyka'],['B5','fráze a pauza při čtení nahlas'],['R2','hlas a rezonance'],['R3','tréma před prezentací'],['B2','klidný nádech nosem před mluvením']],
+ 'P.15':[['B2','krátká ranní rutina'],['R1','klidný začátek dne'],['B12','jemná aktivita pro mladší žáky'],['B13','zklidnění po přestávce'],['R3','před testem nebo náročným úkolem'],['R4','při poklesu pozornosti']],
+ 'P.16':[['R4','ztišení před modlitbou, čtením nebo reflexí'],['R1','klidný rytmus a soustředění'],['B12','jemný, tichý dech'],['B4','vnímání vlastního dechu'],['B13','zklidnění pro mladší žáky']],
+ 'P.17':[['R3','chvíle mezi impulzem a reakcí'],['R1','zklidnění emocí'],['B5','klidný výdech při napětí'],['B4','dech jako tělesný signál'],['R4','uvolnění po náročném rozhovoru']]
+};
+const exAge=k=>{const m=String((E[k]||{}).v||'').match(/\d+/);return m?+m[0]:6};
+const exGr=k=>Math.max(1,exAge(k)-5);
+const subjEx=(sid,grades)=>{const l=(SEX[sid]||[]).filter(([k])=>E[k]&&E[k].b!=='c');if(!l.length)return '';
+ const lo=Math.min(...grades),ok=l.filter(([k])=>exGr(k)<=Math.max(...grades)),hid=l.length-ok.length;
+ return `<div class="lbl">Cvičení vhodná k předmětu</div><p class="mnote">Návrh z Databáze cvičení. Metodika pevný seznam nestanovuje, cvičení vybíráte podle třídy a karty.</p>${ok.map(([k,w])=>row('ex',k,k+' '+E[k].n,esc(w)+' · '+(exGr(k)>lo?'od '+exGr(k)+'. ročníku':esc(E[k].v))+(VID[k]?' · video':''))).join('')}${hid?`<p class="mnote">${hid===1?'Další cvičení je':'Další '+hid+' cvičení jsou'} až pro starší žáky.</p>`:''}<button class="row exall" data-a="tab" data-id="db"><i class="bd">${svg('ex')}</i><div><b>Všechna cvičení v databázi</b><span>Buteyko, Relaxace a seberegulace, Oxygen Advantage, Měření</span></div><em>${ARW}</em></button>`};
+const exSubj=k=>S.filter(s=>(SEX[s.id]||[]).some(([c])=>c===k));
 const subjMat=()=>{if(!MAT)return '';const sid=st.id,lb=`<div class="lbl">Teorie a pracovní listy${st.gr?' · '+st.gr+'. ročník':''}</div>`;
  const mine=subjTopics(sid,st.gr?[st.gr]:null),g=st.gr&&MAT.grades.find(x=>x.g===st.gr);
  const rest=g?g.topics.filter(t=>!smHas(sid,g.g,t.m)):[];
@@ -1480,6 +1506,7 @@ const views={
   return [top(s.n,s.id.replace('.','')+' · '+s.o),
   `${segs}${grades.length?`<div class="chips"><button class="chip" data-a="gr" data-id="0" aria-pressed="${!st.gr}">Vše</button>${grades.map(g=>`<button class="chip" data-a="gr" data-id="${g}" aria-pressed="${st.gr===g}">${g}. ročník</button>`).join('')}</div>`:''}
    ${(()=>{const g=st.gr?[st.gr]:grades,mk=Object.entries(MK).filter(([k,m])=>m.subj.includes(s.id)&&m.r.some(x=>g.includes(x)));return mk.length?`<div class="lbl">Metodické karty</div>${mk.map(([k,m])=>row('mk',k,(m.c||k)+' '+m.n,m.area+' · '+m.min)).join('')}`:''})()}
+   ${subjEx(s.id,st.gr?[st.gr]:grades)}
    ${ts.length?'<div class="lbl">Témata</div>'+ts.map(t=>row('topic',t.id,t.n,t.r.join('., ')+'. ročník · '+t.min+' min')).join(''):''}${subjMat()}${chapBox}`]
  },
  topic(){
@@ -1510,7 +1537,7 @@ const views={
   {const gr=G.find(g=>g.id===e.g)||{};PX.lead=e.sub?esc(e.sub.split(' · Kategorie')[0]):'';PX.chips=`<button class="pchip g pgo" data-a="dbg" data-id="${esc(e.g)}" title="Všechna cvičení ve skupině">${esc(e.g)} · ${esc(gr.n||'')} ›</button>${e.b==='c'?`<span class="pchip warn">${OVI}Odborné vedení</span>`:'<span class="pchip">Bez odborného vedení</span>'}`;if(e.b!=='c'&&typeof openClass==='function'&&e.p.length)PX.cls=st.id}
   return [top(st.id+' '+e.n,'Díl III · Databáze cvičení · '+(G.find(g=>g.id===e.g)||{}).n)+star('ex',st.id,e.n,'Cvičení '+st.id),
    `${e.b==='c'?`<div class="ovban" role="note">${OVI}<div><b>Vyžaduje odborné vedení</b><p>Aktivitu vede jen pedagog s příslušným odborným vzděláním v metodice <strong class="brand">EDU DECH</strong> nebo s odpovídající odbornou kvalifikací či instruktorskou certifikací v oblasti funkčního dýchání. Samotné přečtení karty nestačí.</p><button class="ovgo" type="button">Podmínky v této kartě ↓</button></div></div>`:''}${exVid(st.id)}<div class="doc">${e.h}</div>
-    <div class="lbl">Použito v tématech</div>${T.filter(t=>t.stav==='HOTOVO'&&(t.e||[]).includes(st.id)).map(t=>row('topic',t.id,t.n,subj(t.pr).n)).join('')||'<p class="note">Zatím v žádném tématu.</p>'}`]
+    ${exSubj(st.id).length?`<div class="lbl">Hodí se k předmětům</div><div class="chips subjc">${exSubj(st.id).map(x=>`<button class="chip sjc" data-a="subj" data-id="${x.id}">${SICO[x.id]?`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SICO[x.id]}</svg>`:''}${esc(x.n)}</button>`).join('')}</div>`:''}`]
  },
 
  db(){
@@ -1790,6 +1817,7 @@ if(APPMODE&&AUTH){const tk=()=>fetch('/api/tisk',{method:'POST',credentials:'sam
 
 /* ===== Novinky (zvoneček). Jen změny obsahu, struktury a přidané věci, NE vzhled ani velikost (Maty). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:26,d:'2026-12-19',k:'n',t:'Cvičení u každého předmětu',x:'V Pro učitele má každý předmět seznam cvičení, která se k němu hodí, s krátkým zdůvodněním. U cvičení naopak vidíte, ke kterým předmětům se hodí.',a:'tab',id:'teach'},
  {n:25,d:'2026-12-18',k:'n',t:'Video ke cvičení R2 Čmeláčí dech',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R2'},
  {n:24,d:'2026-12-18',k:'n',t:'Video ke cvičení B11 Mlask! Jazýček nahoru',x:'Zatím video pro 2. stupeň.',a:'ex',id:'B11'},
  {n:23,d:'2026-12-18',k:'n',t:'Video ke cvičení B10 Střídavý nosík',x:'Zatím video pro 2. stupeň.',a:'ex',id:'B10'},
