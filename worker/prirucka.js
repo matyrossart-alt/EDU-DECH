@@ -249,9 +249,13 @@ export async function priruckaDO(storage, req) {
     if (d.nov && !d.admin) return err('admin', 403);
     const mujSid = x => !!d.sid && (x.s || []).includes(d.sid);
     let i = d.nov ? -1 : d.id ? st.lide.findIndex(x => x.id === d.id) : st.lide.findIndex(mujSid);
+    // Nové zařízení (třeba nová adresa aplikace): stejný telefon nebo e-mail = stejný instruktor, žádný druhý profil.
+    const nt0 = v => String(v || '').replace(/[^0-9]/g, '').slice(-9), nm0 = v => String(v || '').trim().toLowerCase();
+    let kontakt = false;
+    if (!d.nov && !d.id && i < 0 && (nt0(d.tel) || nm0(d.mail))) { i = st.lide.findIndex(x => (nt0(d.tel) && nt0(x.tel) === nt0(d.tel)) || (nm0(d.mail) && nm0(x.mail) === nm0(d.mail))); kontakt = i >= 0; }
     if (!d.nov && !d.id && i < 0) i = st.lide.findIndex(x => x.jm === a);
     if (d.id && i < 0) return err('nenalezeno', 404);
-    if (i >= 0 && !d.admin && st.lide[i].jm !== a && !mujSid(st.lide[i])) return err('admin', 403);
+    if (i >= 0 && !d.admin && !kontakt && st.lide[i].jm !== a && !mujSid(st.lide[i])) return err('admin', 403);
     if (d.op === 'profil_smazat') {
       if (i < 0) return err('nenalezeno', 404);
       await storage.delete('f:' + st.lide[i].id);
@@ -264,7 +268,8 @@ export async function priruckaDO(storage, req) {
       if (!d.admin && (st.blokP || []).some(b => (nt(d.tel) && nt(b.tel) === nt(d.tel)) || (nm(d.mail) && nm(b.mail) === nm(d.mail)))) return err('blok', 403);
       if (i < 0 && st.lide.length >= 300) return err('plno');
       const o = i >= 0 ? st.lide[i] : { id: id(), d: Date.now() };
-      Object.assign(o, { jm, tel: cut(d.tel, 40), mail: cut(d.mail, 120), kraj: cut(d.kraj, 120), o: cut(d.o, 400), z: Date.now() });
+      Object.assign(o, { jm, tel: cut(d.tel, 40), mail: cut(d.mail, 120), kraj: cut(d.kraj, 120), z: Date.now() });
+      if (d.o !== undefined || !o.o) o.o = cut(d.o, 400);
       if (typeof d.foto === 'string' && d.foto) {
         const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(d.foto);
         if (!m || m[1].length > 200000) return err('foto');
@@ -275,6 +280,14 @@ export async function priruckaDO(storage, req) {
       if (!d.admin || !d.nov && !d.id) { if (d.sid && !(o.s || []).includes(d.sid)) o.s = [...(o.s || []), d.sid].slice(-10); }
       if (i < 0) st.lide.push(o);
     }
+  } else if (d.op === 'najit') {
+    // „Už mám profil“: instruktor zadá jen telefon nebo e-mail a toto zařízení se připojí k jeho profilu.
+    const k = String(d.kdo || '').trim().toLowerCase(), n = k.replace(/[^0-9]/g, '').slice(-9);
+    if (!k) return err('prazdne');
+    const o = (st.lide || []).find(x => (k.includes('@') && String(x.mail || '').trim().toLowerCase() === k) || (!k.includes('@') && n.length >= 9 && String(x.tel || '').replace(/[^0-9]/g, '').slice(-9) === n));
+    if (!o) return err('nenalezeno', 404);
+    if ((st.blokP || []).some(b => b.id === o.id)) return err('blok', 403);
+    if (d.sid && !(o.s || []).includes(d.sid)) o.s = [...(o.s || []), d.sid].slice(-10);
   } else if (d.op === 'blok') {
     // Autorka zablokuje nebo odblokuje instruktora: jeho zařízení, telefon a e-mail už aplikaci neotevřou.
     if (!d.admin) return err('admin', 403);

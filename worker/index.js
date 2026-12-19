@@ -76,7 +76,15 @@ export default {
     if (p === '/tisk') return await tiskVstup(req, env, url);
     // Stará adresa aplikace pro instruktory přesměruje stránky na vlastní adresu (INSTR_HOST); data (/api/prirucka) jdou dál.
     if (env.INSTR_HOST && p.startsWith('/instruktori/') && !viaInstr(req, env) && req.method === 'GET' && (req.headers.get('Accept') || '').includes('text/html'))
+    {
+      // Kdo už byl přihlášený na staré adrese, přenese si přihlášení (krátce platný podepsaný lístek), ať nevyplňuje nic znovu.
+      const c = cookies(req);
+      if (c.ed_instr || c.ed_sess) {
+        const t = await sign(env, { i: c.ed_instr || '', s: c.ed_sess || '', x: Math.floor(Date.now() / 1000) + 120 });
+        return new Response(null, { status: 302, headers: { Location: 'https://' + env.INSTR_HOST + '/auth/predani?t=' + encodeURIComponent(t), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+      }
       return Response.redirect('https://' + env.INSTR_HOST + p + url.search, 302);
+    }
     if (env.NAHLED_HESLO && !instr && !zpet) {
       const g = await nahled(req, env, url);
       if (g) return g;
@@ -384,7 +392,10 @@ async function predani(req, env, url) {
   try { ok = !!body && !!sig && await crypto.subtle.verify('HMAC', await key(env), b64bytes(sig), new TextEncoder().encode(body)); } catch { ok = false; }
   const d = ok ? JSON.parse(b64dec(body)) : null;
   const h = new Headers({ Location: '/instruktori/', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
-  if (d && d.s && d.x > Date.now() / 1000) h.append('Set-Cookie', cookie('ed_sess', d.s, SESSION_DAYS * 86400, '/'));
+  if (d && d.x > Date.now() / 1000) {
+    if (d.s) h.append('Set-Cookie', cookie('ed_sess', d.s, SESSION_DAYS * 86400, '/'));
+    if (d.i) h.append('Set-Cookie', cookie('ed_instr', d.i, 180 * 86400, '/'));
+  }
   return new Response(null, { status: 303, headers: h });
 }
 
