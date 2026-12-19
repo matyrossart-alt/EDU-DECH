@@ -1755,6 +1755,12 @@ const VID={
      {t:'2. stupeň',src:'video/B3-kratke-zadrze-2-stupen.mp4',poster:'video/B3-kratke-zadrze-2-stupen.jpg',len:'2:11'}],
  B5:[{t:'1. stupeň',src:'video/B5-svicka-1-stupen.mp4',poster:'video/B5-svicka-1-stupen.jpg',len:'1:48'},
      {t:'2. stupeň',src:'video/B5-svicka-2-stupen.mp4',poster:'video/B5-svicka-2-stupen.jpg',len:'1:48'}],
+ B6:[{t:'1. stupeň',src:'video/B6-zajicek-1-stupen.mp4',poster:'video/B6-zajicek-1-stupen.jpg',len:'1:43'},
+     {t:'2. stupeň',src:'video/B6-zajicek-2-stupen.mp4',poster:'video/B6-zajicek-2-stupen.jpg',len:'1:43'}],
+ B10:[{t:'2. stupeň',src:'video/B10-stridavy-nosik-2-stupen.mp4',poster:'video/B10-stridavy-nosik-2-stupen.jpg',len:'3:01'}],
+ B11:[{t:'2. stupeň',src:'video/B11-mlask-2-stupen.mp4',poster:'video/B11-mlask-2-stupen.jpg',len:'2:18'}],
+ R2:[{t:'1. stupeň',src:'video/R2-cmelaci-dech-1-stupen.mp4',poster:'video/R2-cmelaci-dech-1-stupen.jpg',len:'1:45'},
+     {t:'2. stupeň',src:'video/R2-cmelaci-dech-2-stupen.mp4',poster:'video/R2-cmelaci-dech-2-stupen.jpg',len:'1:50'}],
  R5:[{t:'1. stupeň',src:'video/R5-dechove-schudky-1-stupen.mp4',poster:'video/R5-dechove-schudky-1-stupen.jpg',len:'2:45'},
      {t:'2. stupeň',src:'video/R5-dechove-schudky-2-stupen.mp4',poster:'video/R5-dechove-schudky-2-stupen.jpg',len:'2:47'}]};
 function exVid(id){const L=VID[id];if(!L)return '';const k=L.length>1&&st.stage===2?1:0,v=L[k];
@@ -1784,6 +1790,10 @@ if(APPMODE&&AUTH){const tk=()=>fetch('/api/tisk',{method:'POST',credentials:'sam
 
 /* ===== Novinky (zvoneček). Jen změny obsahu, struktury a přidané věci, NE vzhled ani velikost (Maty). Nová položka = přidat NA ZAČÁTEK seznamu s vyšším n. k: n nové, u upraveno, o odebráno ===== */
 const NEWS=[
+ {n:25,d:'2026-12-18',k:'n',t:'Video ke cvičení R2 Čmeláčí dech',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'R2'},
+ {n:24,d:'2026-12-18',k:'n',t:'Video ke cvičení B11 Mlask! Jazýček nahoru',x:'Zatím video pro 2. stupeň.',a:'ex',id:'B11'},
+ {n:23,d:'2026-12-18',k:'n',t:'Video ke cvičení B10 Střídavý nosík',x:'Zatím video pro 2. stupeň.',a:'ex',id:'B10'},
+ {n:22,d:'2026-12-18',k:'n',t:'Video ke cvičení B6 Zajíček',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'B6'},
  {n:21,d:'2026-12-18',k:'n',t:'Video ke cvičení B5 Svíčka',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'B5'},
  {n:20,d:'2026-12-18',k:'n',t:'Video ke cvičení B3 Krátké zádrže po výdechu',x:'Video ve dvou verzích, pro 1. a pro 2. stupeň.',a:'ex',id:'B3'},
  {n:19,d:'2026-12-18',k:'u',t:'Video B9 Volný nosík i pro 2. stupeň',x:'U cvičení B9 teď přepnete video pro 1. a 2. stupeň.',a:'ex',id:'B9'},
