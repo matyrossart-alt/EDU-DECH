@@ -282,7 +282,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-b
 .prkraj.kt0>summary,.prkraj.kt2>summary{border-bottom-color:light-dark(#1E8A82,#1E8A82)}.prkraj.kt0>summary b::before,.prkraj.kt2>summary b::before{color:#1E8A82}
 @media(max-width:520px){.prkraj[class*=kt]{padding:2px 8px 10px;margin-left:-6px;margin-right:-6px}}.prgrp .pris{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.prmam{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:14.5px;cursor:pointer;text-align:center}
+.prvol{display:flex;gap:4px;padding:4px;margin:4px 0 16px;border-radius:14px;background:light-dark(#E9EDF6,#1f2a47)}.prvol button{flex:1;border:0;border-radius:11px;padding:11px 8px;font:600 15px/1.2 Figtree,system-ui,sans-serif;background:none;color:var(--mut);cursor:pointer}.prvol button.on{background:light-dark(#fff,#14234A);color:light-dark(#14234A,#fff);box-shadow:0 1px 3px rgba(20,35,74,.15)}
 </style>
 </head>
 <body>
@@ -383,20 +383,20 @@ async function prSend(body){
 // Vstup: heslo + profil instruktora (jméno, telefon, e-mail, město povinné, fotka dobrovolně). Profil se rovnou uloží do seznamu Instruktoři.
 const prMuj=()=>{if(!PR.d)return null;const L=(prSek('tym')||{}).lide||[];return (PR.d.ja&&L.find(x=>x.id===PR.d.ja))||L.find(x=>x.jm===prJm())};
 const prReg=pw=>`<div class="prlock"><div class="prlk"><i class="bd">${svg(pw?'pr_lock':'f_user')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>${pw?'Prodejní příručka':'Ještě tvůj profil'}</h2><p>${pw?'Aplikace je jen pro proškolené instruktory. Heslo dostaneš na konci školení od autorky metodiky. Vyplň i svůj kontakt, uloží se do seznamu instruktorů.':'Než budeš pokračovat, vyplň prosím svůj kontakt. Uloží se do seznamu instruktorů, ať se navzájem najdete.'}</p>
+ <div class="prvol"><button type="button" data-a="prmam">Už mám profil</button><button type="button" data-a="prmamzpet" class="on">Jsem tu poprvé</button></div>
  <form id="prform"><label for="prjm">Jméno a příjmení</label><input id="prjm" autocomplete="name" required value="${esc(prJm())}" placeholder="Jméno a příjmení">
  <label for="prtel">Telefon</label><input id="prtel" type="tel" autocomplete="tel" required placeholder="+420 …">
  <label for="prmail">E-mail</label><input id="prmail" type="email" autocomplete="email" required placeholder="jmeno@…">
  <label for="prmesto">Město, kde působíš</label><input id="prmesto" autocomplete="address-level2" required placeholder="např. Zlín">
  <div class="prfoto"><span class="prph ini" id="prfv">${svg('f_user')}</span><label class="prbtn ghost sm">Přidat fotku (nepovinné)<input type="file" id="prff" accept="image/*" hidden></label></div>
  ${pw?'<label for="prpw">Heslo instruktora</label><input id="prpw" type="password" autocomplete="current-password" required>':''}<button class="prbtn">${pw?'Otevřít příručku':'Uložit a pokračovat'}</button></form>
- <button class="prlink prmam" type="button" data-a="prmam">Už mám profil, stačí mi telefon nebo e-mail</button>
  <small class="prmut">Tvůj kontakt uvidí jen instruktoři s heslem.</small></div></div>`;
 const prLock=()=>prReg(true);
 // „Už mám profil“: jen telefon nebo e-mail (a heslo, pokud ještě není zadané). Zařízení se připojí ke stávajícímu profilu.
 const prMam=pw=>`<div class="prlock"><div class="prlk"><i class="bd">${svg('f_user')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>Vítej zpátky</h2><p>Napiš telefon nebo e-mail, který máš ve svém profilu. Nic dalšího vyplňovat nemusíš.</p>
+ <div class="prvol"><button type="button" data-a="prmam" class="on">Už mám profil</button><button type="button" data-a="prmamzpet">Jsem tu poprvé</button></div>
  <form id="prmamf"><label for="prkdo">Telefon nebo e-mail</label><input id="prkdo" autocomplete="email" required placeholder="+420 … nebo jmeno@…">
- ${pw?'<label for="prpw2">Heslo instruktora</label><input id="prpw2" type="password" autocomplete="current-password" required>':''}<button class="prbtn">Otevřít příručku</button></form>
- <button class="prlink prmam" type="button" data-a="prmamzpet">Jsem tu poprvé, vyplním profil</button></div></div>`;
+ ${pw?'<label for="prpw2">Heslo instruktora</label><input id="prpw2" type="password" autocomplete="current-password" required>':''}<button class="prbtn">Otevřít příručku</button></form></div></div>`;
 
 function vHome(){
  const S=PR.d.sekce,nn=S.reduce((a,s)=>a+s.items.filter(i=>i.nove).length,0),nam=prSek('namitky'),sk=prSek('skoly'),skn=prSkNew();
@@ -509,7 +509,7 @@ function draw(){
  if(PR.st==='?'){prLoad();m='<p class="note">Načítám…</p>'}
  else if(PR.st==='off')m='<div class="empty"><b>Příručka zatím není zapnutá</b>Zkuste to prosím později.</div>';
  else if(PR.st==='net')m='<div class="empty"><b>Jsi offline</b>Příručku poprvé otevři s internetem.</div>';
- else if(PR.st==='lock')m=PR.mam?prMam(true):prLock();
+ else if(PR.st==='lock')m=PR.mam!==0?prMam(true):prLock();
  else if(PR.st==='blok')m=`<div class="prlock"><div class="prlk"><i class="bd">${svg('pr_lock')}</i><small class="ey">EDU DECH · jen pro instruktory</small><h2>Přístup je zablokovaný</h2><p>Autorka metodiky ti přístup do aplikace pro instruktory zablokovala. Pokud jde o omyl, ozvi se jí prosím.</p></div></div>`;
  else if(!PR.d.admin&&!prMuj())m=PR.mam?prMam(false):prReg(false);
  else if(st.v==='sec'&&!s)m='<div class="empty"><b>Oddíl nenalezen</b><button class="prlink" data-a="home">Zpět na příručku</button></div>';
@@ -533,7 +533,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='prmamf')return;e.
    if(!r.ok){toast(r.status===404?'Příručka zatím není zapnutá.':'Heslo nesedí. Zkus to prosím znovu.');bt.disabled=false;bt.textContent=lbl;return}}
   const r=await fetch('/api/prirucka/zmena',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'najit',kdo})});const j=await r.json().catch(()=>({}));
   if(r.status===403&&j.error==='blok'){PR.st='blok';PR.d=null;draw();return}
-  if(r.ok){PR.mam=0;PR.d=j;lss('ed-pr',j);const m=prMuj();if(m)lss('ed-prjm',m.jm);PR.st='ok';toast('Vítej zpátky'+(m?', '+m.jm.split(' ')[0]:'')+'.');await prLoad();scrollTo(0,0);return}
+  if(r.ok){PR.mam=undefined;PR.d=j;lss('ed-pr',j);const m=prMuj();if(m)lss('ed-prjm',m.jm);PR.st='ok';toast('Vítej zpátky'+(m?', '+m.jm.split(' ')[0]:'')+'.');await prLoad();scrollTo(0,0);return}
   toast(r.status===404?'Profil s tímhle telefonem nebo e-mailem jsme nenašli. Zkus to druhé, nebo vyplň profil.':r.status===401?'Nejdřív prosím zadej heslo.':'Spojení se nepovedlo.')}catch(x){toast('Spojení se nepovedlo.')}
  bt.disabled=false;bt.textContent=lbl});
 document.addEventListener('submit',async e=>{if(e.target.id!=='prform')return;e.preventDefault();const jm=$('prjm').value.trim(),pw=$('prpw')&&$('prpw').value,v=id=>$(id).value.trim();if(!jm)return;lss('ed-prjm',jm);
