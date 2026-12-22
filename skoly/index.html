@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDU DECH pro základní školy: krátké dechové aktivity do každé hodiny</title>
+<meta name="description" content="Hotová metodika dechových aktivit pro základní školy. Aplikace pro učitele, školení a instruktor, který vás zavedením provede. Domluvte si ukázku.">
+<meta name="theme-color" content="#1D5C5A">
+<link rel="icon" href="/icons/v2/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/icons/v2/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="EDU DECH">
+<meta property="og:title" content="Naučte děti dýchat. Stačí pár minut v hodině.">
+<meta property="og:description" content="Hotová metodika dechových aktivit pro základní školy, s aplikací, školením a instruktorem.">
+<meta property="og:url" content="https://edu-dech.matyrossart.workers.dev/skoly/">
+<meta property="og:image" content="https://edu-dech.matyrossart.workers.dev/icons/v2/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(/fonts/lora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(/fonts/lora-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(/fonts/lora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(/fonts/lora-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(/fonts/lora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(/fonts/lora-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+:root{--petrol:#1D5C5A;--petrol2:#2E7D78;--hlub:#143F3E;--zlata:#D4B26A;--zlataT:#7D5A1C;--krem:#F5EFE4;--mint:#DCEDE8;--text:#2B2B2B;--tise:#4C5A58;--linka:#DDD3C0;--w:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--krem);color:var(--text);font:400 18px/1.6 Lora,Georgia,serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:600;color:var(--petrol);line-height:1.18;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
+p{margin:0}a{color:var(--petrol)}
+.w{max-width:var(--w);margin:0 auto;padding-inline:22px}
+section{padding-block:clamp(56px,8vw,104px)}
+.uvod{max-width:62ch;margin-top:14px;color:var(--tise)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;border:0;background:var(--zlata);color:#22302F;font:700 18px/1.2 Lora,Georgia,serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:#E2C482}.btn.p{background:var(--petrol);color:#fff}.btn.p:hover{background:var(--petrol2)}
+:focus-visible{outline:3px solid var(--zlata);outline-offset:3px}
+
+/* úvod s dechem */
+.hero{background:var(--petrol);color:#EAF4F1;padding-block:0;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.logo{font-weight:700;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.02em;white-space:nowrap}.logo b{color:var(--zlata)}
+.top a:last-child{color:#fff;font-size:17px;text-underline-offset:5px;padding:10px 0}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(56px,7vw,92px)}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,66px);line-height:1.08}
+.hero .sub{font-size:clamp(18px,1.7vw,21px);margin-top:22px;max-width:33em}
+.akce{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px}
+.dech{display:grid;justify-items:center;text-align:center}
+#kruh{position:relative;width:min(340px,76vw);aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;color:var(--hlub);font:inherit;border-radius:50%}
+#kruh i{position:absolute;inset:0;border-radius:50%;border:2px solid #7FB5AE}
+#kruh u{position:absolute;inset:0;border-radius:50%;background:var(--zlata);transform:scale(.56);transition:transform 1s ease-in-out}
+#kruh.n u{transform:scale(1);transition-duration:4s}#kruh.v u{transform:scale(.56);transition-duration:6s}
+#kruh span{position:absolute;inset:0;display:grid;place-content:center;font-weight:700;font-size:21px;line-height:1.25}
+#kruh small{font-weight:400;font-size:17px}
+#dt{min-height:3.2em;margin-top:18px;max-width:24em;font-size:17px;color:#D3E7E2}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#kruh u,#kruh.n u,#kruh.v u{transition:none;transform:scale(.62)}}
+
+/* rozvrh */
+.rozvrh{margin:36px 0 0;padding:0;list-style:none;border-top:2px solid var(--petrol)}
+.rozvrh li{display:grid;grid-template-columns:13em 1fr 7.5em;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--linka);align-items:baseline}
+.rozvrh b{color:var(--petrol);font-size:20px;font-weight:600}
+.rozvrh span:last-child{text-align:right;color:var(--zlataT);font-weight:600}
+.pozn{margin-top:20px;color:var(--tise);font-size:17px;max-width:62ch}
+
+/* aplikace */
+.app{background:var(--mint)}
+.ag{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+.tri{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:22px}
+.tel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+.tel div{min-width:0}.tel img{width:100%;height:auto;display:block;border-radius:18px;border:5px solid var(--hlub);background:#fff}
+.tel p{font-size:16px;line-height:1.35;margin-top:10px;text-align:center;color:var(--hlub)}
+.vid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+video{width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--hlub);display:block;object-fit:cover}
+
+/* skýcov */
+.data{background:var(--hlub);color:#DCEBE8}.data h2{color:#fff}.data .uvod{color:#DCEBE8}
+.cisla{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,5vw,64px);margin:40px 0 28px}
+.cisla dt{font-size:18px}.cisla dd{margin:6px 0 0;font-size:clamp(28px,4.4vw,48px);line-height:1.15;color:#fff;font-weight:600;font-variant-numeric:lining-nums}
+.cisla dd small{font-size:18px;font-weight:400;color:#DCEBE8}
+.cisla div{border-top:2px solid var(--zlata);padding-top:16px}
+
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:36px}
+.dva ul{margin:14px 0 0;padding:0;list-style:none}.dva li{padding:12px 0;border-top:1px solid var(--linka)}
+.kroky{counter-reset:k;list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.kroky li{counter-increment:k;border-top:2px solid var(--petrol);padding-top:14px}
+.kroky li::before{content:counter(k) ".";font-weight:600;color:var(--zlataT);font-size:20px}
+.kroky p{margin-top:6px;font-size:17px;color:var(--tise)}
+
+/* cena */
+.cena{background:#fff}
+.plany{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:36px;align-items:start}
+.plan{border-radius:20px;padding:clamp(24px,3.4vw,38px);background:var(--mint)}
+.plan+.plan{background:var(--krem)}
+.kc{font-size:clamp(34px,4.4vw,48px);font-weight:600;color:var(--petrol);line-height:1.1;margin-top:14px;font-variant-numeric:lining-nums}
+.kc small{font-size:18px;font-weight:400;color:var(--tise);white-space:nowrap}
+.plan ul{margin:20px 0 26px;padding:0;list-style:none}.plan li{padding:10px 0;border-top:1px solid #1d5c5a2e}
+.plan .uvod{margin-top:8px}
+
+details{border-bottom:1px solid var(--linka)}
+.faq{margin-top:30px;border-top:2px solid var(--petrol);max-width:820px}
+summary{padding:18px 40px 18px 0;font-weight:600;font-size:19px;color:var(--petrol);cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:14px;font-size:26px;line-height:1.2;color:var(--zlataT)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 22px 0;max-width:66ch}
+
+/* formulář */
+.form{background:var(--petrol);color:#EAF4F1}.form h2{color:#fff}.form .uvod{color:#EAF4F1}
+.fg{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:start}
+.potom{margin:26px 0 0;padding-left:1.3em;display:grid;gap:12px}
+form,#diky{background:#fff;color:var(--text);border-radius:20px;padding:clamp(22px,3.4vw,38px)}
+.dvoj{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.pole{margin-bottom:18px;min-width:0}
+label,legend{display:block;font-weight:600;font-size:17px;color:var(--petrol);margin-bottom:6px;padding:0}
+label em{font-style:normal;font-weight:400;color:var(--tise)}
+input:not([type=radio]),textarea,select{width:100%;min-height:50px;font:400 18px/1.4 Lora,Georgia,serif;padding:11px 14px;border:1.5px solid #7C9A96;border-radius:10px;background:#fff;color:var(--text)}
+input[aria-invalid=true]{border-color:#A3341F;border-width:2px}
+.chyba{color:#A3341F;font-size:16px;margin-top:5px}.chyba:empty{display:none}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--text);margin:0;min-height:44px}
+fieldset input{width:20px;height:20px;accent-color:var(--petrol);flex:none;margin:0}
+form .btn{width:100%}form .btn[disabled]{opacity:.65;cursor:wait}
+.gdpr{font-size:16px;color:var(--tise);margin-top:14px;line-height:1.5}
+.past{position:absolute;left:-9999px}
+#diky h3{font-size:28px}#diky p{margin-top:12px}#diky .btn{margin-top:22px}
+footer{background:var(--hlub);color:#CFE2DE;font-size:16px;padding-block:44px 110px}
+footer a{color:#fff}footer .logo{display:block;margin-bottom:12px}
+footer .dva{margin-top:0}footer p+p{margin-top:10px}
+#lista{display:none}
+@media (max-width:860px){
+ .hg,.ag,.vid,.plany,.fg,.dva{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(36px,10.4vw,54px)}
+ .akce .btn{width:100%}
+ .kroky{grid-template-columns:1fr 1fr}
+ .rozvrh li{grid-template-columns:1fr auto}.rozvrh span:nth-child(2){grid-column:1/-1;grid-row:2}
+ #lista{display:block;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--krem);border-top:1px solid var(--linka);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:5}
+ #lista.on{transform:none;visibility:visible}#lista .btn{width:100%}
+}
+@media (max-width:560px){
+ body{font-size:17px}.kroky,.dvoj{grid-template-columns:1fr}.kroky{gap:22px}
+ .tel{grid-template-columns:repeat(3,64vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding:0 22px 8px;scroll-padding:22px}.tel div{scroll-snap-align:start}
+ .cisla{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div class="top"><a class="logo" href="#">EDU <b>DECH</b></a><a href="#kontakt">Domluvit ukázku</a></div>
+  <div class="hg">
+    <div>
+      <h1>Naučte děti dýchat. Stačí pár minut v hodině.</h1>
+      <p class="sub">EDU DECH je hotová metodika pro základní školy. Učitelé v ní najdou krátké dechové aktivity ke svému předmětu, projdou školením a instruktor je zavedením provede.</p>
+      <div class="akce"><a class="btn" href="#kontakt">Domluvit ukázku pro naši školu</a></div>
+    </div>
+    <div class="dech">
+      <button id="kruh" type="button"><i></i><u></u><span id="kt">Zkuste to<small>1 minuta</small></span></button>
+      <p id="dt" role="status">Klidný rytmus, jedno z cvičení v metodice. Klepněte na kruh a dýchejte nosem s ním.</p>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="w">
+  <h2>Vejde se to do dne, který už máte</h2>
+  <p class="uvod">Nepřidáváte nový předmět ani hodinu. Učitel zařadí krátkou aktivitu tam, kde ji třída zrovna potřebuje.</p>
+  <ul class="rozvrh">
+    <li><b>Začátek matematiky</b><span>Příprava na soustředěnou práci, karta K61</span><span>1 až 3 min</span></li>
+    <li><b>Před písemkou</b><span>Klidný čtverec: nádech, přestávka, výdech, přestávka</span><span>asi 2 min</span></li>
+    <li><b>Hudební výchova</b><span>Čmeláčí dech: tiché bzučení při výdechu nosem</span><span>5 opakování</span></li>
+    <li><b>Po náročné hodině</b><span>Vánek: dech se zjemní, až je skoro neslyšný</span><span>3 až 5 min</span></li>
+  </ul>
+  <p class="pozn">Všechny čtyři aktivity zvládne třída bez pomůcek. Učitel je vede sám, jakmile se seznámí s metodikou a jejími bezpečnostními pravidly.</p>
+</div></section>
+
+<section class="app"><div class="w ag">
+  <div>
+    <h2>Co vaše škola dostane</h2>
+    <ul class="tri">
+      <li><h3>Aplikaci s celou metodikou</h3><p>Kapitoly pro 17 předmětů, 61 metodických karet, 24 cvičení a měření a přes 200 pracovních listů. V mobilu i na počítači.</p></li>
+      <li><h3>Školení učitelů</h3><p>Učitelé si aktivity sami vyzkoušejí a dozvědí se, jak je vést bezpečně a kde končí jejich role.</p></li>
+      <li><h3>Instruktora pro vaši školu</h3><p>Certifikovaný instruktor Buteyko a Oxygen Advantage pomůže s rozjezdem a vede náročnější cvičení, která učiteli nepatří.</p></li>
+    </ul>
+  </div>
+  <div class="tel" tabindex="0" role="group" aria-label="Ukázka aplikace ve třech krocích">
+    <div><img src="img/predmety.webp" width="585" height="1170" loading="lazy" alt="Aplikace: seznam předmětů pod nadpisem Co dnes učíte?"><p>Vyberu předmět</p></div>
+    <div><img src="img/matematika.webp" width="585" height="1170" loading="lazy" alt="Aplikace: metodické karty k matematice podle stupně a ročníku"><p>Zvolím ročník</p></div>
+    <div><img src="img/karta.webp" width="585" height="1170" loading="lazy" alt="Aplikace: metodická karta Počítání zpaměti s časem a náročností"><p>Otevřu hotovou kartu</p></div>
+  </div>
+</div></section>
+
+<section><div class="w vid">
+  <video controls preload="none" playsinline poster="/video/R2-cmelaci-dech-1-stupen.jpg" aria-label="Video ke cvičení Čmeláčí dech pro 1. stupeň"><source src="/video/R2-cmelaci-dech-1-stupen.mp4" type="video/mp4"></video>
+  <div><h2>Takhle cvičí první stupeň</h2><p class="uvod">Čmeláčí dech je jedno z videí v aplikaci. Učitel ho pustí na tabuli a cvičí spolu s dětmi. K řadě cvičení je zvlášť verze pro mladší a pro starší žáky.</p></div>
+</div></section>
+
+<section class="data"><div class="w">
+  <h2>Vyzkoušeno na základní škole, ne od stolu</h2>
+  <p class="uvod">Metodiku ověřovala Základní škola Skýcov na Slovensku ve spolupráci s Univerzitou Konštantína Filozofa v Nitře. Žáci 4. ročníku se po několika měsících pravidelné práce s dechem v průměru posunuli takto:</p>
+  <dl class="cisla">
+    <div><dt>Pohodlná pauza po výdechu (kontrolní pauza)</dt><dd>10,6 → 14,2 <small>sekundy</small></dd></div>
+    <div><dt>Kroky se zadrženým dechem (pohybový dechový test)</dt><dd>35,6 → 48,3 <small>kroku</small></dd></div>
+  </dl>
+  <p class="uvod">Poctivě dodáváme: ve 2. a 3. ročníku výsledky kolísaly a šlo o jednu školu. Bereme to jako povzbudivý signál, ne jako záruku. Zdroj: diplomová práce Fojtíková (2025).</p>
+</div></section>
+
+<section><div class="w">
+  <h2>Bezpečně a bez velkých slibů</h2>
+  <div class="dva">
+    <div><h3>Na co se můžete spolehnout</h3><ul><li>Zapojení je dobrovolné a dítě může kdykoli přestat.</li><li>Děti nesoutěží a nikdo je neporovnává.</li><li>Náročnější cvičení jsou v aplikaci označená a vede je jen odborník.</li><li>Pro rodiče je připravená informace i souhlas k podpisu.</li></ul></div>
+    <div><h3>Co vám neslíbíme</h3><ul><li>Že děti přestanou být nemocné. Neléčíme a nestanovujeme diagnózy.</li><li>Že se jim samo od sebe zlepší známky.</li><li>Že to u každého dítěte zabere stejně.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="app"><div class="w">
+  <h2>Jak to u vás rozjedeme</h2>
+  <ol class="kroky">
+    <li><h3>Ukázka</h3><p>Ukážeme vám aplikaci a zkusíme spolu jednu aktivitu. Potom se rozhodnete.</p></li>
+    <li><h3>Dohoda</h3><p>Domluvíme, které třídy začnou a kolik hodin instruktora využijete.</p></li>
+    <li><h3>Školení</h3><p>Instruktor seznámí učitele s metodikou. Rodiče dostanou informace.</p></li>
+    <li><h3>Běžná výuka</h3><p>Učitelé zařazují aktivity do hodin a instruktor je po ruce.</p></li>
+  </ol>
+</div></section>
+
+<!--CENA-->
+<section class="cena" id="cena"><div class="w">
+  <h2>Kolik to stojí</h2>
+  <p class="uvod">Licenci platíte projektu EDU DECH, hodiny přímo instruktorovi. Zaplatíte jen ty, které opravdu využijete.</p>
+  <div class="plany">
+    <div class="plan"><h3>Licence pro školu</h3><p class="kc">5&nbsp;000&nbsp;Kč <small>za rok</small></p>
+      <ul><li>Aplikace a celá metodika pro všechny učitele školy</li><li>Webináře v ceně</li><li>Instruktor za 700&nbsp;Kč na hodinu, cena je garantovaná pro 40&nbsp;hodin</li><li>I se všemi 40&nbsp;hodinami nejvýš 33&nbsp;000&nbsp;Kč za rok</li></ul>
+      <a class="btn p" href="#kontakt" data-zajem="licence">Chci nabídku pro školu</a></div>
+    <div class="plan"><h3>Výzkumná škola</h3><p class="kc">1&nbsp;000&nbsp;Kč <small>za rok</small></p>
+      <p class="uvod">Pro nejvýš 15 škol, které s námi budou sledovat, co se u dětí mění.</p>
+      <ul><li>Instruktor za 500&nbsp;Kč na hodinu, garantováno 40&nbsp;hodin</li><li>S využitím všech hodin nejvýš 21&nbsp;000&nbsp;Kč za rok</li><li>Zapojí se 30 až 50 dětí se souhlasem rodičů</li><li>Přihlášky do konce června 2027, výzkum běží do 30. června 2028</li></ul>
+      <a class="btn p" href="#kontakt" data-zajem="vyzkum">Zajímá nás výzkum</a></div>
+  </div>
+</div></section>
+<!--/CENA-->
+
+<section><div class="w">
+  <h2>Na co se ředitelé ptají</h2>
+  <div class="faq">
+    <details><summary>Učitelé mají práce dost. Kolik jim to přidá?</summary><p>Po úvodním školení otevřou kartu ke svému předmětu a mají hotový postup. Většina aktivit trvá pár minut a dělá se přímo ve třídě.</p></details>
+    <details><summary>Jak to sedí s RVP?</summary><p>EDU DECH navazuje na Rámcový vzdělávací program, hlavně na oblast Člověk, zdraví a bezpečí. Nenahrazuje žádný předmět. Kam ho zařadíte ve svém školním vzdělávacím programu, rozhodnete vy.</p></details>
+    <details><summary>Co když rodiče nebudou souhlasit?</summary><p>Zapojí se jen děti, jejichž rodiče souhlasí. Instruktor může metodiku rodičům představit na třídní schůzce nebo otevřené hodině.</p></details>
+    <details><summary>Máme děti s astmatem. Můžou se zapojit?</summary><p>Každé dítě se zapojuje podle svých možností a může kdykoli skončit. Učitel ani instruktor zdravotní stav neposuzují. Při potížích škola doporučí rodičům lékaře.</p></details>
+    <details><summary>Můžeme začít jen v jedné třídě?</summary><p>Ano. Začněte s jedním učitelem nebo jednou třídou a rozšiřte to, až uvidíte, jak to u vás funguje.</p></details>
+    <details><summary>Má to smysl i na druhém stupni?</summary><p>Má. Starší žáci můžou klidný dech využít třeba před přijímačkami nebo před sportovním výkonem. Metodika má pro druhý stupeň vlastní aktivity i pracovní listy.</p></details>
+  </div>
+</div></section>
+
+<section class="form" id="kontakt"><div class="w fg">
+  <div>
+    <h2>Domluvte si ukázku</h2>
+    <p class="uvod">Napište nám, kdo jste a co vás zajímá. Ukázka vás k ničemu nezavazuje.</p>
+    <ol class="potom"><li>Ozveme se vám a najdeme termín.</li><li>Ukážeme vám aplikaci na předmětu, který si vyberete.</li><li>Když vám to bude dávat smysl, připravíme nabídku pro vaši školu.</li></ol>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <div class="dvoj">
+        <div class="pole"><label for="jmeno">Jméno a příjmení</label><input id="jmeno" name="jmeno" autocomplete="name" maxlength="80" required aria-describedby="e-jmeno"><p class="chyba" id="e-jmeno"></p></div>
+        <div class="pole"><label for="role">Vaše role <em>(nepovinné)</em></label><input id="role" name="role" autocomplete="organization-title" maxlength="60" placeholder="ředitelka, učitel…"></div>
+      </div>
+      <div class="pole"><label for="skola">Škola a město</label><input id="skola" name="skola" autocomplete="organization" maxlength="160" required aria-describedby="e-skola"><p class="chyba" id="e-skola"></p></div>
+      <div class="dvoj">
+        <div class="pole"><label for="mail">E-mail</label><input id="mail" name="mail" type="email" autocomplete="email" maxlength="120" required aria-describedby="e-mail"><p class="chyba" id="e-mail"></p></div>
+        <div class="pole"><label for="tel">Telefon <em>(nepovinné)</em></label><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="40"></div>
+      </div>
+      <fieldset><legend>Co vás zajímá?</legend>
+        <label><input type="radio" name="zajem" value="ukazka" checked>Ukázka pro vedení školy</label>
+        <label><input type="radio" name="zajem" value="porada">Ukázka na poradě učitelů</label>
+        <label><input type="radio" name="zajem" value="licence">Nabídka licence</label>
+        <label><input type="radio" name="zajem" value="vyzkum">Zapojení do výzkumu</label>
+      </fieldset>
+      <div class="pole"><label for="zprava">Chcete něco dodat? <em>(nepovinné)</em></label><textarea id="zprava" name="zprava" rows="3" maxlength="1500"></textarea></div>
+      <div class="past" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn p" type="submit">Odeslat a domluvit ukázku</button>
+      <p class="chyba" id="e-vse" role="alert"></p>
+      <p class="gdpr">Údaje použijeme jen k tomu, abychom se vám ozvali. <a href="#udaje">Jak s nimi zacházíme</a></p>
+    </form>
+    <div id="diky" hidden tabindex="-1"><h3>Děkujeme, máme to.</h3><p>Ozveme se vám na <b id="dm"></b> a domluvíme termín ukázky.</p><p>Do té doby si můžete rozmyslet, na kterém předmětu chcete aplikaci vidět, a pozvat ke schůzce kolegu, kterého by to zajímalo.</p><button class="btn p" type="button" id="sdilet">Poslat stránku kolegovi</button><p id="sd" role="status"></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w dva">
+  <div><a class="logo" href="#">EDU <b>DECH</b></a><p>Autorkou metodiky je PaedDr. Magdaléna Slezáková, pedagožka a certifikovaná instruktorka Buteyko Breathing Method a Oxygen Advantage®.</p><p>Metodika má vzdělávací a preventivní charakter. Nenahrazuje lékařskou péči, diagnostiku ani léčbu.</p><p>© 2026 PaedDr. Magdaléna Slezáková</p></div>
+  <div id="udaje"><p><b>Osobní údaje z formuláře</b></p><p>Správce údajů: <span id="spravce">[doplnit jméno nebo firmu, adresu, IČO a e-mail]</span>.</p><p>Jméno, školu a kontakt používáme k odpovědi na vaši poptávku a k jednání o spolupráci. Údaje neprodáváme. Ukládají se u společnosti Cloudflare, upozornění na poptávku nám chodí přes Google. Smažeme je na požádání, jinak nejpozději rok po posledním kontaktu, pokud se nedohodneme na spolupráci.</p><p>Máte právo údaje vidět, opravit, nechat smazat, vznést námitku a obrátit se na Úřad pro ochranu osobních údajů.</p></div>
+</div></footer>
+<div id="lista"><a class="btn p" href="#kontakt">Domluvit ukázku</a></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
+// Dechový kruh: Klidný rytmus (OA1), nádech 4 doby, výdech 6 dob, 6 cyklů = 1 minuta.
+var k=$('kruh'),t=$('kt'),d=$('dt'),cas=0,bezi=false;
+function stop(konec){clearInterval(cas);bezi=false;k.className='';t.innerHTML=konec?'Ještě jednou':'Zkuste to<small>1 minuta</small>';
+ d.textContent=konec?'Hotovo. Stejnou minutu může učitel nabídnout celé třídě.':'Zastaveno. Dýchejte dál přirozeně, jak je vám příjemné.'}
+k.onclick=function(){if(bezi)return stop(false);bezi=true;var s=0;d.textContent='Bez tlaku, jen jak je vám příjemné. Klepnutím na kruh skončíte.';
+ function tik(){if(s>=60)return stop(true);var c=s%10,n=c<4;k.className=n?'n':'v';t.innerHTML=(n?'Nádech':'Výdech')+'<small aria-hidden="true">'+(n?4-c:10-c)+'</small>';s++}
+ tik();cas=setInterval(tik,1000)};
+// Tlačítka u cen předvyplní zájem.
+document.querySelectorAll('[data-zajem]').forEach(function(a){a.addEventListener('click',function(){document.querySelector('[name=zajem][value='+a.dataset.zajem+']').checked=true})});
+// Spodní lišta na mobilu: po úvodu, mimo formulář.
+if('IntersectionObserver' in window){var v={},o=new IntersectionObserver(function(e){e.forEach(function(x){v[x.target.id||'h']=x.isIntersecting});$('lista').className=v.h||v.kontakt||v.pata?'':'on'});
+ document.querySelector('footer').id='pata';[document.querySelector('.hero'),$('kontakt'),$('pata')].forEach(function(x){o.observe(x)})}
+var f=$('f'),H={jmeno:'Napište prosím své jméno.',skola:'Napište prosím název školy a město.',mail:'Zkontrolujte prosím e-mail, ať se vám můžeme ozvat.'};
+function chyba(n,x){f[n].setAttribute('aria-invalid',x?'true':'false');$('e-'+n).textContent=x?H[n]:''}
+function vadne(){return Object.keys(H).filter(function(n){var h=f[n].value.trim(),x=!h||(n==='mail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(h));chyba(n,x);return x})}
+Object.keys(H).forEach(function(n){f[n].addEventListener('input',function(){if(f[n].getAttribute('aria-invalid')==='true')chyba(n,false)})});
+f.addEventListener('submit',function(e){e.preventDefault();$('e-vse').textContent='';var b=vadne();if(b.length)return f[b[0]].focus();
+ var o={};new FormData(f).forEach(function(h,n){o[n]=h});o.zdroj=q.get('z')||q.get('utm_source')||'';
+ var tl=f.querySelector('[type=submit]'),n0=tl.textContent;tl.disabled=true;tl.textContent='Odesílám…';
+ fetch('/api/zajem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw r.status;
+  $('dm').textContent=o.mail.trim();f.hidden=true;$('diky').hidden=false;$('diky').focus({preventScroll:true});$('diky').scrollIntoView({block:'center'})})
+ .catch(function(s){$('e-vse').textContent=s===429?'Dnes už od vás máme několik zpráv. Ozveme se vám.':'Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to prosím znovu, vyplněné údaje zůstaly.'})
+ .finally(function(){tl.disabled=false;tl.textContent=n0})});
+$('sdilet').onclick=function(){var u=location.origin+'/skoly/?z=kolega';if(navigator.share)navigator.share({title:'EDU DECH pro školy',url:u}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$('sd').textContent='Odkaz je zkopírovaný, stačí ho vložit do e-mailu.'},function(){$('sd').textContent=u});else $('sd').textContent=u};
+})();
+</script>
+</body>
+</html>

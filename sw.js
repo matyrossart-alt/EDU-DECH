@@ -1,5 +1,5 @@
 // Při každé změně aplikace zvyšte číslo verze.
-const V = 'edudech-v115';
+const V = 'edudech-v116';
 const PRECACHE = [
   './',
   'index.html',
@@ -47,6 +47,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname;
   if (p.startsWith('/instruktori')) return; // samostatná aplikace pro instruktory má vlastní sw
+  if (p.startsWith('/skoly')) return; // prodejní stránka pro školy vždy ze sítě
   if (p.startsWith('/video/')) return; // videa jdou rovnou ze sítě (přehrávání po částech)
   if (p.startsWith('/api/') || p.startsWith('/auth/')) return; // přihlášení a data účtu nikdy z mezipaměti
   const fresh = r.mode === 'navigate' || p.endsWith('/') || /\.(html|webmanifest|json)$/.test(p) || p.endsWith('sw.js');
