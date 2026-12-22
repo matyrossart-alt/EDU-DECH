@@ -15,6 +15,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { pruvodce, quota } from './pruvodce.js';
 import { prirucka, priruckaDO } from './prirucka.js';
+import { zajem, zajemDO, zajemci } from './zajem.js';
 
 const SESSION_DAYS = 60;
 const MAX_BODY = 256 * 1024;
@@ -23,6 +24,7 @@ const MAX_BODY = 256 * 1024;
 export class UserData extends DurableObject {
   async fetch(req) {
     if (new URL(req.url).pathname === '/prirucka') return priruckaDO(this.ctx.storage, req);
+    if (new URL(req.url).pathname === '/zajem') return zajemDO(this.ctx.storage, req);
     if (new URL(req.url).pathname === '/quota') return json(await quota(this.ctx.storage, req));
     if (new URL(req.url).pathname === '/key') {
       let k = await this.ctx.storage.get('k');
@@ -65,13 +67,16 @@ const PROVIDERS = {
 const enabled = env => Object.keys(PROVIDERS).filter(k => env[PROVIDERS[k].idVar]);
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;
     // Aplikace pro instruktory (/instruktori/) je samostatná: má vlastní heslo, zámek demo verze se na ni nevztahuje.
     const instr = p === '/instruktori' || p.startsWith('/instruktori/') || p === '/api/prirucka' || p.startsWith('/api/prirucka/') || p.startsWith('/fonts/');
     // Přihlášení autorky Googlem z aplikace pro instruktorů (?zpet=instruktori) projde i bez hesla demo verze a vrátí se zpět.
     const zpet = p.startsWith('/auth/') && (url.searchParams.get('zpet') === 'instruktori' || ['1', '2'].includes(cookies(req).ed_back) || p === '/auth/predani');
+    // Prodejní stránka pro školy je veřejná i během demo verze: jen /skoly/, její formulář a jedno ukázkové video.
+    const skoly = p === '/skoly' || p.startsWith('/skoly/') || p === '/api/zajem' || /^\/video\/R2-cmelaci-dech-1-stupen\.(mp4|jpg)$/.test(p);
+    if (p === '/skoly') return Response.redirect(url.origin + '/skoly/' + url.search, 301);
     if (p === '/instruktori') return Response.redirect(url.origin + '/instruktori/', 301);
     if (p === '/tisk') return await tiskVstup(req, env, url);
     // Stará adresa aplikace pro instruktory přesměruje stránky na vlastní adresu (INSTR_HOST); data (/api/prirucka) jdou dál.
@@ -85,7 +90,7 @@ export default {
       }
       return Response.redirect('https://' + env.INSTR_HOST + p + url.search, 302);
     }
-    if (env.NAHLED_HESLO && !instr && !zpet) {
+    if (env.NAHLED_HESLO && !instr && !zpet && !skoly) {
       const g = await nahled(req, env, url);
       if (g) return g;
     }
@@ -100,6 +105,8 @@ export default {
       if (p === '/auth/logout') return logout(req, url);
       if (p === '/api/me') return await me(req, env);
       if (p === '/api/tisk') return await tiskKlic(req, env);
+      if (p === '/api/zajem') return await zajem(req, env, ctx, { json, sameOrigin });
+      if (p === '/skoly/zajemci') return await zajemci(req, env, { session });
       if (p === '/api/data') return await data(req, env);
       if (p === '/api/pruvodce') return await guide(req, env);
       if (p === '/api/prirucka' || p.startsWith('/api/prirucka/')) return await prirucka(req, env, p, { json, cookies, cookie, session, sameOrigin });
@@ -110,7 +117,7 @@ export default {
       return json({ error: 'server' }, 500);
     }
     const res = env.ASSETS ? await env.ASSETS.fetch(req) : new Response('Not found', { status: 404 });
-    if (!env.NAHLED_HESLO && !p.startsWith('/instruktori')) return res;
+    if ((!env.NAHLED_HESLO && !p.startsWith('/instruktori')) || p.startsWith('/skoly/')) return res;
     const r = new Response(res.body, res);
     r.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return r;
@@ -164,7 +171,7 @@ async function nahledToken(env) {
 }
 async function nahled(req, env, url) {
   const p = url.pathname;
-  if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
+  if (p === '/robots.txt') return new Response('User-agent: *\nAllow: /skoly/\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
   // Manifest a ikony musí být dostupné i bez hesla: telefon si je stahuje bez cookie, a když je nedostane,
   // místo aplikace uloží na plochu jen obyčejný odkaz (záložku).
   if (/^\/(fonts|icons)\//.test(p) || /^\/(manifest\.webmanifest|apple-touch-icon(-precomposed)?\.png|favicon\.ico)$/.test(p)) return null;
